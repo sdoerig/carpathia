@@ -15,6 +15,7 @@ pub(crate) struct MySqlQuerier;
 const LIMIT: i32 = 1000;
 const SCHEMA_QUERY: &str = r"
 select
+    concat(c.table_catalog, '::', c.table_schema, '::', c.table_name) as secure_namespace,
     c.table_catalog as database_name,
     c.table_schema,
     c.table_name,
@@ -34,7 +35,7 @@ select
     c.extra,
     c.generation_expression,
     c.column_comment,
-    t.table_type,
+    t.table_type,   
     t.engine,
     t.table_collation,
     t.table_comment,
@@ -100,22 +101,24 @@ offset ?
 impl DatabaseQuerier for MySqlQuerier {
     async fn get_schema(config: &CarpathiaConfig) -> Result<AbstractDbRepr, CarpathiaError> {
         #[allow(unused_variables)]
-        let table_info_map: std::collections::BTreeMap<String, AbstractTableRepr> =
+        let mut table_info_map: std::collections::BTreeMap<String, AbstractTableRepr> =
             std::collections::BTreeMap::new();
         #[allow(unused_variables)]
-        let view_info_map: std::collections::BTreeMap<String, AbstractTableRepr> =
+        let mut view_info_map: std::collections::BTreeMap<String, AbstractTableRepr> =
             std::collections::BTreeMap::new();
         let mut offset = 0;
         let pool = match config.db_pool {
             DbPool::MySql(ref pool) => pool,
             _ => {
                 return Err(CarpathiaError {
-                    message: "Invalid database pool type for PostgreSQL querier".to_string(),
+                    message: "Invalid database pool type for MySQL querier".to_string(),
                     error_type:
                         crate::return_values::carpathia_errors::ErrorNumber::InvalidPoolType,
                 });
             }
         };
+        let mut database_schema = String::new();
+        let mut database_name = String::new();
         loop {
             let rows: Vec<MySqlInfo> = sqlx::query_as::<_, MySqlInfo>(SCHEMA_QUERY)
                 .bind(LIMIT)
@@ -130,22 +133,57 @@ impl DatabaseQuerier for MySqlQuerier {
                     }
                 })?;
             let num_rows = rows.len();
+            (database_name, database_schema) = if let Some(first_row) = rows.first() {
+                (first_row.database_name.clone(), first_row.table_schema.clone())
+            } else {
+                // If there are no rows, we can break the loop
+                break;
+            };
             debug!("Fetched {num_rows} rows from schema query with offset {offset}");
             for row in rows {
                 let mysql_objet_type: MySqlObjectType = row
                     .table_type
                     .parse()
                     .unwrap_or(MySqlObjectType::Unknown(row.table_type.clone()));
-                let _object_type: ObjectType = mysql_objet_type.into();
+                let object_type: ObjectType = mysql_objet_type.into();
                 debug!("Processing row: {:#?}", row);
-                let abstract_attribute: AbstractAttribute = row.into();
+                let abstract_attribute: AbstractAttribute = (&row).into();
+                let abstract_table: AbstractTableRepr = (&row).into();
                 info!("{:#?}", abstract_attribute);
+                match object_type {
+                    ObjectType::BaseTable => {
+                        debug!("Adding table: {:#?}", abstract_table);
+                        table_info_map.entry(row.secure_namespace.clone()).or_insert(abstract_table).attributes.insert(row.column_name.clone(), abstract_attribute);
+                    }
+                    ObjectType::View => {
+                        let abstract_view: AbstractTableRepr = (&row).into();
+                        view_info_map.entry(row.secure_namespace.clone()).or_insert(abstract_table).attributes.insert(row.column_name.clone(), abstract_attribute);
+                        debug!("Adding view: {:#?}", abstract_view);
+                        view_info_map.entry(abstract_view.table_name.clone()).or_insert(abstract_view);
+                    }
+                    _ => {
+                        debug!(
+                            "Skipping object with type {:?} and name {}",
+                            object_type, row.table_name
+                        );
+                    }
+                }
+                
+                
+                
             }
             offset += LIMIT;
             if num_rows < LIMIT as usize {
                 break;
             }
         }
-        Ok(AbstractDbReprBuilder::new().build())
+        let abstract_db_repr = AbstractDbRepr{
+            version: ABSTRACT_DB_REPR_VERSION.to_string(),
+            database_name,
+            schema: database_schema,
+            tables: table_info_map,
+            views: view_info_map
+        };
+        Ok(abstract_db_repr)
     }
 }

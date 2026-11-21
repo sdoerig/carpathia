@@ -7,6 +7,7 @@ use carpathia_adr::adr::abstract_db_repr::{
 
 #[derive(sqlx::FromRow, serde::Serialize, Clone, Debug, PartialEq, Eq, Hash)]
 pub(crate) struct MySqlInfo {
+    pub secure_namespace: String,
     pub database_name: String,
     pub table_schema: String,
     pub table_name: String,
@@ -49,7 +50,6 @@ pub(crate) struct MySqlInfo {
 
 impl From<&MySqlInfo> for AbstractTableRepr {
     fn from(info: &MySqlInfo) -> Self {
-        let abstract_attribute: AbstractAttribute = info.into();
         AbstractTableRepr {
             object_type: info
                 .table_type
@@ -58,11 +58,17 @@ impl From<&MySqlInfo> for AbstractTableRepr {
                 .into(),
             table_properties: BTreeSet::new(),
             u_imports: BTreeSet::new(),
-            table_name: abstract_attribute.column_name.clone(),
+            table_name: info.table_name.clone(),
             u_table_name: String::new(),
             attributes: BTreeMap::new(),
             comment: None,
         }
+    }
+}
+
+impl From<MySqlInfo> for AbstractTableRepr {
+    fn from(info: MySqlInfo) -> Self {
+        (&info).into()
     }
 }
 
@@ -168,9 +174,9 @@ mod tests {
     use super::*;
     use crate::db::mysql::mysql_enums::MySqlIsNullable;
 
-    #[test]
-    fn test_mysql_info_to_abstract_attribute() {
-        let mysql_info = MySqlInfo {
+    fn get_test_mysql_info() -> MySqlInfo {
+        MySqlInfo {
+            secure_namespace: "test_namespace".to_string(),
             database_name: "test_db".to_string(),
             table_schema: "public".to_string(),
             table_name: "test_table".to_string(),
@@ -207,7 +213,12 @@ mod tests {
             index_type: None,
             check_clause: None,
             constraints: BTreeMap::new(),
-        };
+        }
+    }
+
+    #[test]
+    fn test_mysql_info_to_abstract_attribute() {
+        let mysql_info = get_test_mysql_info();
         let abstract_attribute: AbstractAttribute = mysql_info.into();
         assert_eq!(abstract_attribute.column_name, "test_column");
         assert_eq!(abstract_attribute.data_type, "VARCHAR");
@@ -219,6 +230,17 @@ mod tests {
             abstract_attribute
                 .constraints
                 .contains_key(&ConstraintType::PrimaryKey)
+        );
+    }
+
+    #[test]
+    fn test_mysql_info_to_abstract_table_repr() {
+        let mysql_info = get_test_mysql_info();
+        let abstract_table: AbstractTableRepr = mysql_info.into();
+        assert_eq!(abstract_table.table_name, "test_table");
+        assert_eq!(
+            abstract_table.object_type,
+            MySqlObjectType::BaseTable.into()
         );
     }
 }
