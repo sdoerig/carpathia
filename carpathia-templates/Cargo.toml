@@ -6,7 +6,6 @@ license = "Apache-2.0 OR MIT"
 authors = ["Stefan Dörig <sdoerig@bluewin.ch>"]
 description = "Template files for Carpathia projects"
 repository = "https://github.com/sdoerig/carpathia"
-homepage = "https://github.com/sdoerig/carpathia"
 
 [dependencies]
 

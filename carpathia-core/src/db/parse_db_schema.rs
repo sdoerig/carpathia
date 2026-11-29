@@ -52,12 +52,12 @@ mod tests {
 
     fn setup_test_config(with_type_mapping: bool) -> CarpathiaConfig {
         // Load .env.test (if available)
-        dotenv::from_filename(".env.test").ok();
 
         let db_type = match std::env::var("TEST_DB_TYPE") {
             Ok(s) => s.parse::<DbType>().unwrap_or(DbType::Postgres),
             Err(_) => DbType::Postgres,
         };
+        println!("Using database type: {:?}", db_type);
         let db_host = std::env::var("TEST_DB_HOST").unwrap_or_else(|_| "localhost".to_string());
         let db_port = match std::env::var("TEST_DB_PORT") {
             Ok(s) => s.parse::<i32>().unwrap_or(5432),
@@ -83,7 +83,7 @@ mod tests {
             .db_user(db_user)
             .db_password(db_password)
             .db_name(&db_name)
-            .db_type(DbType::Postgres)
+            .db_type(db_type)
             .cache_modus(crate::configuration::conf_enums::CacheModus::BypassCache)
             .carpathia_type_mapping(db_type_mapping)
             .output_directory("./output".to_string())
@@ -217,7 +217,6 @@ mod tests {
     async fn test_db_schema_parser_no_type_mapping() {
         // load .env.test if available.
         dotenv::from_filename(".env.test").ok();
-
         let config = setup_test_config(false);
         let schema = DbSchemaParser::parse_schema(&config).await.unwrap();
         assert!(
@@ -235,12 +234,25 @@ mod tests {
         test_schema(&schema.views, &test_adr_no_type_mapping.views);
     }
 
+    #[cfg(feature = "mysql")]
+    #[tokio::test]
+    async fn test_db_schema_parser_mysql_no_type_mapping() {
+        // load .env_mysql.test if available.
+        dotenv::from_filename(".env_mysql.test").ok();
+        let config = setup_test_config(false);
+        let schema = DbSchemaParser::parse_schema(&config).await.unwrap();
+        assert!(
+            !schema.tables.is_empty(),
+            "Schema tables should not be empty"
+        );
+        assert!(!schema.views.is_empty(), "Schema views should not be empty");
+    }
+
     #[cfg(feature = "postgres")]
     #[tokio::test]
     async fn test_db_schema_parser_with_type_mapping() {
         // load .env.test if available.
         dotenv::from_filename(".env.test").ok();
-
         let config = setup_test_config(true);
         let schema = DbSchemaParser::parse_schema(&config).await.unwrap();
         assert!(
@@ -262,7 +274,6 @@ mod tests {
     #[tokio::test]
     async fn test_db_types() {
         dotenv::from_filename(".env.test").ok();
-
         let mut config = setup_test_config(false);
         config.print_db_types = true;
         let abstr_db_repr = DbSchemaParser::parse_schema(&config).await.unwrap();

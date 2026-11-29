@@ -7,7 +7,6 @@ use crate::{configuration::carpathia_conf::CarpathiaConfig, db::traits::Database
 use carpathia_adr::adr::abstract_db_repr::{
     ABSTRACT_DB_REPR_VERSION, AbstractAttribute, AbstractDbRepr, AbstractTableRepr, ObjectType,
 };
-use carpathia_adr::adr::abstract_db_repr_builder::AbstractDbReprBuilder;
 #[allow(unused_imports)]
 use log::{debug, error, info};
 pub(crate) struct MySqlQuerier;
@@ -134,7 +133,10 @@ impl DatabaseQuerier for MySqlQuerier {
                 })?;
             let num_rows = rows.len();
             (database_name, database_schema) = if let Some(first_row) = rows.first() {
-                (first_row.database_name.clone(), first_row.table_schema.clone())
+                (
+                    first_row.database_name.clone(),
+                    first_row.table_schema.clone(),
+                )
             } else {
                 // If there are no rows, we can break the loop
                 break;
@@ -153,13 +155,23 @@ impl DatabaseQuerier for MySqlQuerier {
                 match object_type {
                     ObjectType::BaseTable => {
                         debug!("Adding table: {:#?}", abstract_table);
-                        table_info_map.entry(row.secure_namespace.clone()).or_insert(abstract_table).attributes.insert(row.column_name.clone(), abstract_attribute);
+                        table_info_map
+                            .entry(row.secure_namespace.clone())
+                            .or_insert(abstract_table)
+                            .attributes
+                            .insert(row.column_name.clone(), abstract_attribute);
                     }
                     ObjectType::View => {
                         let abstract_view: AbstractTableRepr = (&row).into();
-                        view_info_map.entry(row.secure_namespace.clone()).or_insert(abstract_table).attributes.insert(row.column_name.clone(), abstract_attribute);
+                        view_info_map
+                            .entry(row.secure_namespace.clone())
+                            .or_insert(abstract_table)
+                            .attributes
+                            .insert(row.column_name.clone(), abstract_attribute);
                         debug!("Adding view: {:#?}", abstract_view);
-                        view_info_map.entry(abstract_view.table_name.clone()).or_insert(abstract_view);
+                        view_info_map
+                            .entry(abstract_view.table_name.clone())
+                            .or_insert(abstract_view);
                     }
                     _ => {
                         debug!(
@@ -168,21 +180,18 @@ impl DatabaseQuerier for MySqlQuerier {
                         );
                     }
                 }
-                
-                
-                
             }
             offset += LIMIT;
             if num_rows < LIMIT as usize {
                 break;
             }
         }
-        let abstract_db_repr = AbstractDbRepr{
+        let abstract_db_repr = AbstractDbRepr {
             version: ABSTRACT_DB_REPR_VERSION.to_string(),
             database_name,
             schema: database_schema,
             tables: table_info_map,
-            views: view_info_map
+            views: view_info_map,
         };
         Ok(abstract_db_repr)
     }
