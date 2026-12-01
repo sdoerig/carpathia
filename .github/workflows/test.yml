@@ -128,11 +128,11 @@ jobs:
         run: cargo install cargo-tarpaulin
 
       - name: Load Sakila-Schema in MariaDB
-        run: |
-          until mysqladmin ping -h localhost -uroot -proot --silent; do
+        run: run: |
+          until mysqladmin ping -h 127.0.0.1 -uroot -proot --silent; do
             sleep 1
           done
-          mysql -h localhost -uroot -proot carpathia < fixtures/mysql-sakila-schema.sql
+          mysql -h 127.0.0.1 -uroot -proot carpathia < fixtures/mysql-sakila-schema.sql
           rm -f .env.test
 
       - name: Run Tests with Coverage MariaDB (tarpaulin)
