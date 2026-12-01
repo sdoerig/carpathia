@@ -20,7 +20,11 @@ select
     c.table_name,
     c.column_name,
     c.ordinal_position as column_position,
-    c.data_type,
+    -- Shows ENUM and SET values, otherwise the standard data type
+    CASE 
+        WHEN c.data_type IN ('enum', 'set') THEN c.column_type
+        ELSE c.data_type
+    END AS data_type,
     c.column_type,
     c.character_maximum_length,
     c.numeric_precision,
@@ -154,24 +158,20 @@ impl DatabaseQuerier for MySqlQuerier {
                 info!("{:#?}", abstract_attribute);
                 match object_type {
                     ObjectType::BaseTable => {
-                        debug!("Adding table: {:#?}", abstract_table);
-                        table_info_map
-                            .entry(row.secure_namespace.clone())
-                            .or_insert(abstract_table)
-                            .attributes
-                            .insert(row.column_name.clone(), abstract_attribute);
+                        add_to_object_map(
+                            &mut table_info_map,
+                            &row,
+                            abstract_attribute,
+                            abstract_table,
+                        );
                     }
                     ObjectType::View => {
-                        let abstract_view: AbstractTableRepr = (&row).into();
-                        view_info_map
-                            .entry(row.secure_namespace.clone())
-                            .or_insert(abstract_table)
-                            .attributes
-                            .insert(row.column_name.clone(), abstract_attribute);
-                        debug!("Adding view: {:#?}", abstract_view);
-                        view_info_map
-                            .entry(abstract_view.table_name.clone())
-                            .or_insert(abstract_view);
+                        add_to_object_map(
+                            &mut view_info_map,
+                            &row,
+                            abstract_attribute,
+                            abstract_table,
+                        );
                     }
                     _ => {
                         debug!(
@@ -195,4 +195,17 @@ impl DatabaseQuerier for MySqlQuerier {
         };
         Ok(abstract_db_repr)
     }
+}
+
+fn add_to_object_map(
+    table_info_map: &mut std::collections::BTreeMap<String, AbstractTableRepr>,
+    row: &MySqlInfo,
+    abstract_attribute: AbstractAttribute,
+    abstract_table: AbstractTableRepr,
+) {
+    table_info_map
+        .entry(row.secure_namespace.clone())
+        .or_insert(abstract_table)
+        .attributes
+        .insert(row.column_name.clone(), abstract_attribute);
 }

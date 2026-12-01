@@ -1,0 +1,102 @@
+{
+  "version": "0.2.0",
+  "type_mapping": {
+    "char(20)": {
+      "u_import": "",
+      "u_type": "String"
+    },
+    "datetime": {
+      "u_import": "use chrono::{DateTime, Utc};",
+      "u_type": "DateTime<Utc>"
+    },
+    "decimal(4,2)": {
+      "u_import": "use rust_decimal::Decimal;",
+      "u_type": "Decimal"
+    },
+    "decimal(5,2)": {
+      "u_import": "use rust_decimal::Decimal;",
+      "u_type": "Decimal"
+    },
+    "enum('G','PG','PG-13','R','NC-17')": {
+      "u_import": "use serde::{Deserialize, Serialize}; use strum::EnumString;",
+      "u_type": "Rating (eigener Enum, derive Serialize, Deserialize, EnumString, sqlx::Type; varianten: G, Pg -> \"PG\", Pg13 -> \"PG-13\", R, Nc17 -> \"NC-17\")"
+    },
+    "int(10) unsigned": {
+      "u_import": "",
+      "u_type": "u32"
+    },
+    "int(11)": {
+      "u_import": "",
+      "u_type": "i32"
+    },
+    "mediumblob": {
+      "u_import": "",
+      "u_type": "Vec<u8>"
+    },
+    "set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')": {
+      "u_import": "",
+      "u_type": "Vec<SpecialFeature> (eigener Enum der Feature-Werte; MariaDB-SET liefert kommagetrennten String, der aufgeteilt wird)"
+    },
+    "smallint(5) unsigned": {
+      "u_import": "",
+      "u_type": "u16"
+    },
+    "text": {
+      "u_import": "",
+      "u_type": "String"
+    },
+    "timestamp": {
+      "u_import": "use chrono::{DateTime, Utc};",
+      "u_type": "DateTime<Utc>"
+    },
+    "tinyint(1)": {
+      "u_import": "",
+      "u_type": "bool"
+    },
+    "tinyint(3) unsigned": {
+      "u_import": "",
+      "u_type": "u8"
+    },
+    "varchar(10)": {
+      "u_import": "",
+      "u_type": "String"
+    },
+    "varchar(100)": {
+      "u_import": "",
+      "u_type": "String"
+    },
+    "varchar(16)": {
+      "u_import": "",
+      "u_type": "String"
+    },
+    "varchar(20)": {
+      "u_import": "",
+      "u_type": "String"
+    },
+    "varchar(25)": {
+      "u_import": "",
+      "u_type": "String"
+    },
+    "varchar(255)": {
+      "u_import": "",
+      "u_type": "String"
+    },
+    "varchar(40)": {
+      "u_import": "",
+      "u_type": "String"
+    },
+    "varchar(45)": {
+      "u_import": "",
+      "u_type": "String"
+    },
+    "varchar(50)": {
+      "u_import": "",
+      "u_type": "String"
+    },
+    "year(4)": {
+      "u_import": "",
+      "u_type": "i16"
+    }
+  },
+  "db_to_code_names_mapping": {}
+}

@@ -50,14 +50,14 @@ mod tests {
     use carpathia_adr::adr::abstract_db_repr::AbstractTableRepr;
     use carpathia_adr::db_type::db_to_user_type_structs::Types;
 
-    fn setup_test_config(with_type_mapping: bool) -> CarpathiaConfig {
+    fn setup_test_config(type_mapping: Option<&PathBuf>) -> CarpathiaConfig {
         // Load .env.test (if available)
 
         let db_type = match std::env::var("TEST_DB_TYPE") {
             Ok(s) => s.parse::<DbType>().unwrap_or(DbType::Postgres),
             Err(_) => DbType::Postgres,
         };
-        println!("Using database type: {:?}", db_type);
+        //println!("Using database type: {:?}", db_type);
         let db_host = std::env::var("TEST_DB_HOST").unwrap_or_else(|_| "localhost".to_string());
         let db_port = match std::env::var("TEST_DB_PORT") {
             Ok(s) => s.parse::<i32>().unwrap_or(5432),
@@ -68,11 +68,11 @@ mod tests {
             std::env::var("TEST_DB_PASSWORD").unwrap_or_else(|_| "postgres".to_string());
 
         let db_name = std::env::var("TEST_DB_NAME").unwrap_or_else(|_| "carpathia".to_string());
-        let db_type_mapping = if with_type_mapping {
+        let db_type_mapping = if let Some(mapping) = type_mapping {
             PathBuf::from(env!("CARGO_MANIFEST_DIR"))
                 .parent()
                 .unwrap()
-                .join("fixtures/carpathia_type_mapping.json")
+                .join(mapping)
         } else {
             PathBuf::from("I-do-not-exist.json")
         };
@@ -217,7 +217,7 @@ mod tests {
     async fn test_db_schema_parser_no_type_mapping() {
         // load .env.test if available.
         dotenv::from_filename(".env.test").ok();
-        let config = setup_test_config(false);
+        let config = setup_test_config(None);
         let schema = DbSchemaParser::parse_schema(&config).await.unwrap();
         assert!(
             !schema.tables.is_empty(),
@@ -239,7 +239,7 @@ mod tests {
     async fn test_db_schema_parser_mysql_no_type_mapping() {
         // load .env_mysql.test if available.
         dotenv::from_filename(".env_mysql.test").ok();
-        let config = setup_test_config(false);
+        let config = setup_test_config(None);
         let schema = DbSchemaParser::parse_schema(&config).await.unwrap();
         assert!(
             !schema.tables.is_empty(),
@@ -248,12 +248,35 @@ mod tests {
         assert!(!schema.views.is_empty(), "Schema views should not be empty");
     }
 
+    #[cfg(feature = "mysql")]
+    #[tokio::test]
+    async fn test_db_schema_parser_mysql_with_type_mapping() {
+        // load .env_mysql.test if available.
+        dotenv::from_filename(".env_mysql.test").ok();
+        let config =
+            setup_test_config(Some(&PathBuf::from("fixtures/carpathia_type_mapping.json")));
+        let schema = DbSchemaParser::parse_schema(&config).await.unwrap();
+        assert!(
+            !schema.tables.is_empty(),
+            "Schema tables should not be empty"
+        );
+        assert!(!schema.views.is_empty(), "Schema views should not be empty");
+        let test_adr_with_type_mapping: AbstractDbRepr =
+            match load_fixture("fixtures/sakila_schema_user_type_mapping.json") {
+                Ok(expected_schema) => expected_schema,
+                Err(e) => panic!("Failed to load expected schema: {}", e),
+            };
+        test_schema(&schema.tables, &test_adr_with_type_mapping.tables);
+        test_schema(&schema.views, &test_adr_with_type_mapping.views);
+    }
+
     #[cfg(feature = "postgres")]
     #[tokio::test]
     async fn test_db_schema_parser_with_type_mapping() {
         // load .env.test if available.
         dotenv::from_filename(".env.test").ok();
-        let config = setup_test_config(true);
+        let config =
+            setup_test_config(Some(&PathBuf::from("fixtures/carpathia_type_mapping.json")));
         let schema = DbSchemaParser::parse_schema(&config).await.unwrap();
         assert!(
             !schema.tables.is_empty(),
@@ -274,7 +297,7 @@ mod tests {
     #[tokio::test]
     async fn test_db_types() {
         dotenv::from_filename(".env.test").ok();
-        let mut config = setup_test_config(false);
+        let mut config = setup_test_config(None);
         config.print_db_types = true;
         let abstr_db_repr = DbSchemaParser::parse_schema(&config).await.unwrap();
         let db_types = match get_db_types(&config.type_map, &abstr_db_repr) {

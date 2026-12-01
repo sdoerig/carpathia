@@ -149,7 +149,7 @@ impl From<MySqlInfo> for AbstractAttribute {
         AbstractAttribute {
             column_name: info.column_name,
             u_column_name: String::new(),
-            data_type: info.data_type,
+            data_type: info.column_type,
             u_type: String::new(),
             is_nullable: is_nullable.into(),
             column_default: info.column_default,
@@ -182,7 +182,7 @@ mod tests {
             table_name: "test_table".to_string(),
             column_name: "test_column".to_string(),
             column_position: 1,
-            data_type: "VARCHAR".to_string(),
+            data_type: "VARCHAR(255)".to_string(),
             column_type: "VARCHAR(255)".to_string(),
             character_maximum_length: Some(255),
             numeric_precision: None,
@@ -221,7 +221,7 @@ mod tests {
         let mysql_info = get_test_mysql_info();
         let abstract_attribute: AbstractAttribute = mysql_info.into();
         assert_eq!(abstract_attribute.column_name, "test_column");
-        assert_eq!(abstract_attribute.data_type, "VARCHAR");
+        assert_eq!(abstract_attribute.data_type, "VARCHAR(255)");
         assert_eq!(abstract_attribute.is_nullable, MySqlIsNullable::No.into());
         assert!(abstract_attribute.is_primary_key);
         assert_eq!(abstract_attribute.character_maximum_length, Some(255));
