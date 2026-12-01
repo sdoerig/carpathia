@@ -14,7 +14,7 @@ env:
   CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
 jobs:
-  test_and_coverage:
+  test_postgres:
     name: Tests & Coverage (PostgreSQL ${{ matrix.pg }})
     runs-on: ubuntu-latest
 
@@ -74,7 +74,7 @@ jobs:
 
       - name: Run Tests with Coverage Postgres (tarpaulin)
         run: |
-          cargo tarpaulin --out Lcov --run-types Tests --features postgres  -- --test-threads=1
+          cargo tarpaulin --out Lcov --run-types Tests --features postgres -- --test-threads=1
         env:
           TEST_DB_URL: postgres://postgres:postgres@localhost:5432
           TEST_DB_NAME: carpathia
@@ -84,4 +84,67 @@ jobs:
         with:
           file: ./lcov.info
           token: ${{ env.CODECOV_TOKEN }}
-          fail_ci_if_error: false  # Workflow läuft weiter, falls Codecov fehlt
+          fail_ci_if_error: false
+
+  test_mariadb:
+    name: Tests & Coverage (MariaDB ${{ matrix.mariadb }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        mariadb: ['10.6', '10.11', '11.4']
+
+    services:
+      mariadb:
+        image: mariadb:${{ matrix.mariadb }}
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: carpathia
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mariadb-admin ping -h localhost -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Rust toolchain einrichten
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cargo Cache aktivieren
+        uses: Swatinem/rust-cache@v2
+        with:
+          cache-all-crates: true
+
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y default-mysql-client libssl-dev pkg-config
+
+      - name: Install cargo-tarpaulin
+        run: cargo install cargo-tarpaulin
+
+      - name: Load Sakila-Schema in MariaDB
+        run: |
+          until mysqladmin ping -h localhost -uroot -proot --silent; do
+            sleep 1
+          done
+          mysql -h localhost -uroot -proot carpathia < fixtures/mysql-sakila-schema.sql
+          rm -f .env.test
+
+      - name: Run Tests with Coverage MariaDB (tarpaulin)
+        run: |
+          cargo tarpaulin --out Lcov --run-types Tests --features mysql -- --test-threads=1
+        env:
+          TEST_DB_URL: mysql://root:root@localhost:3306/carpathia
+          TEST_DB_NAME: carpathia
+
+      - name: Upload Coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          file: ./lcov.info
+          token: ${{ env.CODECOV_TOKEN }}
+          fail_ci_if_error: false
