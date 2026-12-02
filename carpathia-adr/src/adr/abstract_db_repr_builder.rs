@@ -55,6 +55,8 @@ use crate::adr::abstract_db_repr::{
 #[derive(Debug, Clone)]
 pub struct AbstractDbReprBuilder {
     version: String,
+    schema: String,
+    database_name: String,
     tables: BTreeMap<String, AbstractTableRepr>,
     views: BTreeMap<String, AbstractTableRepr>,
 }
@@ -69,24 +71,21 @@ impl AbstractDbReprBuilder {
     /// New builder with the current ADR version (`ABSTRACT_DB_REPR_VERSION`).
     pub fn new() -> Self {
         Self {
+            schema: String::new(),
+            database_name: String::new(),
             version: ABSTRACT_DB_REPR_VERSION.to_string(),
             tables: BTreeMap::new(),
             views: BTreeMap::new(),
         }
     }
 
-    /// New builder with explicit ADR version.
-    pub fn with_version(version: impl Into<String>) -> Self {
-        Self {
-            version: version.into(),
-            tables: BTreeMap::new(),
-            views: BTreeMap::new(),
-        }
+    pub fn schema(mut self, schema: impl Into<String>) -> Self {
+        self.schema = schema.into();
+        self
     }
 
-    /// Override the version.
-    pub fn version(mut self, version: impl Into<String>) -> Self {
-        self.version = version.into();
+    pub fn database_name(mut self, database_name: impl Into<String>) -> Self {
+        self.database_name = database_name.into();
         self
     }
 
@@ -131,6 +130,8 @@ impl AbstractDbReprBuilder {
     /// Build the `AbstractDbRepr`.
     pub fn build(self) -> AbstractDbRepr {
         AbstractDbRepr {
+            schema: self.schema,
+            database_name: self.database_name,
             version: self.version,
             tables: self.tables,
             views: self.views,
@@ -247,9 +248,9 @@ pub struct AbstractAttributeBuilder {
     is_nullable: IsNullable,
     column_default: Option<String>,
     is_primary_key: bool,
-    character_maximum_length: Option<i32>,
-    numeric_precision: Option<i32>,
-    numeric_scale: Option<i32>,
+    character_maximum_length: Option<i64>,
+    numeric_precision: Option<i64>,
+    numeric_scale: Option<i64>,
     constraints: BTreeMap<ConstraintType, AbstractConstraint>,
     comment: Option<String>,
 }
@@ -342,19 +343,19 @@ impl AbstractAttributeBuilder {
     }
 
     /// Maximum character length.
-    pub fn character_maximum_length(mut self, len: i32) -> Self {
+    pub fn character_maximum_length(mut self, len: i64) -> Self {
         self.character_maximum_length = Some(len);
         self
     }
 
     /// Numeric precision.
-    pub fn numeric_precision(mut self, precision: i32) -> Self {
+    pub fn numeric_precision(mut self, precision: i64) -> Self {
         self.numeric_precision = Some(precision);
         self
     }
 
     /// Numeric scale.
-    pub fn numeric_scale(mut self, scale: i32) -> Self {
+    pub fn numeric_scale(mut self, scale: i64) -> Self {
         self.numeric_scale = Some(scale);
         self
     }
@@ -545,7 +546,7 @@ mod tests {
 
     #[test]
     fn builds_views() {
-        let adr = AbstractDbReprBuilder::with_version("0.2.0")
+        let adr = AbstractDbReprBuilder::new()
             .view("v_users", |v| v.comment("all users"))
             .build();
 

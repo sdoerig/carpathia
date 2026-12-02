@@ -12,7 +12,7 @@ Use it directly in your own tools, build scripts, or CI pipelines:
 
 ```mermaid
 flowchart LR
-    DB[(PostgreSQL 13–18)] -->|DbSchemaParser| ADR[AbstractDbRepr\ncarpathia-adr]
+    DB[(PostgreSQL 13–18, MariaDB 10-13)] -->|DbSchemaParser| ADR[AbstractDbRepr\ncarpathia-adr]
     ADR -->|TemplateEngine +\nBlake3 cache| TPL[Tera templates]
     TPL --> OUT[generated code]
 ```

@@ -25,6 +25,8 @@
 //!
 //! fn main() {
 //!     let mut adr = AbstractDbRepr {
+//!         schema: "public".to_string(),
+//!         database_name: "my_database".to_string(),
 //!         version: "0.1.0".to_string(),
 //!         tables: BTreeMap::<String, AbstractTableRepr>::new(),
 //!         views: BTreeMap::<String, AbstractTableRepr>::new(),
@@ -42,9 +44,9 @@
 //!             is_nullable: IsNullable::No,
 //!             is_primary_key: true,
 //!             column_default: Some("nextval('users_id_seq'::regclass)".to_string()),
-//!             numeric_precision: None::<i32>,
-//!             numeric_scale: None::<i32>,
-//!             character_maximum_length: None::<i32>,
+//!             numeric_precision: None::<i64>,
+//!             numeric_scale: None::<i64>,
+//!             character_maximum_length: None::<i64>,
 //!             constraints: BTreeMap::new(),
 //!             comment: Some("Primary key for users table".to_string()),
 //!         });
@@ -131,6 +133,11 @@ const KEY_TYPE_CHANGE_DEFAULT: &KeyTypeChange = &KeyTypeChange {
 pub struct AbstractDbRepr {
     /// The version of ADR
     pub version: String,
+    /// Schema or namespace e.g. in PostgreSQL `public`.
+    /// if not applicable, leave it empty
+    pub schema: String,
+    /// Name of the database introspected.
+    pub database_name: String,
     /// Tables found in the database - they are always in a deterministic order
     pub tables: BTreeMap<String, AbstractTableRepr>,
     /// Views found in the database - always in a deterministic order
@@ -191,9 +198,9 @@ pub struct AbstractAttribute {
     /// Whether the database attribute is a primary key. This is determined by the constraints of the database attribute.
     pub is_primary_key: bool,
     /// The maximum length of the database attribute. This is the maximum length as it is defined in the database. Might be None for some database types.
-    pub character_maximum_length: Option<i32>,
-    pub numeric_precision: Option<i32>,
-    pub numeric_scale: Option<i32>,
+    pub character_maximum_length: Option<i64>,
+    pub numeric_precision: Option<i64>,
+    pub numeric_scale: Option<i64>,
     /// The constraints of the database attribute. This is a set of ConstraintType, which contains information about the database attribute and its constraints.
     pub constraints: BTreeMap<ConstraintType, AbstractConstraint>,
     pub comment: Option<String>,
@@ -206,7 +213,7 @@ pub struct AbstractAttribute {
 /// This struct represents a constraint of a database attribute.
 /// This values are then used to populate the table_properties.
 /// A constraint is a rule enforced on the data of this attribute.
-/// It can be anything definde by (ConsraintType)[crate::adr::abstract_db_repr::ConstraintType] and is used to determine the properties of the database attribute.
+/// It can be anything defined by (ConsraintType)[crate::adr::abstract_db_repr::ConstraintType] and is used to determine the properties of the database attribute.
 pub struct AbstractConstraint {
     /// The name of the constraint - e.g. users_pkey.
     pub constraint_name: String,

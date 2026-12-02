@@ -1,12 +1,11 @@
 [package]
 name = "carpathia-adr"
-version = "0.1.2"
+version = "0.2.0"
 edition = "2024"
 license = "Apache-2.0 OR MIT"
 authors = ["Stefan Dörig", "sdoerig@bluewin.ch"]
 description = "Database schema abstract database representation (ADR)"
 repository = "https://github.com/sdoerig/carpathia"
-homepage = "https://github.com/sdoerig/carpathia"
 categories = ["command-line-utilities", "database"]
 
 [dependencies]

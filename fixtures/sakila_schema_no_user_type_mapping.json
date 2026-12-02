@@ -1,0 +1,3112 @@
+{
+  "version": "0.2.0",
+  "schema": "sakila",
+  "database_name": "def",
+  "tables": {
+    "def::sakila::actor": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "actor",
+      "u_table_name": "actor",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "SingleColumn",
+                "column": "actor_id",
+                "u_column": "actor_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "actor_id": {
+          "column_name": "actor_id",
+          "u_column_name": "actor_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "first_name": {
+          "column_name": "first_name",
+          "u_column_name": "first_name",
+          "data_type": "varchar(45)",
+          "u_type": "varchar(45)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 45,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "last_name": {
+          "column_name": "last_name",
+          "u_column_name": "last_name",
+          "data_type": "varchar(45)",
+          "u_type": "varchar(45)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 45,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "last_update": {
+          "column_name": "last_update",
+          "u_column_name": "last_update",
+          "data_type": "timestamp",
+          "u_type": "timestamp",
+          "is_nullable": "No",
+          "column_default": "current_timestamp()",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::address": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "address",
+      "u_table_name": "address",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "SingleColumn",
+                "column": "address_id",
+                "u_column": "address_id"
+              }
+            ]
+          }
+        },
+        {
+          "ForeignKey": {
+            "columns": [
+              {
+                "constraint_name": "fk_address_city",
+                "key_type": "SingleColumn",
+                "column": "city_id",
+                "u_column": "city_id",
+                "referenced_table": "city",
+                "u_referenced_table": "city",
+                "referenced_column": "city_id",
+                "u_referenced_column": "city_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "address": {
+          "column_name": "address",
+          "u_column_name": "address",
+          "data_type": "varchar(50)",
+          "u_type": "varchar(50)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "address2": {
+          "column_name": "address2",
+          "u_column_name": "address2",
+          "data_type": "varchar(50)",
+          "u_type": "varchar(50)",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "address_id": {
+          "column_name": "address_id",
+          "u_column_name": "address_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "city_id": {
+          "column_name": "city_id",
+          "u_column_name": "city_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_address_city",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "city",
+              "u_referenced_table": "city",
+              "referenced_column": "city_id",
+              "u_referenced_column": "city_id"
+            }
+          },
+          "comment": null
+        },
+        "district": {
+          "column_name": "district",
+          "u_column_name": "district",
+          "data_type": "varchar(20)",
+          "u_type": "varchar(20)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 20,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "last_update": {
+          "column_name": "last_update",
+          "u_column_name": "last_update",
+          "data_type": "timestamp",
+          "u_type": "timestamp",
+          "is_nullable": "No",
+          "column_default": "current_timestamp()",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "phone": {
+          "column_name": "phone",
+          "u_column_name": "phone",
+          "data_type": "varchar(20)",
+          "u_type": "varchar(20)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 20,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "postal_code": {
+          "column_name": "postal_code",
+          "u_column_name": "postal_code",
+          "data_type": "varchar(10)",
+          "u_type": "varchar(10)",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 10,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::category": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "category",
+      "u_table_name": "category",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "SingleColumn",
+                "column": "category_id",
+                "u_column": "category_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "category_id": {
+          "column_name": "category_id",
+          "u_column_name": "category_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "last_update": {
+          "column_name": "last_update",
+          "u_column_name": "last_update",
+          "data_type": "timestamp",
+          "u_type": "timestamp",
+          "is_nullable": "No",
+          "column_default": "current_timestamp()",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "name": {
+          "column_name": "name",
+          "u_column_name": "name",
+          "data_type": "varchar(25)",
+          "u_type": "varchar(25)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 25,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::city": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "city",
+      "u_table_name": "city",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "SingleColumn",
+                "column": "city_id",
+                "u_column": "city_id"
+              }
+            ]
+          }
+        },
+        {
+          "ForeignKey": {
+            "columns": [
+              {
+                "constraint_name": "fk_city_country",
+                "key_type": "SingleColumn",
+                "column": "country_id",
+                "u_column": "country_id",
+                "referenced_table": "country",
+                "u_referenced_table": "country",
+                "referenced_column": "country_id",
+                "u_referenced_column": "country_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "city": {
+          "column_name": "city",
+          "u_column_name": "city",
+          "data_type": "varchar(50)",
+          "u_type": "varchar(50)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "city_id": {
+          "column_name": "city_id",
+          "u_column_name": "city_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "country_id": {
+          "column_name": "country_id",
+          "u_column_name": "country_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_city_country",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "country",
+              "u_referenced_table": "country",
+              "referenced_column": "country_id",
+              "u_referenced_column": "country_id"
+            }
+          },
+          "comment": null
+        },
+        "last_update": {
+          "column_name": "last_update",
+          "u_column_name": "last_update",
+          "data_type": "timestamp",
+          "u_type": "timestamp",
+          "is_nullable": "No",
+          "column_default": "current_timestamp()",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::country": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "country",
+      "u_table_name": "country",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "SingleColumn",
+                "column": "country_id",
+                "u_column": "country_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "country": {
+          "column_name": "country",
+          "u_column_name": "country",
+          "data_type": "varchar(50)",
+          "u_type": "varchar(50)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "country_id": {
+          "column_name": "country_id",
+          "u_column_name": "country_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "last_update": {
+          "column_name": "last_update",
+          "u_column_name": "last_update",
+          "data_type": "timestamp",
+          "u_type": "timestamp",
+          "is_nullable": "No",
+          "column_default": "current_timestamp()",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::customer": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "customer",
+      "u_table_name": "customer",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "SingleColumn",
+                "column": "customer_id",
+                "u_column": "customer_id"
+              }
+            ]
+          }
+        },
+        {
+          "ForeignKey": {
+            "columns": [
+              {
+                "constraint_name": "fk_customer_address",
+                "key_type": "SingleColumn",
+                "column": "address_id",
+                "u_column": "address_id",
+                "referenced_table": "address",
+                "u_referenced_table": "address",
+                "referenced_column": "address_id",
+                "u_referenced_column": "address_id"
+              },
+              {
+                "constraint_name": "fk_customer_store",
+                "key_type": "SingleColumn",
+                "column": "store_id",
+                "u_column": "store_id",
+                "referenced_table": "store",
+                "u_referenced_table": "store",
+                "referenced_column": "store_id",
+                "u_referenced_column": "store_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "active": {
+          "column_name": "active",
+          "u_column_name": "active",
+          "data_type": "tinyint(1)",
+          "u_type": "tinyint(1)",
+          "is_nullable": "No",
+          "column_default": "1",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "address_id": {
+          "column_name": "address_id",
+          "u_column_name": "address_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_customer_address",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "address",
+              "u_referenced_table": "address",
+              "referenced_column": "address_id",
+              "u_referenced_column": "address_id"
+            }
+          },
+          "comment": null
+        },
+        "create_date": {
+          "column_name": "create_date",
+          "u_column_name": "create_date",
+          "data_type": "datetime",
+          "u_type": "datetime",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "customer_id": {
+          "column_name": "customer_id",
+          "u_column_name": "customer_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "email": {
+          "column_name": "email",
+          "u_column_name": "email",
+          "data_type": "varchar(50)",
+          "u_type": "varchar(50)",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "first_name": {
+          "column_name": "first_name",
+          "u_column_name": "first_name",
+          "data_type": "varchar(45)",
+          "u_type": "varchar(45)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 45,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "last_name": {
+          "column_name": "last_name",
+          "u_column_name": "last_name",
+          "data_type": "varchar(45)",
+          "u_type": "varchar(45)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 45,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "last_update": {
+          "column_name": "last_update",
+          "u_column_name": "last_update",
+          "data_type": "timestamp",
+          "u_type": "timestamp",
+          "is_nullable": "Yes",
+          "column_default": "current_timestamp()",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "store_id": {
+          "column_name": "store_id",
+          "u_column_name": "store_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_customer_store",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "store",
+              "u_referenced_table": "store",
+              "referenced_column": "store_id",
+              "u_referenced_column": "store_id"
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::film": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "film",
+      "u_table_name": "film",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "SingleColumn",
+                "column": "film_id",
+                "u_column": "film_id"
+              }
+            ]
+          }
+        },
+        {
+          "ForeignKey": {
+            "columns": [
+              {
+                "constraint_name": "fk_film_language",
+                "key_type": "SingleColumn",
+                "column": "language_id",
+                "u_column": "language_id",
+                "referenced_table": "language",
+                "u_referenced_table": "language",
+                "referenced_column": "language_id",
+                "u_referenced_column": "language_id"
+              },
+              {
+                "constraint_name": "fk_film_language_original",
+                "key_type": "SingleColumn",
+                "column": "original_language_id",
+                "u_column": "original_language_id",
+                "referenced_table": "language",
+                "u_referenced_table": "language",
+                "referenced_column": "language_id",
+                "u_referenced_column": "language_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "description": {
+          "column_name": "description",
+          "u_column_name": "description",
+          "data_type": "text",
+          "u_type": "text",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 65535,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "film_id": {
+          "column_name": "film_id",
+          "u_column_name": "film_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "language_id": {
+          "column_name": "language_id",
+          "u_column_name": "language_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_film_language",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "language",
+              "u_referenced_table": "language",
+              "referenced_column": "language_id",
+              "u_referenced_column": "language_id"
+            }
+          },
+          "comment": null
+        },
+        "last_update": {
+          "column_name": "last_update",
+          "u_column_name": "last_update",
+          "data_type": "timestamp",
+          "u_type": "timestamp",
+          "is_nullable": "No",
+          "column_default": "current_timestamp()",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "length": {
+          "column_name": "length",
+          "u_column_name": "length",
+          "data_type": "smallint(5) unsigned",
+          "u_type": "smallint(5) unsigned",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "constraints": {},
+          "comment": null
+        },
+        "original_language_id": {
+          "column_name": "original_language_id",
+          "u_column_name": "original_language_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_film_language_original",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "language",
+              "u_referenced_table": "language",
+              "referenced_column": "language_id",
+              "u_referenced_column": "language_id"
+            }
+          },
+          "comment": null
+        },
+        "rating": {
+          "column_name": "rating",
+          "u_column_name": "rating",
+          "data_type": "enum('G','PG','PG-13','R','NC-17')",
+          "u_type": "enum('G','PG','PG-13','R','NC-17')",
+          "is_nullable": "Yes",
+          "column_default": "'G'",
+          "is_primary_key": false,
+          "character_maximum_length": 5,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "release_year": {
+          "column_name": "release_year",
+          "u_column_name": "release_year",
+          "data_type": "year(4)",
+          "u_type": "year(4)",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "rental_duration": {
+          "column_name": "rental_duration",
+          "u_column_name": "rental_duration",
+          "data_type": "tinyint(3) unsigned",
+          "u_type": "tinyint(3) unsigned",
+          "is_nullable": "No",
+          "column_default": "3",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "rental_rate": {
+          "column_name": "rental_rate",
+          "u_column_name": "rental_rate",
+          "data_type": "decimal(4,2)",
+          "u_type": "decimal(4,2)",
+          "is_nullable": "No",
+          "column_default": "4.99",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 4,
+          "numeric_scale": 2,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "replacement_cost": {
+          "column_name": "replacement_cost",
+          "u_column_name": "replacement_cost",
+          "data_type": "decimal(5,2)",
+          "u_type": "decimal(5,2)",
+          "is_nullable": "No",
+          "column_default": "19.99",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 2,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "special_features": {
+          "column_name": "special_features",
+          "u_column_name": "special_features",
+          "data_type": "set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')",
+          "u_type": "set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 54,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "title": {
+          "column_name": "title",
+          "u_column_name": "title",
+          "data_type": "varchar(255)",
+          "u_type": "varchar(255)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 255,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::film_actor": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "film_actor",
+      "u_table_name": "film_actor",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "MultiColumn",
+                "column": "actor_id",
+                "u_column": "actor_id"
+              },
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "MultiColumn",
+                "column": "film_id",
+                "u_column": "film_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "actor_id": {
+          "column_name": "actor_id",
+          "u_column_name": "actor_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "film_id": {
+          "column_name": "film_id",
+          "u_column_name": "film_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "last_update": {
+          "column_name": "last_update",
+          "u_column_name": "last_update",
+          "data_type": "timestamp",
+          "u_type": "timestamp",
+          "is_nullable": "No",
+          "column_default": "current_timestamp()",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::film_category": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "film_category",
+      "u_table_name": "film_category",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "MultiColumn",
+                "column": "category_id",
+                "u_column": "category_id"
+              },
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "MultiColumn",
+                "column": "film_id",
+                "u_column": "film_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "category_id": {
+          "column_name": "category_id",
+          "u_column_name": "category_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "film_id": {
+          "column_name": "film_id",
+          "u_column_name": "film_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "last_update": {
+          "column_name": "last_update",
+          "u_column_name": "last_update",
+          "data_type": "timestamp",
+          "u_type": "timestamp",
+          "is_nullable": "No",
+          "column_default": "current_timestamp()",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::film_text": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "film_text",
+      "u_table_name": "film_text",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "SingleColumn",
+                "column": "film_id",
+                "u_column": "film_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "description": {
+          "column_name": "description",
+          "u_column_name": "description",
+          "data_type": "text",
+          "u_type": "text",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 65535,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "film_id": {
+          "column_name": "film_id",
+          "u_column_name": "film_id",
+          "data_type": "int(11)",
+          "u_type": "int(11)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "title": {
+          "column_name": "title",
+          "u_column_name": "title",
+          "data_type": "varchar(255)",
+          "u_type": "varchar(255)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 255,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::inventory": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "inventory",
+      "u_table_name": "inventory",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "SingleColumn",
+                "column": "inventory_id",
+                "u_column": "inventory_id"
+              }
+            ]
+          }
+        },
+        {
+          "ForeignKey": {
+            "columns": [
+              {
+                "constraint_name": "fk_inventory_film",
+                "key_type": "SingleColumn",
+                "column": "film_id",
+                "u_column": "film_id",
+                "referenced_table": "film",
+                "u_referenced_table": "film",
+                "referenced_column": "film_id",
+                "u_referenced_column": "film_id"
+              },
+              {
+                "constraint_name": "fk_inventory_store",
+                "key_type": "SingleColumn",
+                "column": "store_id",
+                "u_column": "store_id",
+                "referenced_table": "store",
+                "u_referenced_table": "store",
+                "referenced_column": "store_id",
+                "u_referenced_column": "store_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "film_id": {
+          "column_name": "film_id",
+          "u_column_name": "film_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_inventory_film",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "film",
+              "u_referenced_table": "film",
+              "referenced_column": "film_id",
+              "u_referenced_column": "film_id"
+            }
+          },
+          "comment": null
+        },
+        "inventory_id": {
+          "column_name": "inventory_id",
+          "u_column_name": "inventory_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "last_update": {
+          "column_name": "last_update",
+          "u_column_name": "last_update",
+          "data_type": "timestamp",
+          "u_type": "timestamp",
+          "is_nullable": "No",
+          "column_default": "current_timestamp()",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "store_id": {
+          "column_name": "store_id",
+          "u_column_name": "store_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_inventory_store",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "store",
+              "u_referenced_table": "store",
+              "referenced_column": "store_id",
+              "u_referenced_column": "store_id"
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::language": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "language",
+      "u_table_name": "language",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "SingleColumn",
+                "column": "language_id",
+                "u_column": "language_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "language_id": {
+          "column_name": "language_id",
+          "u_column_name": "language_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "last_update": {
+          "column_name": "last_update",
+          "u_column_name": "last_update",
+          "data_type": "timestamp",
+          "u_type": "timestamp",
+          "is_nullable": "No",
+          "column_default": "current_timestamp()",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "name": {
+          "column_name": "name",
+          "u_column_name": "name",
+          "data_type": "char(20)",
+          "u_type": "char(20)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 20,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::payment": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "payment",
+      "u_table_name": "payment",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "SingleColumn",
+                "column": "payment_id",
+                "u_column": "payment_id"
+              }
+            ]
+          }
+        },
+        {
+          "ForeignKey": {
+            "columns": [
+              {
+                "constraint_name": "fk_payment_customer",
+                "key_type": "SingleColumn",
+                "column": "customer_id",
+                "u_column": "customer_id",
+                "referenced_table": "customer",
+                "u_referenced_table": "customer",
+                "referenced_column": "customer_id",
+                "u_referenced_column": "customer_id"
+              },
+              {
+                "constraint_name": "fk_payment_rental",
+                "key_type": "SingleColumn",
+                "column": "rental_id",
+                "u_column": "rental_id",
+                "referenced_table": "rental",
+                "u_referenced_table": "rental",
+                "referenced_column": "rental_id",
+                "u_referenced_column": "rental_id"
+              },
+              {
+                "constraint_name": "fk_payment_staff",
+                "key_type": "SingleColumn",
+                "column": "staff_id",
+                "u_column": "staff_id",
+                "referenced_table": "staff",
+                "u_referenced_table": "staff",
+                "referenced_column": "staff_id",
+                "u_referenced_column": "staff_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "amount": {
+          "column_name": "amount",
+          "u_column_name": "amount",
+          "data_type": "decimal(5,2)",
+          "u_type": "decimal(5,2)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 2,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "customer_id": {
+          "column_name": "customer_id",
+          "u_column_name": "customer_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_payment_customer",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "customer",
+              "u_referenced_table": "customer",
+              "referenced_column": "customer_id",
+              "u_referenced_column": "customer_id"
+            }
+          },
+          "comment": null
+        },
+        "last_update": {
+          "column_name": "last_update",
+          "u_column_name": "last_update",
+          "data_type": "timestamp",
+          "u_type": "timestamp",
+          "is_nullable": "Yes",
+          "column_default": "current_timestamp()",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "payment_date": {
+          "column_name": "payment_date",
+          "u_column_name": "payment_date",
+          "data_type": "datetime",
+          "u_type": "datetime",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "payment_id": {
+          "column_name": "payment_id",
+          "u_column_name": "payment_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "rental_id": {
+          "column_name": "rental_id",
+          "u_column_name": "rental_id",
+          "data_type": "int(11)",
+          "u_type": "int(11)",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_payment_rental",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "rental",
+              "u_referenced_table": "rental",
+              "referenced_column": "rental_id",
+              "u_referenced_column": "rental_id"
+            }
+          },
+          "comment": null
+        },
+        "staff_id": {
+          "column_name": "staff_id",
+          "u_column_name": "staff_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_payment_staff",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "staff",
+              "u_referenced_table": "staff",
+              "referenced_column": "staff_id",
+              "u_referenced_column": "staff_id"
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::personen": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "personen",
+      "u_table_name": "personen",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "SingleColumn",
+                "column": "id",
+                "u_column": "id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "biografie": {
+          "column_name": "biografie",
+          "u_column_name": "biografie",
+          "data_type": "text",
+          "u_type": "text",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 65535,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "id": {
+          "column_name": "id",
+          "u_column_name": "id",
+          "data_type": "int(11)",
+          "u_type": "int(11)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "name": {
+          "column_name": "name",
+          "u_column_name": "name",
+          "data_type": "varchar(100)",
+          "u_type": "varchar(100)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 100,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::rental": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "rental",
+      "u_table_name": "rental",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "SingleColumn",
+                "column": "rental_id",
+                "u_column": "rental_id"
+              }
+            ]
+          }
+        },
+        {
+          "ForeignKey": {
+            "columns": [
+              {
+                "constraint_name": "fk_rental_staff",
+                "key_type": "SingleColumn",
+                "column": "staff_id",
+                "u_column": "staff_id",
+                "referenced_table": "staff",
+                "u_referenced_table": "staff",
+                "referenced_column": "staff_id",
+                "u_referenced_column": "staff_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "customer_id": {
+          "column_name": "customer_id",
+          "u_column_name": "customer_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "Unique": {
+              "constraint_name": "rental_date",
+              "constraint_value": "UNIQUE"
+            }
+          },
+          "comment": null
+        },
+        "inventory_id": {
+          "column_name": "inventory_id",
+          "u_column_name": "inventory_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "Unique": {
+              "constraint_name": "rental_date",
+              "constraint_value": "UNIQUE"
+            }
+          },
+          "comment": null
+        },
+        "last_update": {
+          "column_name": "last_update",
+          "u_column_name": "last_update",
+          "data_type": "timestamp",
+          "u_type": "timestamp",
+          "is_nullable": "No",
+          "column_default": "current_timestamp()",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "rental_date": {
+          "column_name": "rental_date",
+          "u_column_name": "rental_date",
+          "data_type": "datetime",
+          "u_type": "datetime",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "Unique": {
+              "constraint_name": "rental_date",
+              "constraint_value": "UNIQUE"
+            }
+          },
+          "comment": null
+        },
+        "rental_id": {
+          "column_name": "rental_id",
+          "u_column_name": "rental_id",
+          "data_type": "int(11)",
+          "u_type": "int(11)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "return_date": {
+          "column_name": "return_date",
+          "u_column_name": "return_date",
+          "data_type": "datetime",
+          "u_type": "datetime",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "staff_id": {
+          "column_name": "staff_id",
+          "u_column_name": "staff_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_rental_staff",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "staff",
+              "u_referenced_table": "staff",
+              "referenced_column": "staff_id",
+              "u_referenced_column": "staff_id"
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::staff": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "staff",
+      "u_table_name": "staff",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "SingleColumn",
+                "column": "staff_id",
+                "u_column": "staff_id"
+              }
+            ]
+          }
+        },
+        {
+          "ForeignKey": {
+            "columns": [
+              {
+                "constraint_name": "fk_staff_address",
+                "key_type": "SingleColumn",
+                "column": "address_id",
+                "u_column": "address_id",
+                "referenced_table": "address",
+                "u_referenced_table": "address",
+                "referenced_column": "address_id",
+                "u_referenced_column": "address_id"
+              },
+              {
+                "constraint_name": "fk_staff_store",
+                "key_type": "SingleColumn",
+                "column": "store_id",
+                "u_column": "store_id",
+                "referenced_table": "store",
+                "u_referenced_table": "store",
+                "referenced_column": "store_id",
+                "u_referenced_column": "store_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "active": {
+          "column_name": "active",
+          "u_column_name": "active",
+          "data_type": "tinyint(1)",
+          "u_type": "tinyint(1)",
+          "is_nullable": "No",
+          "column_default": "1",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 3,
+          "numeric_scale": 0,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "address_id": {
+          "column_name": "address_id",
+          "u_column_name": "address_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_staff_address",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "address",
+              "u_referenced_table": "address",
+              "referenced_column": "address_id",
+              "u_referenced_column": "address_id"
+            }
+          },
+          "comment": null
+        },
+        "email": {
+          "column_name": "email",
+          "u_column_name": "email",
+          "data_type": "varchar(50)",
+          "u_type": "varchar(50)",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "first_name": {
+          "column_name": "first_name",
+          "u_column_name": "first_name",
+          "data_type": "varchar(45)",
+          "u_type": "varchar(45)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 45,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "last_name": {
+          "column_name": "last_name",
+          "u_column_name": "last_name",
+          "data_type": "varchar(45)",
+          "u_type": "varchar(45)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 45,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "last_update": {
+          "column_name": "last_update",
+          "u_column_name": "last_update",
+          "data_type": "timestamp",
+          "u_type": "timestamp",
+          "is_nullable": "No",
+          "column_default": "current_timestamp()",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "password": {
+          "column_name": "password",
+          "u_column_name": "password",
+          "data_type": "varchar(40)",
+          "u_type": "varchar(40)",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 40,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "picture": {
+          "column_name": "picture",
+          "u_column_name": "picture",
+          "data_type": "mediumblob",
+          "u_type": "mediumblob",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 16777215,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "staff_id": {
+          "column_name": "staff_id",
+          "u_column_name": "staff_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        },
+        "store_id": {
+          "column_name": "store_id",
+          "u_column_name": "store_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_staff_store",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "store",
+              "u_referenced_table": "store",
+              "referenced_column": "store_id",
+              "u_referenced_column": "store_id"
+            }
+          },
+          "comment": null
+        },
+        "username": {
+          "column_name": "username",
+          "u_column_name": "username",
+          "data_type": "varchar(16)",
+          "u_type": "varchar(16)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 16,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::store": {
+      "object_type": "BaseTable",
+      "u_imports": [],
+      "table_name": "store",
+      "u_table_name": "store",
+      "table_properties": [
+        {
+          "PrimaryKey": {
+            "columns": [
+              {
+                "constraint_name": "PRIMARY",
+                "key_type": "SingleColumn",
+                "column": "store_id",
+                "u_column": "store_id"
+              }
+            ]
+          }
+        },
+        {
+          "ForeignKey": {
+            "columns": [
+              {
+                "constraint_name": "fk_store_address",
+                "key_type": "SingleColumn",
+                "column": "address_id",
+                "u_column": "address_id",
+                "referenced_table": "address",
+                "u_referenced_table": "address",
+                "referenced_column": "address_id",
+                "u_referenced_column": "address_id"
+              }
+            ]
+          }
+        }
+      ],
+      "comment": null,
+      "attributes": {
+        "address_id": {
+          "column_name": "address_id",
+          "u_column_name": "address_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_store_address",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "address",
+              "u_referenced_table": "address",
+              "referenced_column": "address_id",
+              "u_referenced_column": "address_id"
+            }
+          },
+          "comment": null
+        },
+        "last_update": {
+          "column_name": "last_update",
+          "u_column_name": "last_update",
+          "data_type": "timestamp",
+          "u_type": "timestamp",
+          "is_nullable": "No",
+          "column_default": "current_timestamp()",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "manager_staff_id": {
+          "column_name": "manager_staff_id",
+          "u_column_name": "manager_staff_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "Unique": {
+              "constraint_name": "idx_unique_manager",
+              "constraint_value": "UNIQUE"
+            }
+          },
+          "comment": null
+        },
+        "store_id": {
+          "column_name": "store_id",
+          "u_column_name": "store_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": true,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            }
+          },
+          "comment": null
+        }
+      }
+    }
+  },
+  "views": {
+    "def::sakila::actor_info": {
+      "object_type": "View",
+      "u_imports": [],
+      "table_name": "actor_info",
+      "u_table_name": "actor_info",
+      "table_properties": [],
+      "comment": null,
+      "attributes": {
+        "actor_id": {
+          "column_name": "actor_id",
+          "u_column_name": "actor_id",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": "0",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "film_info": {
+          "column_name": "film_info",
+          "u_column_name": "film_info",
+          "data_type": "mediumtext",
+          "u_type": "mediumtext",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 16777215,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "first_name": {
+          "column_name": "first_name",
+          "u_column_name": "first_name",
+          "data_type": "varchar(45)",
+          "u_type": "varchar(45)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 45,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "last_name": {
+          "column_name": "last_name",
+          "u_column_name": "last_name",
+          "data_type": "varchar(45)",
+          "u_type": "varchar(45)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 45,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::customer_list": {
+      "object_type": "View",
+      "u_imports": [],
+      "table_name": "customer_list",
+      "u_table_name": "customer_list",
+      "table_properties": [],
+      "comment": null,
+      "attributes": {
+        "ID": {
+          "column_name": "ID",
+          "u_column_name": "ID",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": "0",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "SID": {
+          "column_name": "SID",
+          "u_column_name": "SID",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "address": {
+          "column_name": "address",
+          "u_column_name": "address",
+          "data_type": "varchar(50)",
+          "u_type": "varchar(50)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "city": {
+          "column_name": "city",
+          "u_column_name": "city",
+          "data_type": "varchar(50)",
+          "u_type": "varchar(50)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "country": {
+          "column_name": "country",
+          "u_column_name": "country",
+          "data_type": "varchar(50)",
+          "u_type": "varchar(50)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "name": {
+          "column_name": "name",
+          "u_column_name": "name",
+          "data_type": "varchar(91)",
+          "u_type": "varchar(91)",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 91,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "notes": {
+          "column_name": "notes",
+          "u_column_name": "notes",
+          "data_type": "varchar(6)",
+          "u_type": "varchar(6)",
+          "is_nullable": "No",
+          "column_default": "''",
+          "is_primary_key": false,
+          "character_maximum_length": 6,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "phone": {
+          "column_name": "phone",
+          "u_column_name": "phone",
+          "data_type": "varchar(20)",
+          "u_type": "varchar(20)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 20,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "zip code": {
+          "column_name": "zip code",
+          "u_column_name": "zip code",
+          "data_type": "varchar(10)",
+          "u_type": "varchar(10)",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 10,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::film_list": {
+      "object_type": "View",
+      "u_imports": [],
+      "table_name": "film_list",
+      "u_table_name": "film_list",
+      "table_properties": [],
+      "comment": null,
+      "attributes": {
+        "FID": {
+          "column_name": "FID",
+          "u_column_name": "FID",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "Yes",
+          "column_default": "0",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {},
+          "comment": null
+        },
+        "actors": {
+          "column_name": "actors",
+          "u_column_name": "actors",
+          "data_type": "mediumtext",
+          "u_type": "mediumtext",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 16777215,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "category": {
+          "column_name": "category",
+          "u_column_name": "category",
+          "data_type": "varchar(25)",
+          "u_type": "varchar(25)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 25,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "description": {
+          "column_name": "description",
+          "u_column_name": "description",
+          "data_type": "text",
+          "u_type": "text",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 65535,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "length": {
+          "column_name": "length",
+          "u_column_name": "length",
+          "data_type": "smallint(5) unsigned",
+          "u_type": "smallint(5) unsigned",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "constraints": {},
+          "comment": null
+        },
+        "price": {
+          "column_name": "price",
+          "u_column_name": "price",
+          "data_type": "decimal(4,2)",
+          "u_type": "decimal(4,2)",
+          "is_nullable": "Yes",
+          "column_default": "4.99",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 4,
+          "numeric_scale": 2,
+          "constraints": {},
+          "comment": null
+        },
+        "rating": {
+          "column_name": "rating",
+          "u_column_name": "rating",
+          "data_type": "enum('G','PG','PG-13','R','NC-17')",
+          "u_type": "enum('G','PG','PG-13','R','NC-17')",
+          "is_nullable": "Yes",
+          "column_default": "'G'",
+          "is_primary_key": false,
+          "character_maximum_length": 5,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "title": {
+          "column_name": "title",
+          "u_column_name": "title",
+          "data_type": "varchar(255)",
+          "u_type": "varchar(255)",
+          "is_nullable": "Yes",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 255,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::nicer_but_slower_film_list": {
+      "object_type": "View",
+      "u_imports": [],
+      "table_name": "nicer_but_slower_film_list",
+      "u_table_name": "nicer_but_slower_film_list",
+      "table_properties": [],
+      "comment": null,
+      "attributes": {
+        "FID": {
+          "column_name": "FID",
+          "u_column_name": "FID",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "Yes",
+          "column_default": "0",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {},
+          "comment": null
+        },
+        "actors": {
+          "column_name": "actors",
+          "u_column_name": "actors",
+          "data_type": "mediumtext",
+          "u_type": "mediumtext",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 16777215,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "category": {
+          "column_name": "category",
+          "u_column_name": "category",
+          "data_type": "varchar(25)",
+          "u_type": "varchar(25)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 25,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "description": {
+          "column_name": "description",
+          "u_column_name": "description",
+          "data_type": "text",
+          "u_type": "text",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 65535,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "length": {
+          "column_name": "length",
+          "u_column_name": "length",
+          "data_type": "smallint(5) unsigned",
+          "u_type": "smallint(5) unsigned",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 5,
+          "numeric_scale": 0,
+          "constraints": {},
+          "comment": null
+        },
+        "price": {
+          "column_name": "price",
+          "u_column_name": "price",
+          "data_type": "decimal(4,2)",
+          "u_type": "decimal(4,2)",
+          "is_nullable": "Yes",
+          "column_default": "4.99",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 4,
+          "numeric_scale": 2,
+          "constraints": {},
+          "comment": null
+        },
+        "rating": {
+          "column_name": "rating",
+          "u_column_name": "rating",
+          "data_type": "enum('G','PG','PG-13','R','NC-17')",
+          "u_type": "enum('G','PG','PG-13','R','NC-17')",
+          "is_nullable": "Yes",
+          "column_default": "'G'",
+          "is_primary_key": false,
+          "character_maximum_length": 5,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "title": {
+          "column_name": "title",
+          "u_column_name": "title",
+          "data_type": "varchar(255)",
+          "u_type": "varchar(255)",
+          "is_nullable": "Yes",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 255,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::sales_by_film_category": {
+      "object_type": "View",
+      "u_imports": [],
+      "table_name": "sales_by_film_category",
+      "u_table_name": "sales_by_film_category",
+      "table_properties": [],
+      "comment": null,
+      "attributes": {
+        "category": {
+          "column_name": "category",
+          "u_column_name": "category",
+          "data_type": "varchar(25)",
+          "u_type": "varchar(25)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 25,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "total_sales": {
+          "column_name": "total_sales",
+          "u_column_name": "total_sales",
+          "data_type": "decimal(27,2)",
+          "u_type": "decimal(27,2)",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 27,
+          "numeric_scale": 2,
+          "constraints": {},
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::sales_by_store": {
+      "object_type": "View",
+      "u_imports": [],
+      "table_name": "sales_by_store",
+      "u_table_name": "sales_by_store",
+      "table_properties": [],
+      "comment": null,
+      "attributes": {
+        "manager": {
+          "column_name": "manager",
+          "u_column_name": "manager",
+          "data_type": "varchar(91)",
+          "u_type": "varchar(91)",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 91,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "store": {
+          "column_name": "store",
+          "u_column_name": "store",
+          "data_type": "varchar(101)",
+          "u_type": "varchar(101)",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 101,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "total_sales": {
+          "column_name": "total_sales",
+          "u_column_name": "total_sales",
+          "data_type": "decimal(27,2)",
+          "u_type": "decimal(27,2)",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 27,
+          "numeric_scale": 2,
+          "constraints": {},
+          "comment": null
+        }
+      }
+    },
+    "def::sakila::staff_list": {
+      "object_type": "View",
+      "u_imports": [],
+      "table_name": "staff_list",
+      "u_table_name": "staff_list",
+      "table_properties": [],
+      "comment": null,
+      "attributes": {
+        "ID": {
+          "column_name": "ID",
+          "u_column_name": "ID",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": "0",
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "SID": {
+          "column_name": "SID",
+          "u_column_name": "SID",
+          "data_type": "int(10) unsigned",
+          "u_type": "int(10) unsigned",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": null,
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "address": {
+          "column_name": "address",
+          "u_column_name": "address",
+          "data_type": "varchar(50)",
+          "u_type": "varchar(50)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "city": {
+          "column_name": "city",
+          "u_column_name": "city",
+          "data_type": "varchar(50)",
+          "u_type": "varchar(50)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "country": {
+          "column_name": "country",
+          "u_column_name": "country",
+          "data_type": "varchar(50)",
+          "u_type": "varchar(50)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 50,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "name": {
+          "column_name": "name",
+          "u_column_name": "name",
+          "data_type": "varchar(91)",
+          "u_type": "varchar(91)",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 91,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        },
+        "phone": {
+          "column_name": "phone",
+          "u_column_name": "phone",
+          "data_type": "varchar(20)",
+          "u_type": "varchar(20)",
+          "is_nullable": "No",
+          "column_default": null,
+          "is_primary_key": false,
+          "character_maximum_length": 20,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {
+            "NotNull": {
+              "constraint_name": "",
+              "constraint_value": ""
+            }
+          },
+          "comment": null
+        },
+        "zip code": {
+          "column_name": "zip code",
+          "u_column_name": "zip code",
+          "data_type": "varchar(10)",
+          "u_type": "varchar(10)",
+          "is_nullable": "Yes",
+          "column_default": "NULL",
+          "is_primary_key": false,
+          "character_maximum_length": 10,
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "constraints": {},
+          "comment": null
+        }
+      }
+    }
+  }
+}

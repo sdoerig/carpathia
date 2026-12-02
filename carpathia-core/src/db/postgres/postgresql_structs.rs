@@ -7,7 +7,14 @@ use carpathia_adr::adr::abstract_db_repr::{
 use log::debug;
 
 #[derive(sqlx::FromRow, serde::Serialize, Clone, Debug, PartialEq, Eq, Hash)]
+pub(crate) struct PgSchemaDbName {
+    pub schema: String,
+    pub database_name: String,
+}
+
+#[derive(sqlx::FromRow, serde::Serialize, Clone, Debug, PartialEq, Eq, Hash)]
 pub(crate) struct PgColumnInfo {
+    pub secure_namespace: String,
     pub object_type: String,
     pub table_schema: String,
     pub table_name: String,
@@ -93,9 +100,11 @@ impl From<PgColumnInfo> for AbstractAttribute {
             is_primary_key: pg_column_info
                 .constraints
                 .contains_key(&ConstraintType::PrimaryKey),
-            character_maximum_length: pg_column_info.character_maximum_length,
-            numeric_precision: pg_column_info.numeric_precision,
-            numeric_scale: pg_column_info.numeric_scale,
+            character_maximum_length: pg_column_info
+                .character_maximum_length
+                .map(|len| len as i64),
+            numeric_precision: pg_column_info.numeric_precision.map(|prec| prec as i64),
+            numeric_scale: pg_column_info.numeric_scale.map(|scale| scale as i64),
             column_default: pg_column_info.column_default,
 
             constraints: pg_column_info.constraints,
@@ -149,6 +158,7 @@ impl PgConstraintMap {
     PartialOrd,
 )]
 pub(crate) struct PgConstraintInfo {
+    pub secure_namespace: String,
     pub schema_name: String,
     pub relation_name: String,
     pub attribute_name: String,
