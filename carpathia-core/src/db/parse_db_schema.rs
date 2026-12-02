@@ -50,24 +50,37 @@ mod tests {
     use carpathia_adr::adr::abstract_db_repr::AbstractTableRepr;
     use carpathia_adr::db_type::db_to_user_type_structs::Types;
 
-    fn setup_test_config(type_mapping: Option<&PathBuf>) -> CarpathiaConfig {
+    fn setup_test_config(db_type: DbType, type_mapping: Option<&PathBuf>) -> CarpathiaConfig {
         // Load .env.test (if available)
-
-        let db_type = match std::env::var("TEST_DB_TYPE") {
-            Ok(s) => s.parse::<DbType>().unwrap_or(DbType::Postgres),
-            Err(_) => DbType::Postgres,
+        let (db_host, db_port, db_user, db_password, db_name) = match db_type {
+            DbType::Postgres => (
+                "localhost".to_string(),
+                5432,
+                "postgres".to_string(),
+                "postgres".to_string(),
+                "carpathia".to_string(),
+            ),
+            DbType::MySql => (
+                "127.0.0.1".to_string(),
+                3306,
+                "root".to_string(),
+                "root".to_string(),
+                "carpathia".to_string(),
+            ),
+            DbType::Dummy => {
+                panic!("Dummy database type is not supported for testing");
+            }
         };
         //println!("Using database type: {:?}", db_type);
-        let db_host = std::env::var("TEST_DB_HOST").unwrap_or_else(|_| "localhost".to_string());
+        let db_host = std::env::var("TEST_DB_HOST").unwrap_or(db_host);
         let db_port = match std::env::var("TEST_DB_PORT") {
-            Ok(s) => s.parse::<i32>().unwrap_or(5432),
-            Err(_) => 5432,
+            Ok(s) => s.parse::<i32>().unwrap_or(db_port),
+            Err(_) => db_port,
         };
-        let db_user = std::env::var("TEST_DB_USER").unwrap_or_else(|_| "postgres".to_string());
-        let db_password =
-            std::env::var("TEST_DB_PASSWORD").unwrap_or_else(|_| "postgres".to_string());
+        let db_user = std::env::var("TEST_DB_USER").unwrap_or(db_user);
+        let db_password = std::env::var("TEST_DB_PASSWORD").unwrap_or(db_password);
 
-        let db_name = std::env::var("TEST_DB_NAME").unwrap_or_else(|_| "carpathia".to_string());
+        let db_name = std::env::var("TEST_DB_NAME").unwrap_or(db_name);
         let db_type_mapping = if let Some(mapping) = type_mapping {
             PathBuf::from(env!("CARGO_MANIFEST_DIR"))
                 .parent()
@@ -83,7 +96,6 @@ mod tests {
             .db_user(db_user)
             .db_password(db_password)
             .db_name(&db_name)
-            .db_type(db_type)
             .cache_modus(crate::configuration::conf_enums::CacheModus::BypassCache)
             .carpathia_type_mapping(db_type_mapping)
             .output_directory("./output".to_string())
@@ -217,7 +229,7 @@ mod tests {
     async fn test_db_schema_parser_no_type_mapping() {
         // load .env.test if available.
         dotenv::from_filename(".env.test").ok();
-        let config = setup_test_config(None);
+        let config = setup_test_config(DbType::Postgres, None);
         let schema = DbSchemaParser::parse_schema(&config).await.unwrap();
         assert!(
             !schema.tables.is_empty(),
@@ -239,7 +251,7 @@ mod tests {
     async fn test_db_schema_parser_mysql_no_type_mapping() {
         // load .env_mysql.test if available.
         dotenv::from_filename(".env_mysql.test").ok();
-        let config = setup_test_config(None);
+        let config = setup_test_config(DbType::MySql, None);
         let schema = DbSchemaParser::parse_schema(&config).await.unwrap();
         assert!(
             !schema.tables.is_empty(),
@@ -253,8 +265,10 @@ mod tests {
     async fn test_db_schema_parser_mysql_with_type_mapping() {
         // load .env_mysql.test if available.
         dotenv::from_filename(".env_mysql.test").ok();
-        let config =
-            setup_test_config(Some(&PathBuf::from("fixtures/carpathia_type_mapping.json")));
+        let config = setup_test_config(
+            DbType::MySql,
+            Some(&PathBuf::from("fixtures/carpathia_type_mapping.json")),
+        );
         let schema = DbSchemaParser::parse_schema(&config).await.unwrap();
         assert!(
             !schema.tables.is_empty(),
@@ -275,8 +289,10 @@ mod tests {
     async fn test_db_schema_parser_with_type_mapping() {
         // load .env.test if available.
         dotenv::from_filename(".env.test").ok();
-        let config =
-            setup_test_config(Some(&PathBuf::from("fixtures/carpathia_type_mapping.json")));
+        let config = setup_test_config(
+            DbType::Postgres,
+            Some(&PathBuf::from("fixtures/carpathia_type_mapping.json")),
+        );
         let schema = DbSchemaParser::parse_schema(&config).await.unwrap();
         assert!(
             !schema.tables.is_empty(),
@@ -297,7 +313,7 @@ mod tests {
     #[tokio::test]
     async fn test_db_types() {
         dotenv::from_filename(".env.test").ok();
-        let mut config = setup_test_config(None);
+        let mut config = setup_test_config(DbType::Postgres, None);
         config.print_db_types = true;
         let abstr_db_repr = DbSchemaParser::parse_schema(&config).await.unwrap();
         let db_types = match get_db_types(&config.type_map, &abstr_db_repr) {

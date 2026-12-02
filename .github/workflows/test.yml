@@ -133,7 +133,7 @@ jobs:
             sleep 1
           done
           mysql -h 127.0.0.1 -uroot -proot carpathia < fixtures/mysql-sakila-schema.sql
-          rm -f .env.test
+          rm -f .env_mysql.test
 
       - name: Run Tests with Coverage MariaDB (tarpaulin)
         run: |
