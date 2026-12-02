@@ -62,7 +62,7 @@ flowchart TB
     USER["You"] -->|"write templates (or unpack a pack)"| TPL["carpathia-templates<br/>bundled template packs"]
     CLI["carpathia-cli<br/>command line"] --> CORE["carpathia-core<br/>introspection · cache · rendering"]
     CORE -->|"builds & enriches"| ADR["carpathia-adr<br/>Abstract Database Representation<br/>the template contract"]
-    CORE --> DB[("PostgreSQL 13–18 · MariaDB 10.5+")]
+    CORE --> DB[("PostgreSQL 13–18 · MariaDB 10-13")]
     ADR -->|"rendered with"| YOUR["your Tera templates"]
     YOUR --> OUT["generated code<br/>in any language"]
 ```
