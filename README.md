@@ -94,7 +94,7 @@ Integration tests run against the [Pagila](https://github.com/devrimgunduz/pagil
 
 ```bash
 cargo test --features postgres  -- --test-threads=1
-cargo test --features mariadb   -- --test-threads=1
+cargo test --features mysql   -- --test-threads=1
 ```
 
 ## License

@@ -150,7 +150,7 @@ All ADR fields are available in templates: `{{ table.u_table_name }}`, `{{ attr.
 
 ## 🧩 Extending carpathia-core
 
-- Implement `DatabaseQuerier` for another database (MySQL, SQLite, ...) and wire it into `DbSchemaParser`.
+- Implement `DatabaseQuerier` for another database (MySQL, SQLite, ...) and wire it into `DbSchemaParser`. Write a mapping towards the `AbstractDatabaseRepresentation`
 - Add new `TemplateType` dispatches for new output categories (e.g. documentation, DTOs).
 - Enhance the type mapping with your own imports and macros.
 
