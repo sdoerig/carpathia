@@ -1,14 +1,14 @@
-# carpathia-cli — Generate Code from PostgreSQL Schemas
+# carpathia-cli — Generate Code from PostgreSQL and MariaDB Schemas
 
 > **Write templates. Generate code. Never write boilerplate again.**
 
-`carpathia` is a command-line tool that connects to a PostgreSQL database, extracts its schema (tables, views, materialized views, columns, constraints), and generates code from Tera templates you define. It is language-agnostic: the engine renders whatever your templates describe — Rust, SQL, TypeScript, documentation, anything.
+`carpathia` is a command-line tool that connects to a PostgreSQL or MariaDB database, extracts its schema (tables, views, materialized views, columns, constraints), and generates code from Tera templates you define. It is language-agnostic: the engine renders whatever your templates describe — Rust, SQL, TypeScript, documentation, anything.
 
 It is **not an ORM** and never will be. carpathia is declarative: you decide what gets generated and what it looks like.
 
 A built-in hash-based cache makes regeneration fast — only entities whose schema or template changed are re-rendered, and rendered files whose template or database object disappeared are cleaned up. Generated output is deterministic, so it checks cleanly into git.
 
-Currently supported: PostgreSQL (MySQL and SQLite are planned). Functional but in beta — use it, test it, and help shape its future! 🚀
+Currently supported: PostgreSQL 13–18 and MariaDB 10–13 (MySQL and SQLite are planned). Functional but in beta — use it, test it, and help shape its future! 🚀
 
 ## 📦 The carpathia Workspace
 
@@ -36,7 +36,7 @@ cargo build --release
 # binary: target/release/carpathia
 ```
 
-You'll also need a PostgreSQL server with a schema to generate from — the [Pagila](https://github.com/devrimgunduz/pagila-src) sample database works great.
+You'll also need a database server with a schema to generate from — the [Pagila](https://github.com/devrimgunduz/pagila-src) sample database works great for PostgreSQL; for MariaDB, a Sakila-style fixture does the job.
 
 ### 2. Unpack a Template Pack (Optional)
 
@@ -53,10 +53,20 @@ The unpacked templates are now **yours**: edit them, extend them, or replace the
 Generate a skeleton type-mapping file containing every type your schema uses:
 
 ```bash
+# PostgreSQL
 carpathia execute \
+    --db-type postgres \
     --db-host localhost --db-port 5432 \
     --db-username postgres --db-password postgres \
     --db-name pagila \
+    --print-db-types > carpathia_type_mapping.json
+
+# MariaDB (uses the `mysql` db-type and the MariaDB port 3306)
+carpathia execute \
+    --db-type mysql \
+    --db-host localhost --db-port 3306 \
+    --db-username root --db-password my-secret \
+    --db-name sakila \
     --print-db-types > carpathia_type_mapping.json
 ```
 
@@ -76,7 +86,7 @@ Fill in the `u_type` (your target type) and `u_import` (the import it needs) pai
 }
 ```
 
-`db_to_code_names_mapping` renames database identifiers to language-safe names — every table, column, and constraint gets a `u_`-prefixed counterpart your templates can use.
+`db_to_code_names_mapping` renames database identifiers to language-safe names — every table, column, and constraint gets a `u_`-prefixed counterpart your templates can use. The type names in the mapping are the ones your database reports — run `--print-db-types` once per database type, because PostgreSQL and MariaDB report different type names.
 
 ### 4. Inspect the Template Contract (Optional)
 
@@ -99,10 +109,21 @@ The printed structure is a contract: any field prefixed with `u_` is one you def
 ### 5. Generate
 
 ```bash
+# PostgreSQL
 carpathia execute \
+    --db-type postgres \
     --db-host localhost --db-port 5432 \
     --db-username postgres --db-password postgres \
     --db-name pagila \
+    --template-directory ./templates \
+    --output-directory ./generated
+
+# MariaDB
+carpathia execute \
+    --db-type mysql \
+    --db-host localhost --db-port 3306 \
+    --db-username root --db-password my-secret \
+    --db-name sakila \
     --template-directory ./templates \
     --output-directory ./generated
 ```
@@ -147,12 +168,14 @@ carpathia execute [OPTIONS] --db-host <HOST> --db-port <PORT> \
 --db-username <USER>       database user — read-only access is sufficient
 --db-password <PASSWORD>   database password
 --db-name <NAME>           database to generate code for
---db-type <TYPE>           currently only `postgres` [default: postgres]
+--db-type <TYPE>           `postgres` (PostgreSQL 13–18) or `mysql` (MariaDB 10–13) [default: postgres]
 --cache-modus <MODUS>      `use-cache` (default) or `bypass-cache`
 --print-schema             print the JSON your templates receive, then exit
 --print-internal-schema    print the internal representation (debugging), then exit
 --print-db-types           print a skeleton type-mapping file, then exit
 ```
+
+> **MariaDB note:** MariaDB is selected with `--db-type mysql` (MariaDB speaks the MySQL protocol). MariaDB support covers primary, foreign and composite keys.
 
 ## 📜 License
 

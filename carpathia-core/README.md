@@ -1,18 +1,18 @@
 # carpathia-core — The Engine Behind Code Generation
 
-> A reusable Rust library for parsing PostgreSQL schemas and generating code via Tera templates. No CLI required.
+> A reusable Rust library for parsing PostgreSQL and MariaDB schemas and generating code via Tera templates. No CLI required.
 
 `carpathia-core` is the engine behind the [`carpathia-cli`](https://github.com/sdoerig/carpathia) tool. It introspects your database, builds a canonical schema model, and renders whatever code you describe in Tera templates — in any language, not just Rust.
 
 Use it directly in your own tools, build scripts, or CI pipelines:
 
-1. **Introspect** — connect to PostgreSQL and extract schema metadata (tables, views, constraints, comments, user-defined types).
+1. **Introspect** — connect to PostgreSQL or MariaDB and extract schema metadata (tables, views, constraints, comments, user-defined types).
 2. **Represent** — turn the schema into an [`AbstractDbRepr`](https://crates.io/crates/carpathia-adr) (ADR): the canonical, deterministic, serializable contract shared with your templates.
 3. **Render** — execute your Tera templates with full schema context, generating only what has changed.
 
 ```mermaid
 flowchart LR
-    DB[(PostgreSQL 13–18, MariaDB 10-13)] -->|DbSchemaParser| ADR[AbstractDbRepr\ncarpathia-adr]
+    DB[(PostgreSQL 13–18, MariaDB 10–13)] -->|DbSchemaParser| ADR[AbstractDbRepr\ncarpathia-adr]
     ADR -->|TemplateEngine +\nBlake3 cache| TPL[Tera templates]
     TPL --> OUT[generated code]
 ```
@@ -21,11 +21,11 @@ flowchart LR
 
 ## ✅ Features
 
-- 🧠 **Schema extraction** — full PostgreSQL introspection: tables, views, constraints, primary and foreign keys, comments, and user-defined types. Tested against PostgreSQL 13–18.
+- 🧠 **Schema extraction** — full introspection for PostgreSQL and MariaDB: tables, views, constraints, primary and foreign keys, comments, and user-defined types. Tested against PostgreSQL 13–18 and MariaDB 10–13.
 - 📜 **Canonical representation** — the ADR (provided by the [`carpathia-adr`](https://github.com/sdoerig/carpathia/tree/main/carpathia-adr) crate) is the stable contract between parser and template engine.
 - ⚡ **Delta-aware regeneration** — a Blake3-based cache (`carpathia_cache.json`) stores hashes of each table's/view's schema and each template's content. Only changed entities are re-rendered — and rendered files whose template or database object disappeared are cleaned up.
 - 🧩 **Tera template engine** — render any output: Rust structs, DTOs, SQL, documentation, you name it.
-- 🔄 **Type &amp; name mappings** — map database types (`text` → `String`, `uuid` → `Uuid`) and rename database identifiers to language-safe names (e.g. a table called `match` becomes valid Rust).
+- 🔄 **Type & name mappings** — map database types (`text` → `String`, `uuid` → `Uuid`) and rename database identifiers to language-safe names (e.g. a table called `match` becomes valid Rust).
 - 📦 **Template bootstrap** — unpack a ready-made example template pack to disk so you don't start from zero.
 - 🔌 **Extensible** — add support for other databases by implementing the `DatabaseQuerier` trait.
 
@@ -49,6 +49,7 @@ use carpathia_core::generator::template_engine::TemplateEngine;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // PostgreSQL
     let config = CarpathiaConfigBuilder::new()
         .db_type(DbType::Postgres)
         .db_host("localhost")
@@ -73,6 +74,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+For MariaDB, select `DbType::MySql` (MariaDB speaks the MySQL protocol) and set the MariaDB port:
+
+```rust
+let config = CarpathiaConfigBuilder::new()
+    .db_type(DbType::MySql)
+    .db_host("localhost")
+    .db_port(3306)
+    .db_user("root")
+    .db_password("my-secret")
+    .db_name("sakila")
+    // ... remaining settings as above ...
+    .build()?;
+```
+
 ### First run: build your type mapping
 
 Before you can map database types to your own types, you need to know which types your schema uses. Flip on `print_db_types` (or call `get_db_types`) to get a skeleton mapping file:
@@ -85,7 +100,7 @@ let config = CarpathiaConfigBuilder::new()
     .build()?;
 ```
 
-Fill in the printed `u_type` / `u_import` pairs, save the file as your type mapping, and point `carpathia_type_mapping` at it.
+Fill in the printed `u_type` / `u_import` pairs, save the file as your type mapping, and point `carpathia_type_mapping` at it. The type names are the ones your database reports, so generate the skeleton once per database type — PostgreSQL and MariaDB report different type names.
 
 ### Start from a template pack
 
@@ -126,7 +141,7 @@ All ADR fields are available in templates: `{{ table.u_table_name }}`, `{{ attr.
 | Module          | Contents                                                                                      |
 | --------------- | --------------------------------------------------------------------------------------------- |
 | `configuration` | `CarpathiaConfigBuilder`, `DbType`, `CacheModus`, `InitTemplate` enums, config file reading   |
-| `db`            | `DbSchemaParser::parse_schema`, the `DatabaseQuerier` trait, PostgreSQL implementation        |
+| `db`            | `DbSchemaParser::parse_schema`, the `DatabaseQuerier` trait, PostgreSQL and MariaDB implementations |
 | `generator`     | `TemplateEngine::generate_code`, template discovery and dispatch (`Template`, `TemplateType`) |
 | `cache`         | `Cache`, hash-based change detection in `carpathia_cache.json`                                |
 | `templates`     | `extract_to_disk`, embedded example template packs                                            |
@@ -141,12 +156,13 @@ All ADR fields are available in templates: `{{ table.u_table_name }}`, `{{ attr.
 
 ## 🧪 Testing
 
-Integration tests run against the [Pagila](https://github.com/devrimgunduz/pagila-src) sample schema and need a reachable PostgreSQL instance (see `.env.test`):
+Integration tests run against the [Pagila](https://github.com/devrimgunduz/pagila-src) sample schema for PostgreSQL and an equivalent MariaDB fixture, and need reachable database instances (see `.env.test`):
 
 ```bash
-cargo test --features postgres -- --test-threads=1 
+cargo test --features postgres -- --test-threads=1
+cargo test --features mysql  -- --test-threads=1
 ```
-If you do not have a PostgreSQL instance, skip `--features postgres` to start with.
+If you do not have a database instance, skip `--features postgres` / `--features mariadb` to start with.
 
 ## 📜 License
 
