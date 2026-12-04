@@ -3,12 +3,10 @@ use crate::db::mysql::mysql_enums::MySqlObjectType;
 use crate::db::mysql::mysql_structs::MySqlInfo;
 use crate::return_values::carpathia_errors::CarpathiaError;
 use crate::{configuration::carpathia_conf::CarpathiaConfig, db::traits::DatabaseQuerier};
-#[allow(unused_imports)]
 use carpathia_adr::adr::abstract_db_repr::{
     ABSTRACT_DB_REPR_VERSION, AbstractAttribute, AbstractDbRepr, AbstractTableRepr, ObjectType,
 };
-#[allow(unused_imports)]
-use log::{debug, error, info};
+use log::{debug, info};
 pub(crate) struct MySqlQuerier;
 
 const LIMIT: i32 = 1000;
@@ -100,7 +98,7 @@ limit ?
 offset ?
     ;
 ";
-#[allow(dead_code)]
+
 impl DatabaseQuerier for MySqlQuerier {
     async fn get_schema(config: &CarpathiaConfig) -> Result<AbstractDbRepr, CarpathiaError> {
         #[allow(unused_variables)]

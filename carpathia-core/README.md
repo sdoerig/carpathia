@@ -35,7 +35,7 @@ Add it to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-carpathia-core = "0.3.0"
+carpathia-core = "0"
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
@@ -150,7 +150,7 @@ All ADR fields are available in templates: `{{ table.u_table_name }}`, `{{ attr.
 
 ## 🧩 Extending carpathia-core
 
-- Implement `DatabaseQuerier` for another database (MySQL, SQLite, ...) and wire it into `DbSchemaParser`. Write a mapping towards the `AbstractDatabaseRepresentation`
+- Implement `DatabaseQuerier` for another database (MsSQL, SQLite, ...) and wire it into `DbSchemaParser`. Write a mapping towards the `AbstractDatabaseRepresentation`
 - Add new `TemplateType` dispatches for new output categories (e.g. documentation, DTOs).
 - Enhance the type mapping with your own imports and macros.
 
@@ -166,7 +166,7 @@ If you do not have a database instance, skip `--features postgres` / `--features
 
 ## 📜 License
 
-Licensed under [Apache-2.0](./LICENSE-APACHE) and/or [MIT](./LICENSE-MIT). 
+Licensed under [Apache-2.0](./LICENSE-APACHE) or [MIT](./LICENSE-MIT). 
 
 ## 🤝 Contributing
 

@@ -103,7 +103,7 @@ This crate is part of the carpathia workspace and follows its [alpha status](htt
 
 ## License
 
-Licensed under [Apache-2.0](./LICENSE-APACHE) and/or [MIT](./LICENSE-MIT). 
+Licensed under [Apache-2.0](./LICENSE-APACHE) or [MIT](./LICENSE-MIT). 
 
 ## Contributing
 

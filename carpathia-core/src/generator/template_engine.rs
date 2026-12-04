@@ -174,6 +174,9 @@ impl TemplateEngine {
                             .contains(&template_file_name.to_string_lossy().to_string())
                     {
                         let mut ctx = Context::new();
+                        ctx.insert("schema", &adr_template_data.schema);
+                        ctx.insert("database_name", &adr_template_data.database_name);
+                        ctx.insert("version", &adr_template_data.version);
                         ctx.insert("tables", &&adr_template_data.tables);
                         ctx.insert("views", &adr_template_data.views);
                         Self::render_template_and_write(
