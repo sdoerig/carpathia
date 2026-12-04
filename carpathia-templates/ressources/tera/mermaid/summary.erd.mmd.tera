@@ -1,4 +1,5 @@
-erDiagram {{ schema }}::{{ database_name }}
+erDiagram 
+    %% Database: {{ schema }}.{{ database_name }}
     %% -------------------------------------------------------------
     %% Tabellen (BaseTable, PartitionedTable)
     %% -------------------------------------------------------------
