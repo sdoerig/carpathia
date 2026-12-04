@@ -1,0 +1,22 @@
+# public::pagila;;payment_p2022_04
+
+BaseTable
+
+## Columns
+
+| Column | Typ | NULL | Default | Constraints |
+|--------|-----|------|---------|-------------|
+| amount | numeric(5,2) | NOT NULL |  | amount_not_null |
+| customer_id | integer | NOT NULL |  | customer_id_not_null, payment_p2022_04_customer_id_fkey |
+| payment_date | timestamp with time zone | NOT NULL |  | payment_date_not_null, payment_p2022_04_pkey |
+| payment_id | integer | NOT NULL | nextval('payment_payment_id_seq'::regclass) | payment_p2022_04_pkey, payment_id_not_null |
+| rental_id | integer | NOT NULL |  | payment_p2022_04_rental_id_fkey, rental_id_not_null |
+| staff_id | integer | NOT NULL |  | payment_p2022_04_staff_id_fkey, staff_id_not_null |
+
+
+## Referenced tables
+
+
+- `customer_id` → [customer](customer.md).customer_id (`payment_p2022_04_customer_id_fkey`)
+- `rental_id` → [rental](rental.md).rental_id (`payment_p2022_04_rental_id_fkey`)
+- `staff_id` → [staff](staff.md).staff_id (`payment_p2022_04_staff_id_fkey`)

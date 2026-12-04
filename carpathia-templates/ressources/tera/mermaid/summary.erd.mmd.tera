@@ -1,4 +1,4 @@
-erDiagram
+erDiagram {{ schema }}::{{ database_name }}
     %% -------------------------------------------------------------
     %% Tabellen (BaseTable, PartitionedTable)
     %% -------------------------------------------------------------
@@ -16,7 +16,7 @@ erDiagram
 {% endfor %}    }
 {% endfor %}
     %% -------------------------------------------------------------
-    %% Beziehungen (Fremdschluessel)
+    %% Relations (ForeignKey)
     %% -------------------------------------------------------------
 {% for table in tables %}{% for prop in table.table_properties %}{% if prop.ForeignKey %}{% for fk in prop.ForeignKey.columns %}    {{ fk.referenced_table }} ||--o{ {{ table.table_name }} : {{ fk.column }}
 {% endfor %}{% endif %}{% endfor %}{% endfor %}

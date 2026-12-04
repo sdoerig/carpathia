@@ -1,4 +1,4 @@
-# {{ table.table_name }}
+# {{ table.schema }}::{{ table.database_name }};;{{ table.table_name }}
 
 {{ table.object_type }}
 

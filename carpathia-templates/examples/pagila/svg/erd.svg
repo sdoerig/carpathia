@@ -1,0 +1,482 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="2840.0" font-family="DejaVu Sans Mono, monospace" font-size="8">
+    <defs>
+        <marker id="fk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+        </marker>
+    </defs>
+    <text x="20" y="14" font-size="12" font-weight="bold">ER Schema (22 Tabellen, 8 Views)</text>
+    
+    <!-- BaseTable: actor -->
+    <rect x="20" y="20.0" width="210" height="90" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="20" y="20.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="26" y="32.0" fill="#fff" font-weight="bold" font-size="9">actor</text>
+    <text x="26" y="50.0">PK actor_id: integer</text>
+    <text x="26" y="66.0">first_name: text</text>
+    <text x="26" y="82.0">last_name: text</text>
+    <text x="26" y="98.0">last_update: timestamp_with_time_zone</text>
+
+
+    <!-- BaseTable: address -->
+    <rect x="270" y="20.0" width="210" height="154" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="270" y="20.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="276" y="32.0" fill="#fff" font-weight="bold" font-size="9">address</text>
+    <text x="276" y="50.0">address: text</text>
+    <text x="276" y="66.0">address2: text</text>
+    <text x="276" y="82.0">PK address_id: integer</text>
+    <text x="276" y="98.0">FK city_id: integer</text>
+    <text x="276" y="114.0">district: text</text>
+    <text x="276" y="130.0">last_update: timestamp_with_time_zone</text>
+    <text x="276" y="146.0">phone: text</text>
+    <text x="276" y="162.0">postal_code: text</text>
+
+
+    <!-- BaseTable: category -->
+    <rect x="520" y="20.0" width="210" height="74" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="520" y="20.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="526" y="32.0" fill="#fff" font-weight="bold" font-size="9">category</text>
+    <text x="526" y="50.0">PK category_id: integer</text>
+    <text x="526" y="66.0">last_update: timestamp_with_time_zone</text>
+    <text x="526" y="82.0">name: text</text>
+
+
+    <!-- BaseTable: city -->
+    <rect x="770" y="20.0" width="210" height="90" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="770" y="20.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="776" y="32.0" fill="#fff" font-weight="bold" font-size="9">city</text>
+    <text x="776" y="50.0">city: text</text>
+    <text x="776" y="66.0">PK city_id: integer</text>
+    <text x="776" y="82.0">FK country_id: integer</text>
+    <text x="776" y="98.0">last_update: timestamp_with_time_zone</text>
+
+
+    <!-- BaseTable: country -->
+    <rect x="20" y="370.0" width="210" height="74" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="20" y="370.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="26" y="382.0" fill="#fff" font-weight="bold" font-size="9">country</text>
+    <text x="26" y="400.0">country: text</text>
+    <text x="26" y="416.0">PK country_id: integer</text>
+    <text x="26" y="432.0">last_update: timestamp_with_time_zone</text>
+
+
+    <!-- BaseTable: customer -->
+    <rect x="270" y="370.0" width="210" height="186" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="270" y="370.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="276" y="382.0" fill="#fff" font-weight="bold" font-size="9">customer</text>
+    <text x="276" y="400.0">active: integer</text>
+    <text x="276" y="416.0">activebool: boolean</text>
+    <text x="276" y="432.0">FK address_id: integer</text>
+    <text x="276" y="448.0">create_date: date</text>
+    <text x="276" y="464.0">PK customer_id: integer</text>
+    <text x="276" y="480.0">email: text</text>
+    <text x="276" y="496.0">first_name: text</text>
+    <text x="276" y="512.0">last_name: text</text>
+    <text x="276" y="528.0">last_update: timestamp_with_time_zone</text>
+    <text x="276" y="544.0">FK store_id: integer</text>
+
+
+    <!-- BaseTable: film -->
+    <rect x="520" y="370.0" width="210" height="250" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="520" y="370.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="526" y="382.0" fill="#fff" font-weight="bold" font-size="9">film</text>
+    <text x="526" y="400.0">description: text</text>
+    <text x="526" y="416.0">PK film_id: integer</text>
+    <text x="526" y="432.0">fulltext: tsvector</text>
+    <text x="526" y="448.0">FK language_id: integer</text>
+    <text x="526" y="464.0">last_update: timestamp_with_time_zone</text>
+    <text x="526" y="480.0">length: smallint</text>
+    <text x="526" y="496.0">FK original_language_id: integer</text>
+    <text x="526" y="512.0">rating: mpaa_rating</text>
+    <text x="526" y="528.0">release_year: year</text>
+    <text x="526" y="544.0">rental_duration: smallint</text>
+    <text x="526" y="560.0">rental_rate: numeric(4,2)</text>
+    <text x="526" y="576.0">replacement_cost: numeric(5,2)</text>
+    <text x="526" y="592.0">special_features: text[][1]</text>
+    <text x="526" y="608.0">title: text</text>
+
+
+    <!-- BaseTable: film_actor -->
+    <rect x="770" y="370.0" width="210" height="74" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="770" y="370.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="776" y="382.0" fill="#fff" font-weight="bold" font-size="9">film_actor</text>
+    <text x="776" y="400.0">PK actor_id: integer</text>
+    <text x="776" y="416.0">PK film_id: integer</text>
+    <text x="776" y="432.0">last_update: timestamp_with_time_zone</text>
+
+
+    <!-- BaseTable: film_category -->
+    <rect x="20" y="720.0" width="210" height="74" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="20" y="720.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="26" y="732.0" fill="#fff" font-weight="bold" font-size="9">film_category</text>
+    <text x="26" y="750.0">PK category_id: integer</text>
+    <text x="26" y="766.0">PK film_id: integer</text>
+    <text x="26" y="782.0">last_update: timestamp_with_time_zone</text>
+
+
+    <!-- BaseTable: inventory -->
+    <rect x="270" y="720.0" width="210" height="90" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="270" y="720.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="276" y="732.0" fill="#fff" font-weight="bold" font-size="9">inventory</text>
+    <text x="276" y="750.0">FK film_id: integer</text>
+    <text x="276" y="766.0">PK inventory_id: integer</text>
+    <text x="276" y="782.0">last_update: timestamp_with_time_zone</text>
+    <text x="276" y="798.0">FK store_id: integer</text>
+
+
+    <!-- BaseTable: language -->
+    <rect x="520" y="720.0" width="210" height="74" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="520" y="720.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="526" y="732.0" fill="#fff" font-weight="bold" font-size="9">language</text>
+    <text x="526" y="750.0">PK language_id: integer</text>
+    <text x="526" y="766.0">last_update: timestamp_with_time_zone</text>
+    <text x="526" y="782.0">name: character(20)</text>
+
+
+    <!-- PartitionedTable: payment -->
+    <rect x="770" y="720.0" width="210" height="122" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="770" y="720.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="776" y="732.0" fill="#fff" font-weight="bold" font-size="9">payment</text>
+    <text x="776" y="750.0">amount: numeric(5,2)</text>
+    <text x="776" y="766.0">customer_id: integer</text>
+    <text x="776" y="782.0">PK payment_date: timestamp_with_time_zone</text>
+    <text x="776" y="798.0">PK payment_id: integer</text>
+    <text x="776" y="814.0">rental_id: integer</text>
+    <text x="776" y="830.0">staff_id: integer</text>
+
+
+    <!-- BaseTable: payment_p2022_01 -->
+    <rect x="20" y="1070.0" width="210" height="122" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="20" y="1070.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="26" y="1082.0" fill="#fff" font-weight="bold" font-size="9">payment_p2022_01</text>
+    <text x="26" y="1100.0">amount: numeric(5,2)</text>
+    <text x="26" y="1116.0">FK customer_id: integer</text>
+    <text x="26" y="1132.0">PK payment_date: timestamp_with_time_zone</text>
+    <text x="26" y="1148.0">PK payment_id: integer</text>
+    <text x="26" y="1164.0">FK rental_id: integer</text>
+    <text x="26" y="1180.0">FK staff_id: integer</text>
+
+
+    <!-- BaseTable: payment_p2022_02 -->
+    <rect x="270" y="1070.0" width="210" height="122" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="270" y="1070.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="276" y="1082.0" fill="#fff" font-weight="bold" font-size="9">payment_p2022_02</text>
+    <text x="276" y="1100.0">amount: numeric(5,2)</text>
+    <text x="276" y="1116.0">FK customer_id: integer</text>
+    <text x="276" y="1132.0">PK payment_date: timestamp_with_time_zone</text>
+    <text x="276" y="1148.0">PK payment_id: integer</text>
+    <text x="276" y="1164.0">FK rental_id: integer</text>
+    <text x="276" y="1180.0">FK staff_id: integer</text>
+
+
+    <!-- BaseTable: payment_p2022_03 -->
+    <rect x="520" y="1070.0" width="210" height="122" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="520" y="1070.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="526" y="1082.0" fill="#fff" font-weight="bold" font-size="9">payment_p2022_03</text>
+    <text x="526" y="1100.0">amount: numeric(5,2)</text>
+    <text x="526" y="1116.0">FK customer_id: integer</text>
+    <text x="526" y="1132.0">PK payment_date: timestamp_with_time_zone</text>
+    <text x="526" y="1148.0">PK payment_id: integer</text>
+    <text x="526" y="1164.0">FK rental_id: integer</text>
+    <text x="526" y="1180.0">FK staff_id: integer</text>
+
+
+    <!-- BaseTable: payment_p2022_04 -->
+    <rect x="770" y="1070.0" width="210" height="122" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="770" y="1070.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="776" y="1082.0" fill="#fff" font-weight="bold" font-size="9">payment_p2022_04</text>
+    <text x="776" y="1100.0">amount: numeric(5,2)</text>
+    <text x="776" y="1116.0">FK customer_id: integer</text>
+    <text x="776" y="1132.0">PK payment_date: timestamp_with_time_zone</text>
+    <text x="776" y="1148.0">PK payment_id: integer</text>
+    <text x="776" y="1164.0">FK rental_id: integer</text>
+    <text x="776" y="1180.0">FK staff_id: integer</text>
+
+
+    <!-- BaseTable: payment_p2022_05 -->
+    <rect x="20" y="1420.0" width="210" height="122" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="20" y="1420.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="26" y="1432.0" fill="#fff" font-weight="bold" font-size="9">payment_p2022_05</text>
+    <text x="26" y="1450.0">amount: numeric(5,2)</text>
+    <text x="26" y="1466.0">FK customer_id: integer</text>
+    <text x="26" y="1482.0">PK payment_date: timestamp_with_time_zone</text>
+    <text x="26" y="1498.0">PK payment_id: integer</text>
+    <text x="26" y="1514.0">FK rental_id: integer</text>
+    <text x="26" y="1530.0">FK staff_id: integer</text>
+
+
+    <!-- BaseTable: payment_p2022_06 -->
+    <rect x="270" y="1420.0" width="210" height="122" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="270" y="1420.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="276" y="1432.0" fill="#fff" font-weight="bold" font-size="9">payment_p2022_06</text>
+    <text x="276" y="1450.0">amount: numeric(5,2)</text>
+    <text x="276" y="1466.0">FK customer_id: integer</text>
+    <text x="276" y="1482.0">PK payment_date: timestamp_with_time_zone</text>
+    <text x="276" y="1498.0">PK payment_id: integer</text>
+    <text x="276" y="1514.0">FK rental_id: integer</text>
+    <text x="276" y="1530.0">FK staff_id: integer</text>
+
+
+    <!-- BaseTable: payment_p2022_07 -->
+    <rect x="520" y="1420.0" width="210" height="122" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="520" y="1420.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="526" y="1432.0" fill="#fff" font-weight="bold" font-size="9">payment_p2022_07</text>
+    <text x="526" y="1450.0">amount: numeric(5,2)</text>
+    <text x="526" y="1466.0">customer_id: integer</text>
+    <text x="526" y="1482.0">PK payment_date: timestamp_with_time_zone</text>
+    <text x="526" y="1498.0">PK payment_id: integer</text>
+    <text x="526" y="1514.0">rental_id: integer</text>
+    <text x="526" y="1530.0">staff_id: integer</text>
+
+
+    <!-- BaseTable: rental -->
+    <rect x="770" y="1420.0" width="210" height="138" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="770" y="1420.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="776" y="1432.0" fill="#fff" font-weight="bold" font-size="9">rental</text>
+    <text x="776" y="1450.0">FK customer_id: integer</text>
+    <text x="776" y="1466.0">FK inventory_id: integer</text>
+    <text x="776" y="1482.0">last_update: timestamp_with_time_zone</text>
+    <text x="776" y="1498.0">rental_date: timestamp_with_time_zone</text>
+    <text x="776" y="1514.0">PK rental_id: integer</text>
+    <text x="776" y="1530.0">return_date: timestamp_with_time_zone</text>
+    <text x="776" y="1546.0">FK staff_id: integer</text>
+
+
+    <!-- BaseTable: staff -->
+    <rect x="20" y="1770.0" width="210" height="202" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="20" y="1770.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="26" y="1782.0" fill="#fff" font-weight="bold" font-size="9">staff</text>
+    <text x="26" y="1800.0">active: boolean</text>
+    <text x="26" y="1816.0">FK address_id: integer</text>
+    <text x="26" y="1832.0">email: text</text>
+    <text x="26" y="1848.0">first_name: text</text>
+    <text x="26" y="1864.0">last_name: text</text>
+    <text x="26" y="1880.0">last_update: timestamp_with_time_zone</text>
+    <text x="26" y="1896.0">password: text</text>
+    <text x="26" y="1912.0">picture: bytea</text>
+    <text x="26" y="1928.0">PK staff_id: integer</text>
+    <text x="26" y="1944.0">FK store_id: integer</text>
+    <text x="26" y="1960.0">username: text</text>
+
+
+    <!-- BaseTable: store -->
+    <rect x="270" y="1770.0" width="210" height="90" rx="3" fill="#eef4fa" stroke="#345"/>
+    <rect x="270" y="1770.0" width="210" height="18" rx="3" fill="#345"/>
+    <text x="276" y="1782.0" fill="#fff" font-weight="bold" font-size="9">store</text>
+    <text x="276" y="1800.0">FK address_id: integer</text>
+    <text x="276" y="1816.0">last_update: timestamp_with_time_zone</text>
+    <text x="276" y="1832.0">manager_staff_id: integer</text>
+    <text x="276" y="1848.0">PK store_id: integer</text>
+
+
+    
+
+    <!-- View: actor_info -->
+    <rect x="520" y="1770.0" width="210" height="90" rx="3" fill="#fbf3e4" stroke="#a67c00" stroke-dasharray="4 2"/>
+    <rect x="520" y="1770.0" width="210" height="18" rx="3" fill="#a67c00"/>
+    <text x="526" y="1782.0" fill="#fff" font-weight="bold" font-size="9">actor_info</text>
+    <text x="526" y="1800.0">actor_id: integer</text>
+    <text x="526" y="1816.0">film_info: text</text>
+    <text x="526" y="1832.0">first_name: text</text>
+    <text x="526" y="1848.0">last_name: text</text>
+
+
+    <!-- View: customer_list -->
+    <rect x="770" y="1770.0" width="210" height="170" rx="3" fill="#fbf3e4" stroke="#a67c00" stroke-dasharray="4 2"/>
+    <rect x="770" y="1770.0" width="210" height="18" rx="3" fill="#a67c00"/>
+    <text x="776" y="1782.0" fill="#fff" font-weight="bold" font-size="9">customer_list</text>
+    <text x="776" y="1800.0">address: text</text>
+    <text x="776" y="1816.0">city: text</text>
+    <text x="776" y="1832.0">country: text</text>
+    <text x="776" y="1848.0">id: integer</text>
+    <text x="776" y="1864.0">name: text</text>
+    <text x="776" y="1880.0">notes: text</text>
+    <text x="776" y="1896.0">phone: text</text>
+    <text x="776" y="1912.0">sid: integer</text>
+    <text x="776" y="1928.0">zip_code: text</text>
+
+
+    <!-- View: film_list -->
+    <rect x="20" y="2120.0" width="210" height="154" rx="3" fill="#fbf3e4" stroke="#a67c00" stroke-dasharray="4 2"/>
+    <rect x="20" y="2120.0" width="210" height="18" rx="3" fill="#a67c00"/>
+    <text x="26" y="2132.0" fill="#fff" font-weight="bold" font-size="9">film_list</text>
+    <text x="26" y="2150.0">actors: text</text>
+    <text x="26" y="2166.0">category: text</text>
+    <text x="26" y="2182.0">description: text</text>
+    <text x="26" y="2198.0">fid: integer</text>
+    <text x="26" y="2214.0">length: smallint</text>
+    <text x="26" y="2230.0">price: numeric(4,2)</text>
+    <text x="26" y="2246.0">rating: mpaa_rating</text>
+    <text x="26" y="2262.0">title: text</text>
+
+
+    <!-- View: nicer_but_slower_film_list -->
+    <rect x="270" y="2120.0" width="210" height="154" rx="3" fill="#fbf3e4" stroke="#a67c00" stroke-dasharray="4 2"/>
+    <rect x="270" y="2120.0" width="210" height="18" rx="3" fill="#a67c00"/>
+    <text x="276" y="2132.0" fill="#fff" font-weight="bold" font-size="9">nicer_but_slower_film_list</text>
+    <text x="276" y="2150.0">actors: text</text>
+    <text x="276" y="2166.0">category: text</text>
+    <text x="276" y="2182.0">description: text</text>
+    <text x="276" y="2198.0">fid: integer</text>
+    <text x="276" y="2214.0">length: smallint</text>
+    <text x="276" y="2230.0">price: numeric(4,2)</text>
+    <text x="276" y="2246.0">rating: mpaa_rating</text>
+    <text x="276" y="2262.0">title: text</text>
+
+
+    <!-- MaterializedView: rental_by_category -->
+    <rect x="520" y="2120.0" width="210" height="58" rx="3" fill="#fbf3e4" stroke="#a67c00" stroke-dasharray="4 2"/>
+    <rect x="520" y="2120.0" width="210" height="18" rx="3" fill="#a67c00"/>
+    <text x="526" y="2132.0" fill="#fff" font-weight="bold" font-size="9">rental_by_category</text>
+    <text x="526" y="2150.0">category: text</text>
+    <text x="526" y="2166.0">total_sales: numeric</text>
+
+
+    <!-- View: sales_by_film_category -->
+    <rect x="770" y="2120.0" width="210" height="58" rx="3" fill="#fbf3e4" stroke="#a67c00" stroke-dasharray="4 2"/>
+    <rect x="770" y="2120.0" width="210" height="18" rx="3" fill="#a67c00"/>
+    <text x="776" y="2132.0" fill="#fff" font-weight="bold" font-size="9">sales_by_film_category</text>
+    <text x="776" y="2150.0">category: text</text>
+    <text x="776" y="2166.0">total_sales: numeric</text>
+
+
+    <!-- View: sales_by_store -->
+    <rect x="20" y="2470.0" width="210" height="74" rx="3" fill="#fbf3e4" stroke="#a67c00" stroke-dasharray="4 2"/>
+    <rect x="20" y="2470.0" width="210" height="18" rx="3" fill="#a67c00"/>
+    <text x="26" y="2482.0" fill="#fff" font-weight="bold" font-size="9">sales_by_store</text>
+    <text x="26" y="2500.0">manager: text</text>
+    <text x="26" y="2516.0">store: text</text>
+    <text x="26" y="2532.0">total_sales: numeric</text>
+
+
+    <!-- View: staff_list -->
+    <rect x="270" y="2470.0" width="210" height="154" rx="3" fill="#fbf3e4" stroke="#a67c00" stroke-dasharray="4 2"/>
+    <rect x="270" y="2470.0" width="210" height="18" rx="3" fill="#a67c00"/>
+    <text x="276" y="2482.0" fill="#fff" font-weight="bold" font-size="9">staff_list</text>
+    <text x="276" y="2500.0">address: text</text>
+    <text x="276" y="2516.0">city: text</text>
+    <text x="276" y="2532.0">country: text</text>
+    <text x="276" y="2548.0">id: integer</text>
+    <text x="276" y="2564.0">name: text</text>
+    <text x="276" y="2580.0">phone: text</text>
+    <text x="276" y="2596.0">sid: integer</text>
+    <text x="276" y="2612.0">zip_code: text</text>
+
+
+
+
+
+
+    <line x1="875.0" y1="33.0" x2="375.0" y2="33.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+
+
+    <line x1="125.0" y1="383.0" x2="875.0" y2="33.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+
+
+    <line x1="375.0" y1="33.0" x2="375.0" y2="383.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="375.0" y1="1783.0" x2="375.0" y2="383.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+    <line x1="625.0" y1="733.0" x2="625.0" y2="383.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="625.0" y1="733.0" x2="625.0" y2="383.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+    <line x1="125.0" y1="33.0" x2="875.0" y2="383.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="625.0" y1="383.0" x2="875.0" y2="383.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+    <line x1="625.0" y1="33.0" x2="125.0" y2="733.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="625.0" y1="383.0" x2="125.0" y2="733.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+    <line x1="625.0" y1="383.0" x2="375.0" y2="733.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="375.0" y1="1783.0" x2="375.0" y2="733.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+
+
+
+
+    <line x1="375.0" y1="383.0" x2="125.0" y2="1083.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="875.0" y1="1433.0" x2="125.0" y2="1083.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="125.0" y1="1783.0" x2="125.0" y2="1083.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+    <line x1="375.0" y1="383.0" x2="375.0" y2="1083.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="875.0" y1="1433.0" x2="375.0" y2="1083.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="125.0" y1="1783.0" x2="375.0" y2="1083.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+    <line x1="375.0" y1="383.0" x2="625.0" y2="1083.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="875.0" y1="1433.0" x2="625.0" y2="1083.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="125.0" y1="1783.0" x2="625.0" y2="1083.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+    <line x1="375.0" y1="383.0" x2="875.0" y2="1083.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="875.0" y1="1433.0" x2="875.0" y2="1083.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="125.0" y1="1783.0" x2="875.0" y2="1083.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+    <line x1="375.0" y1="383.0" x2="125.0" y2="1433.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="875.0" y1="1433.0" x2="125.0" y2="1433.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="125.0" y1="1783.0" x2="125.0" y2="1433.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+    <line x1="375.0" y1="383.0" x2="375.0" y2="1433.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="875.0" y1="1433.0" x2="375.0" y2="1433.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="125.0" y1="1783.0" x2="375.0" y2="1433.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+
+
+    <line x1="375.0" y1="383.0" x2="875.0" y2="1433.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="375.0" y1="733.0" x2="875.0" y2="1433.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="125.0" y1="1783.0" x2="875.0" y2="1433.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+    <line x1="375.0" y1="33.0" x2="125.0" y2="1783.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="375.0" y1="1783.0" x2="125.0" y2="1783.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+    <line x1="375.0" y1="33.0" x2="375.0" y2="1783.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+</svg>
