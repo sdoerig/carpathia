@@ -1,4 +1,4 @@
-# public::pagila;;payment_p2022_05
+# public::pagila::payment_p2022_05
 
 BaseTable
 
@@ -8,9 +8,9 @@ BaseTable
 |--------|-----|------|---------|-------------|
 | amount | numeric(5,2) | NOT NULL |  | amount_not_null |
 | customer_id | integer | NOT NULL |  | payment_p2022_05_customer_id_fkey, customer_id_not_null |
-| payment_date | timestamp with time zone | NOT NULL |  | payment_p2022_05_pkey, payment_date_not_null |
+| payment_date | timestamp with time zone | NOT NULL |  | payment_date_not_null, payment_p2022_05_pkey |
 | payment_id | integer | NOT NULL | nextval('payment_payment_id_seq'::regclass) | payment_id_not_null, payment_p2022_05_pkey |
-| rental_id | integer | NOT NULL |  | rental_id_not_null, payment_p2022_05_rental_id_fkey |
+| rental_id | integer | NOT NULL |  | payment_p2022_05_rental_id_fkey, rental_id_not_null |
 | staff_id | integer | NOT NULL |  | payment_p2022_05_staff_id_fkey, staff_id_not_null |
 
 

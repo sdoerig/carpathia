@@ -1,4 +1,4 @@
-# public::pagila;;staff
+# public::pagila::staff
 
 BaseTable
 

@@ -1,4 +1,4 @@
-# public::pagila;;customer
+# public::pagila::customer
 
 BaseTable
 
@@ -8,7 +8,7 @@ BaseTable
 |--------|-----|------|---------|-------------|
 | active | integer | — |  |  |
 | activebool | boolean | NOT NULL | true | activebool_not_null |
-| address_id | integer | NOT NULL |  | customer_address_id_fkey, address_id_not_null |
+| address_id | integer | NOT NULL |  | address_id_not_null, customer_address_id_fkey |
 | create_date | date | NOT NULL | CURRENT_DATE | create_date_not_null |
 | customer_id | integer | NOT NULL | nextval('customer_customer_id_seq'::regclass) | customer_pkey, customer_id_not_null |
 | email | text | — |  |  |

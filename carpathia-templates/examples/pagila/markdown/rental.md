@@ -1,4 +1,4 @@
-# public::pagila;;rental
+# public::pagila::rental
 
 BaseTable
 
@@ -6,7 +6,7 @@ BaseTable
 
 | Column | Typ | NULL | Default | Constraints |
 |--------|-----|------|---------|-------------|
-| customer_id | integer | NOT NULL |  | rental_customer_id_fkey, customer_id_not_null |
+| customer_id | integer | NOT NULL |  | customer_id_not_null, rental_customer_id_fkey |
 | inventory_id | integer | NOT NULL |  | rental_inventory_id_fkey, inventory_id_not_null |
 | last_update | timestamp with time zone | NOT NULL | now() | last_update_not_null |
 | rental_date | timestamp with time zone | NOT NULL |  | rental_date_not_null |

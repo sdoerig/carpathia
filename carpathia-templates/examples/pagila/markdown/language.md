@@ -1,4 +1,4 @@
-# public::pagila;;language
+# public::pagila::language
 
 BaseTable
 

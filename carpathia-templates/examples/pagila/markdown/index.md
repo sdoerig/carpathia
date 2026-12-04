@@ -1,10 +1,10 @@
-# Schema-Übersicht public::pagila
+# Database public::pagila
 
 > 22 Tables and 8 Views 
 
 ## Tables
 
-| Name | Typ | Spalten | Primärschlüssel | Fremdschlüssel |
+| Name | Type | Columns | PrimaryKey | ForeignKey |
 |------|-----|---------|-----------------|-----------------|
 | [actor](actor.md) | BaseTable | 4 | actor_id |  |
 | [address](address.md) | BaseTable | 8 | address_id | city_id → city |
@@ -32,7 +32,7 @@
 
 ## Views
 
-| Name | Typ | Spalten |
+| Name | Type | Columns |
 |------|-----|---------|
 | [actor_info](actor_info.md) | View | 4 |
 | [customer_list](customer_list.md) | View | 9 |

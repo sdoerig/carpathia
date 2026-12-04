@@ -1,4 +1,4 @@
-# public::pagila;;actor
+# public::pagila::actor
 
 BaseTable
 

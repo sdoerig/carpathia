@@ -1,4 +1,4 @@
-# public::pagila;;film
+# public::pagila::film
 
 BaseTable
 
@@ -7,7 +7,7 @@ BaseTable
 | Column | Typ | NULL | Default | Constraints |
 |--------|-----|------|---------|-------------|
 | description | text | — |  |  |
-| film_id | integer | NOT NULL | nextval('film_film_id_seq'::regclass) | film_id_not_null, film_pkey |
+| film_id | integer | NOT NULL | nextval('film_film_id_seq'::regclass) | film_pkey, film_id_not_null |
 | fulltext | tsvector | NOT NULL |  | fulltext_not_null |
 | language_id | integer | NOT NULL |  | film_language_id_fkey, language_id_not_null |
 | last_update | timestamp with time zone | NOT NULL | now() | last_update_not_null |

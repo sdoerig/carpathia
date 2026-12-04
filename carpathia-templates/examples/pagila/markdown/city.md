@@ -1,4 +1,4 @@
-# public::pagila;;city
+# public::pagila::city
 
 BaseTable
 
@@ -8,7 +8,7 @@ BaseTable
 |--------|-----|------|---------|-------------|
 | city | text | NOT NULL |  | city_not_null |
 | city_id | integer | NOT NULL | nextval('city_city_id_seq'::regclass) | city_id_not_null, city_pkey |
-| country_id | integer | NOT NULL |  | country_id_not_null, city_country_id_fkey |
+| country_id | integer | NOT NULL |  | city_country_id_fkey, country_id_not_null |
 | last_update | timestamp with time zone | NOT NULL | now() | last_update_not_null |
 
 

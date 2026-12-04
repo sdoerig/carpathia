@@ -1,4 +1,4 @@
-# public::pagila;;film_actor
+# public::pagila::film_actor
 
 BaseTable
 
@@ -6,8 +6,8 @@ BaseTable
 
 | Column | Typ | NULL | Default | Constraints |
 |--------|-----|------|---------|-------------|
-| actor_id | integer | NOT NULL |  | film_actor_pkey, film_actor_actor_id_fkey, actor_id_not_null |
-| film_id | integer | NOT NULL |  | film_id_not_null, film_actor_pkey, film_actor_film_id_fkey |
+| actor_id | integer | NOT NULL |  | film_actor_actor_id_fkey, actor_id_not_null, film_actor_pkey |
+| film_id | integer | NOT NULL |  | film_actor_pkey, film_actor_film_id_fkey, film_id_not_null |
 | last_update | timestamp with time zone | NOT NULL | now() | last_update_not_null |
 
 
