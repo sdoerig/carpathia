@@ -179,7 +179,7 @@ The output file is written **next to the template, in its mirrored directory**, 
 - Missing directories in the mirrored structure are created automatically.
 - Template file names with fewer than three dot-separated parts (e.g. `views.tera`) are invalid and skipped with an error.
 
-All ADR fields are available in templates: `{{ table.u_table_name }}`, `{{ attr.u_type }}`, `{{ attr.u_column_name }}`, `{{ table.comment }}`, primary and foreign key properties, imports, and more. See the `carpathia-adr` README for the full data model.
+All ADR fields are available in templates: `{{ table.u_table_name }}`, `{{ attr.u_type }}`, `{{ attr.u_column_name }}`, `{{ table.comment }}`, primary and foreign key properties, imports, and more. See the [`carpathia-adr`](../carpathia-adr/README.md) README for the full data model.
 
 ## 🗂 Module Overview
 
