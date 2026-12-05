@@ -5,9 +5,7 @@
   "tables": {
     "def::sakila::actor": {
       "object_type": "BaseTable",
-      "u_imports": [
-        "use chrono::{DateTime, Utc};"
-      ],
+      "u_imports": [],
       "table_name": "actor",
       "u_table_name": "actor",
       "table_properties": [
@@ -41,6 +39,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -48,7 +50,7 @@
         "first_name": {
           "column_name": "first_name",
           "u_column_name": "first_name",
-          "data_type": "varchar(45)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -67,7 +69,7 @@
         "last_name": {
           "column_name": "last_name",
           "u_column_name": "last_name",
-          "data_type": "varchar(45)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -106,9 +108,7 @@
     },
     "def::sakila::address": {
       "object_type": "BaseTable",
-      "u_imports": [
-        "use chrono::{DateTime, Utc};"
-      ],
+      "u_imports": [],
       "table_name": "address",
       "u_table_name": "address",
       "table_properties": [
@@ -146,7 +146,7 @@
         "address": {
           "column_name": "address",
           "u_column_name": "address",
-          "data_type": "varchar(50)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -165,7 +165,7 @@
         "address2": {
           "column_name": "address2",
           "u_column_name": "address2",
-          "data_type": "varchar(50)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "Yes",
           "column_default": "NULL",
@@ -189,6 +189,10 @@
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -215,6 +219,10 @@
               "u_referenced_table": "city",
               "referenced_column": "city_id",
               "u_referenced_column": "city_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_address_city",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -222,7 +230,7 @@
         "district": {
           "column_name": "district",
           "u_column_name": "district",
-          "data_type": "varchar(20)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -260,7 +268,7 @@
         "phone": {
           "column_name": "phone",
           "u_column_name": "phone",
-          "data_type": "varchar(20)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -279,7 +287,7 @@
         "postal_code": {
           "column_name": "postal_code",
           "u_column_name": "postal_code",
-          "data_type": "varchar(10)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "Yes",
           "column_default": "NULL",
@@ -294,9 +302,7 @@
     },
     "def::sakila::category": {
       "object_type": "BaseTable",
-      "u_imports": [
-        "use chrono::{DateTime, Utc};"
-      ],
+      "u_imports": [],
       "table_name": "category",
       "u_table_name": "category",
       "table_properties": [
@@ -330,6 +336,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -356,7 +366,7 @@
         "name": {
           "column_name": "name",
           "u_column_name": "name",
-          "data_type": "varchar(25)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -376,9 +386,7 @@
     },
     "def::sakila::city": {
       "object_type": "BaseTable",
-      "u_imports": [
-        "use chrono::{DateTime, Utc};"
-      ],
+      "u_imports": [],
       "table_name": "city",
       "u_table_name": "city",
       "table_properties": [
@@ -416,7 +424,7 @@
         "city": {
           "column_name": "city",
           "u_column_name": "city",
-          "data_type": "varchar(50)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -447,6 +455,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -471,6 +483,10 @@
               "u_referenced_table": "country",
               "referenced_column": "country_id",
               "u_referenced_column": "country_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_city_country",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -498,9 +514,7 @@
     },
     "def::sakila::country": {
       "object_type": "BaseTable",
-      "u_imports": [
-        "use chrono::{DateTime, Utc};"
-      ],
+      "u_imports": [],
       "table_name": "country",
       "u_table_name": "country",
       "table_properties": [
@@ -522,7 +536,7 @@
         "country": {
           "column_name": "country",
           "u_column_name": "country",
-          "data_type": "varchar(50)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -553,6 +567,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -580,9 +598,7 @@
     },
     "def::sakila::customer": {
       "object_type": "BaseTable",
-      "u_imports": [
-        "use chrono::{DateTime, Utc};"
-      ],
+      "u_imports": [],
       "table_name": "customer",
       "u_table_name": "customer",
       "table_properties": [
@@ -631,7 +647,7 @@
           "column_name": "active",
           "u_column_name": "active",
           "data_type": "tinyint(1)",
-          "u_type": "bool",
+          "u_type": "",
           "is_nullable": "No",
           "column_default": "1",
           "is_primary_key": false,
@@ -666,6 +682,10 @@
               "u_referenced_table": "address",
               "referenced_column": "address_id",
               "u_referenced_column": "address_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_customer_address",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -704,6 +724,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -711,7 +735,7 @@
         "email": {
           "column_name": "email",
           "u_column_name": "email",
-          "data_type": "varchar(50)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "Yes",
           "column_default": "NULL",
@@ -725,7 +749,7 @@
         "first_name": {
           "column_name": "first_name",
           "u_column_name": "first_name",
-          "data_type": "varchar(45)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -744,7 +768,7 @@
         "last_name": {
           "column_name": "last_name",
           "u_column_name": "last_name",
-          "data_type": "varchar(45)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -794,6 +818,10 @@
               "u_referenced_table": "store",
               "referenced_column": "store_id",
               "u_referenced_column": "store_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_customer_store",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -803,9 +831,7 @@
     "def::sakila::film": {
       "object_type": "BaseTable",
       "u_imports": [
-        "use chrono::{DateTime, Utc};",
-        "use rust_decimal::Decimal;",
-        "use serde::{Deserialize, Serialize}; use strum::EnumString;"
+        "you can import the enum type here"
       ],
       "table_name": "film",
       "u_table_name": "film",
@@ -880,6 +906,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -904,6 +934,10 @@
               "u_referenced_table": "language",
               "referenced_column": "language_id",
               "u_referenced_column": "language_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_film_language",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -969,7 +1003,7 @@
           "column_name": "rating",
           "u_column_name": "rating",
           "data_type": "enum('G','PG','PG-13','R','NC-17')",
-          "u_type": "Rating (eigener Enum, derive Serialize, Deserialize, EnumString, sqlx::Type; varianten: G, Pg -> \"PG\", Pg13 -> \"PG-13\", R, Nc17 -> \"NC-17\")",
+          "u_type": "<EnumType>",
           "is_nullable": "Yes",
           "column_default": "'G'",
           "is_primary_key": false,
@@ -983,7 +1017,7 @@
           "column_name": "release_year",
           "u_column_name": "release_year",
           "data_type": "year(4)",
-          "u_type": "i16",
+          "u_type": "DateTime<Utc>",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -997,7 +1031,7 @@
           "column_name": "rental_duration",
           "u_column_name": "rental_duration",
           "data_type": "tinyint(3) unsigned",
-          "u_type": "u8",
+          "u_type": "u16",
           "is_nullable": "No",
           "column_default": "3",
           "is_primary_key": false,
@@ -1016,7 +1050,7 @@
           "column_name": "rental_rate",
           "u_column_name": "rental_rate",
           "data_type": "decimal(4,2)",
-          "u_type": "Decimal",
+          "u_type": "f64",
           "is_nullable": "No",
           "column_default": "4.99",
           "is_primary_key": false,
@@ -1035,7 +1069,7 @@
           "column_name": "replacement_cost",
           "u_column_name": "replacement_cost",
           "data_type": "decimal(5,2)",
-          "u_type": "Decimal",
+          "u_type": "f64",
           "is_nullable": "No",
           "column_default": "19.99",
           "is_primary_key": false,
@@ -1054,7 +1088,7 @@
           "column_name": "special_features",
           "u_column_name": "special_features",
           "data_type": "set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')",
-          "u_type": "Vec<SpecialFeature> (eigener Enum der Feature-Werte; MariaDB-SET liefert kommagetrennten String, der aufgeteilt wird)",
+          "u_type": "<EnumType>",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -1067,7 +1101,7 @@
         "title": {
           "column_name": "title",
           "u_column_name": "title",
-          "data_type": "varchar(255)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -1087,9 +1121,7 @@
     },
     "def::sakila::film_actor": {
       "object_type": "BaseTable",
-      "u_imports": [
-        "use chrono::{DateTime, Utc};"
-      ],
+      "u_imports": [],
       "table_name": "film_actor",
       "u_table_name": "film_actor",
       "table_properties": [
@@ -1110,6 +1142,32 @@
               }
             ]
           }
+        },
+        {
+          "ForeignKey": {
+            "columns": [
+              {
+                "constraint_name": "fk_film_actor_actor",
+                "key_type": "SingleColumn",
+                "column": "actor_id",
+                "u_column": "actor_id",
+                "referenced_table": "actor",
+                "u_referenced_table": "actor",
+                "referenced_column": "actor_id",
+                "u_referenced_column": "actor_id"
+              },
+              {
+                "constraint_name": "fk_film_actor_film",
+                "key_type": "SingleColumn",
+                "column": "film_id",
+                "u_column": "film_id",
+                "referenced_table": "film",
+                "u_referenced_table": "film",
+                "referenced_column": "film_id",
+                "u_referenced_column": "film_id"
+              }
+            ]
+          }
         }
       ],
       "comment": null,
@@ -1121,12 +1179,25 @@
           "u_type": "u32",
           "is_nullable": "No",
           "column_default": null,
-          "is_primary_key": true,
+          "is_primary_key": false,
           "character_maximum_length": null,
           "numeric_precision": 10,
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "ForeignKey": {
+              "constraint_name": "fk_film_actor_actor",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "actor",
+              "u_referenced_table": "actor",
+              "referenced_column": "actor_id",
+              "u_referenced_column": "actor_id"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -1140,12 +1211,25 @@
           "u_type": "u32",
           "is_nullable": "No",
           "column_default": null,
-          "is_primary_key": true,
+          "is_primary_key": false,
           "character_maximum_length": null,
           "numeric_precision": 10,
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "ForeignKey": {
+              "constraint_name": "fk_film_actor_film",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "film",
+              "u_referenced_table": "film",
+              "referenced_column": "film_id",
+              "u_referenced_column": "film_id"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -1175,9 +1259,7 @@
     },
     "def::sakila::film_category": {
       "object_type": "BaseTable",
-      "u_imports": [
-        "use chrono::{DateTime, Utc};"
-      ],
+      "u_imports": [],
       "table_name": "film_category",
       "u_table_name": "film_category",
       "table_properties": [
@@ -1198,6 +1280,32 @@
               }
             ]
           }
+        },
+        {
+          "ForeignKey": {
+            "columns": [
+              {
+                "constraint_name": "fk_film_category_category",
+                "key_type": "SingleColumn",
+                "column": "category_id",
+                "u_column": "category_id",
+                "referenced_table": "category",
+                "u_referenced_table": "category",
+                "referenced_column": "category_id",
+                "u_referenced_column": "category_id"
+              },
+              {
+                "constraint_name": "fk_film_category_film",
+                "key_type": "SingleColumn",
+                "column": "film_id",
+                "u_column": "film_id",
+                "referenced_table": "film",
+                "u_referenced_table": "film",
+                "referenced_column": "film_id",
+                "u_referenced_column": "film_id"
+              }
+            ]
+          }
         }
       ],
       "comment": null,
@@ -1209,12 +1317,25 @@
           "u_type": "u32",
           "is_nullable": "No",
           "column_default": null,
-          "is_primary_key": true,
+          "is_primary_key": false,
           "character_maximum_length": null,
           "numeric_precision": 10,
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "ForeignKey": {
+              "constraint_name": "fk_film_category_category",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "category",
+              "u_referenced_table": "category",
+              "referenced_column": "category_id",
+              "u_referenced_column": "category_id"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -1228,12 +1349,25 @@
           "u_type": "u32",
           "is_nullable": "No",
           "column_default": null,
-          "is_primary_key": true,
+          "is_primary_key": false,
           "character_maximum_length": null,
           "numeric_precision": 10,
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "ForeignKey": {
+              "constraint_name": "fk_film_category_film",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "film",
+              "u_referenced_table": "film",
+              "referenced_column": "film_id",
+              "u_referenced_column": "film_id"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -1311,6 +1445,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -1318,7 +1456,7 @@
         "title": {
           "column_name": "title",
           "u_column_name": "title",
-          "data_type": "varchar(255)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -1338,9 +1476,7 @@
     },
     "def::sakila::inventory": {
       "object_type": "BaseTable",
-      "u_imports": [
-        "use chrono::{DateTime, Utc};"
-      ],
+      "u_imports": [],
       "table_name": "inventory",
       "u_table_name": "inventory",
       "table_properties": [
@@ -1405,6 +1541,10 @@
               "u_referenced_table": "film",
               "referenced_column": "film_id",
               "u_referenced_column": "film_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_inventory_film",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -1422,6 +1562,10 @@
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -1467,6 +1611,10 @@
               "u_referenced_table": "store",
               "referenced_column": "store_id",
               "u_referenced_column": "store_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_inventory_store",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -1475,9 +1623,7 @@
     },
     "def::sakila::language": {
       "object_type": "BaseTable",
-      "u_imports": [
-        "use chrono::{DateTime, Utc};"
-      ],
+      "u_imports": [],
       "table_name": "language",
       "u_table_name": "language",
       "table_properties": [
@@ -1509,6 +1655,10 @@
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -1557,10 +1707,7 @@
     },
     "def::sakila::payment": {
       "object_type": "BaseTable",
-      "u_imports": [
-        "use chrono::{DateTime, Utc};",
-        "use rust_decimal::Decimal;"
-      ],
+      "u_imports": [],
       "table_name": "payment",
       "u_table_name": "payment",
       "table_properties": [
@@ -1619,7 +1766,7 @@
           "column_name": "amount",
           "u_column_name": "amount",
           "data_type": "decimal(5,2)",
-          "u_type": "Decimal",
+          "u_type": "f64",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -1654,6 +1801,10 @@
               "u_referenced_table": "customer",
               "referenced_column": "customer_id",
               "u_referenced_column": "customer_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_payment_customer",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -1706,6 +1857,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -1754,6 +1909,10 @@
               "u_referenced_table": "staff",
               "referenced_column": "staff_id",
               "u_referenced_column": "staff_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_payment_staff",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -1810,6 +1969,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -1817,7 +1980,7 @@
         "name": {
           "column_name": "name",
           "u_column_name": "name",
-          "data_type": "varchar(100)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -1837,9 +2000,7 @@
     },
     "def::sakila::rental": {
       "object_type": "BaseTable",
-      "u_imports": [
-        "use chrono::{DateTime, Utc};"
-      ],
+      "u_imports": [],
       "table_name": "rental",
       "u_table_name": "rental",
       "table_properties": [
@@ -1858,6 +2019,26 @@
         {
           "ForeignKey": {
             "columns": [
+              {
+                "constraint_name": "fk_rental_customer",
+                "key_type": "SingleColumn",
+                "column": "customer_id",
+                "u_column": "customer_id",
+                "referenced_table": "customer",
+                "u_referenced_table": "customer",
+                "referenced_column": "customer_id",
+                "u_referenced_column": "customer_id"
+              },
+              {
+                "constraint_name": "fk_rental_inventory",
+                "key_type": "SingleColumn",
+                "column": "inventory_id",
+                "u_column": "inventory_id",
+                "referenced_table": "inventory",
+                "u_referenced_table": "inventory",
+                "referenced_column": "inventory_id",
+                "u_referenced_column": "inventory_id"
+              },
               {
                 "constraint_name": "fk_rental_staff",
                 "key_type": "SingleColumn",
@@ -1886,7 +2067,20 @@
           "numeric_precision": 10,
           "numeric_scale": 0,
           "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_rental_customer",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "customer",
+              "u_referenced_table": "customer",
+              "referenced_column": "customer_id",
+              "u_referenced_column": "customer_id"
+            },
             "Unique": {
+              "constraint_name": "rental_date",
+              "constraint_value": "UNIQUE"
+            },
+            "NotNull": {
               "constraint_name": "rental_date",
               "constraint_value": "UNIQUE"
             }
@@ -1905,7 +2099,20 @@
           "numeric_precision": 10,
           "numeric_scale": 0,
           "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_rental_inventory",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "inventory",
+              "u_referenced_table": "inventory",
+              "referenced_column": "inventory_id",
+              "u_referenced_column": "inventory_id"
+            },
             "Unique": {
+              "constraint_name": "rental_date",
+              "constraint_value": "UNIQUE"
+            },
+            "NotNull": {
               "constraint_name": "rental_date",
               "constraint_value": "UNIQUE"
             }
@@ -1946,6 +2153,10 @@
             "Unique": {
               "constraint_name": "rental_date",
               "constraint_value": "UNIQUE"
+            },
+            "NotNull": {
+              "constraint_name": "rental_date",
+              "constraint_value": "UNIQUE"
             }
           },
           "comment": null
@@ -1963,6 +2174,10 @@
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -2003,6 +2218,10 @@
               "u_referenced_table": "staff",
               "referenced_column": "staff_id",
               "u_referenced_column": "staff_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_rental_staff",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -2011,9 +2230,7 @@
     },
     "def::sakila::staff": {
       "object_type": "BaseTable",
-      "u_imports": [
-        "use chrono::{DateTime, Utc};"
-      ],
+      "u_imports": [],
       "table_name": "staff",
       "u_table_name": "staff",
       "table_properties": [
@@ -2062,7 +2279,7 @@
           "column_name": "active",
           "u_column_name": "active",
           "data_type": "tinyint(1)",
-          "u_type": "bool",
+          "u_type": "",
           "is_nullable": "No",
           "column_default": "1",
           "is_primary_key": false,
@@ -2097,6 +2314,10 @@
               "u_referenced_table": "address",
               "referenced_column": "address_id",
               "u_referenced_column": "address_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_staff_address",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -2104,7 +2325,7 @@
         "email": {
           "column_name": "email",
           "u_column_name": "email",
-          "data_type": "varchar(50)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "Yes",
           "column_default": "NULL",
@@ -2118,7 +2339,7 @@
         "first_name": {
           "column_name": "first_name",
           "u_column_name": "first_name",
-          "data_type": "varchar(45)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -2137,7 +2358,7 @@
         "last_name": {
           "column_name": "last_name",
           "u_column_name": "last_name",
-          "data_type": "varchar(45)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -2175,7 +2396,7 @@
         "password": {
           "column_name": "password",
           "u_column_name": "password",
-          "data_type": "varchar(40)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "Yes",
           "column_default": "NULL",
@@ -2215,6 +2436,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -2239,6 +2464,10 @@
               "u_referenced_table": "store",
               "referenced_column": "store_id",
               "u_referenced_column": "store_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_staff_store",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -2246,7 +2475,7 @@
         "username": {
           "column_name": "username",
           "u_column_name": "username",
-          "data_type": "varchar(16)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -2266,9 +2495,7 @@
     },
     "def::sakila::store": {
       "object_type": "BaseTable",
-      "u_imports": [
-        "use chrono::{DateTime, Utc};"
-      ],
+      "u_imports": [],
       "table_name": "store",
       "u_table_name": "store",
       "table_properties": [
@@ -2296,6 +2523,16 @@
                 "u_referenced_table": "address",
                 "referenced_column": "address_id",
                 "u_referenced_column": "address_id"
+              },
+              {
+                "constraint_name": "fk_store_staff",
+                "key_type": "SingleColumn",
+                "column": "manager_staff_id",
+                "u_column": "manager_staff_id",
+                "referenced_table": "staff",
+                "u_referenced_table": "staff",
+                "referenced_column": "staff_id",
+                "u_referenced_column": "staff_id"
               }
             ]
           }
@@ -2323,6 +2560,10 @@
               "u_referenced_table": "address",
               "referenced_column": "address_id",
               "u_referenced_column": "address_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_store_address",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -2358,7 +2599,20 @@
           "numeric_precision": 10,
           "numeric_scale": 0,
           "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_store_staff",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "staff",
+              "u_referenced_table": "staff",
+              "referenced_column": "staff_id",
+              "u_referenced_column": "staff_id"
+            },
             "Unique": {
+              "constraint_name": "idx_unique_manager",
+              "constraint_value": "UNIQUE"
+            },
+            "NotNull": {
               "constraint_name": "idx_unique_manager",
               "constraint_value": "UNIQUE"
             }
@@ -2378,6 +2632,10 @@
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -2432,7 +2690,7 @@
         "first_name": {
           "column_name": "first_name",
           "u_column_name": "first_name",
-          "data_type": "varchar(45)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -2451,7 +2709,7 @@
         "last_name": {
           "column_name": "last_name",
           "u_column_name": "last_name",
-          "data_type": "varchar(45)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -2518,7 +2776,7 @@
         "address": {
           "column_name": "address",
           "u_column_name": "address",
-          "data_type": "varchar(50)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -2537,7 +2795,7 @@
         "city": {
           "column_name": "city",
           "u_column_name": "city",
-          "data_type": "varchar(50)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -2556,7 +2814,7 @@
         "country": {
           "column_name": "country",
           "u_column_name": "country",
-          "data_type": "varchar(50)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -2575,8 +2833,8 @@
         "name": {
           "column_name": "name",
           "u_column_name": "name",
-          "data_type": "varchar(91)",
-          "u_type": "varchar(91)",
+          "data_type": "varchar",
+          "u_type": "String",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -2589,8 +2847,8 @@
         "notes": {
           "column_name": "notes",
           "u_column_name": "notes",
-          "data_type": "varchar(6)",
-          "u_type": "varchar(6)",
+          "data_type": "varchar",
+          "u_type": "String",
           "is_nullable": "No",
           "column_default": "''",
           "is_primary_key": false,
@@ -2608,7 +2866,7 @@
         "phone": {
           "column_name": "phone",
           "u_column_name": "phone",
-          "data_type": "varchar(20)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -2627,7 +2885,7 @@
         "zip code": {
           "column_name": "zip code",
           "u_column_name": "zip code",
-          "data_type": "varchar(10)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "Yes",
           "column_default": "NULL",
@@ -2643,8 +2901,7 @@
     "def::sakila::film_list": {
       "object_type": "View",
       "u_imports": [
-        "use rust_decimal::Decimal;",
-        "use serde::{Deserialize, Serialize}; use strum::EnumString;"
+        "you can import the enum type here"
       ],
       "table_name": "film_list",
       "u_table_name": "film_list",
@@ -2682,7 +2939,7 @@
         "category": {
           "column_name": "category",
           "u_column_name": "category",
-          "data_type": "varchar(25)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -2730,7 +2987,7 @@
           "column_name": "price",
           "u_column_name": "price",
           "data_type": "decimal(4,2)",
-          "u_type": "Decimal",
+          "u_type": "f64",
           "is_nullable": "Yes",
           "column_default": "4.99",
           "is_primary_key": false,
@@ -2744,7 +3001,7 @@
           "column_name": "rating",
           "u_column_name": "rating",
           "data_type": "enum('G','PG','PG-13','R','NC-17')",
-          "u_type": "Rating (eigener Enum, derive Serialize, Deserialize, EnumString, sqlx::Type; varianten: G, Pg -> \"PG\", Pg13 -> \"PG-13\", R, Nc17 -> \"NC-17\")",
+          "u_type": "<EnumType>",
           "is_nullable": "Yes",
           "column_default": "'G'",
           "is_primary_key": false,
@@ -2757,7 +3014,7 @@
         "title": {
           "column_name": "title",
           "u_column_name": "title",
-          "data_type": "varchar(255)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "Yes",
           "column_default": null,
@@ -2773,8 +3030,7 @@
     "def::sakila::nicer_but_slower_film_list": {
       "object_type": "View",
       "u_imports": [
-        "use rust_decimal::Decimal;",
-        "use serde::{Deserialize, Serialize}; use strum::EnumString;"
+        "you can import the enum type here"
       ],
       "table_name": "nicer_but_slower_film_list",
       "u_table_name": "nicer_but_slower_film_list",
@@ -2812,7 +3068,7 @@
         "category": {
           "column_name": "category",
           "u_column_name": "category",
-          "data_type": "varchar(25)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -2860,7 +3116,7 @@
           "column_name": "price",
           "u_column_name": "price",
           "data_type": "decimal(4,2)",
-          "u_type": "Decimal",
+          "u_type": "f64",
           "is_nullable": "Yes",
           "column_default": "4.99",
           "is_primary_key": false,
@@ -2874,7 +3130,7 @@
           "column_name": "rating",
           "u_column_name": "rating",
           "data_type": "enum('G','PG','PG-13','R','NC-17')",
-          "u_type": "Rating (eigener Enum, derive Serialize, Deserialize, EnumString, sqlx::Type; varianten: G, Pg -> \"PG\", Pg13 -> \"PG-13\", R, Nc17 -> \"NC-17\")",
+          "u_type": "<EnumType>",
           "is_nullable": "Yes",
           "column_default": "'G'",
           "is_primary_key": false,
@@ -2887,7 +3143,7 @@
         "title": {
           "column_name": "title",
           "u_column_name": "title",
-          "data_type": "varchar(255)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "Yes",
           "column_default": null,
@@ -2911,7 +3167,7 @@
         "category": {
           "column_name": "category",
           "u_column_name": "category",
-          "data_type": "varchar(25)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -2954,8 +3210,8 @@
         "manager": {
           "column_name": "manager",
           "u_column_name": "manager",
-          "data_type": "varchar(91)",
-          "u_type": "varchar(91)",
+          "data_type": "varchar",
+          "u_type": "String",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -2968,8 +3224,8 @@
         "store": {
           "column_name": "store",
           "u_column_name": "store",
-          "data_type": "varchar(101)",
-          "u_type": "varchar(101)",
+          "data_type": "varchar",
+          "u_type": "String",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -3044,7 +3300,7 @@
         "address": {
           "column_name": "address",
           "u_column_name": "address",
-          "data_type": "varchar(50)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -3063,7 +3319,7 @@
         "city": {
           "column_name": "city",
           "u_column_name": "city",
-          "data_type": "varchar(50)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -3082,7 +3338,7 @@
         "country": {
           "column_name": "country",
           "u_column_name": "country",
-          "data_type": "varchar(50)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -3101,8 +3357,8 @@
         "name": {
           "column_name": "name",
           "u_column_name": "name",
-          "data_type": "varchar(91)",
-          "u_type": "varchar(91)",
+          "data_type": "varchar",
+          "u_type": "String",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -3115,7 +3371,7 @@
         "phone": {
           "column_name": "phone",
           "u_column_name": "phone",
-          "data_type": "varchar(20)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "No",
           "column_default": null,
@@ -3134,7 +3390,7 @@
         "zip code": {
           "column_name": "zip code",
           "u_column_name": "zip code",
-          "data_type": "varchar(10)",
+          "data_type": "varchar",
           "u_type": "String",
           "is_nullable": "Yes",
           "column_default": "NULL",

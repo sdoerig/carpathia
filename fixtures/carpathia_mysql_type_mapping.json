@@ -6,20 +6,20 @@
       "u_type": "String"
     },
     "datetime": {
-      "u_import": "use chrono::{DateTime, Utc};",
+      "u_import": "chrono::{DateTime, Utc}",
       "u_type": "DateTime<Utc>"
     },
     "decimal(4,2)": {
-      "u_import": "use rust_decimal::Decimal;",
-      "u_type": "Decimal"
+      "u_import": "",
+      "u_type": "f64"
     },
     "decimal(5,2)": {
-      "u_import": "use rust_decimal::Decimal;",
-      "u_type": "Decimal"
+      "u_import": "",
+      "u_type": "f64"
     },
     "enum('G','PG','PG-13','R','NC-17')": {
-      "u_import": "use serde::{Deserialize, Serialize}; use strum::EnumString;",
-      "u_type": "Rating (eigener Enum, derive Serialize, Deserialize, EnumString, sqlx::Type; varianten: G, Pg -> \"PG\", Pg13 -> \"PG-13\", R, Nc17 -> \"NC-17\")"
+      "u_import": "//you can import the enum type here",
+      "u_type": "<EnumType>"
     },
     "int(10) unsigned": {
       "u_import": "",
@@ -34,8 +34,8 @@
       "u_type": "Vec<u8>"
     },
     "set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')": {
-      "u_import": "",
-      "u_type": "Vec<SpecialFeature> (eigener Enum der Feature-Werte; MariaDB-SET liefert kommagetrennten String, der aufgeteilt wird)"
+      "u_import": "//you can import the enum type here",
+      "u_type": "<EnumType>"
     },
     "smallint(5) unsigned": {
       "u_import": "",
@@ -46,7 +46,7 @@
       "u_type": "String"
     },
     "timestamp": {
-      "u_import": "use chrono::{DateTime, Utc};",
+      "u_import": "chrono::{DateTime, Utc}",
       "u_type": "DateTime<Utc>"
     },
     "tinyint(1)": {
@@ -55,47 +55,15 @@
     },
     "tinyint(3) unsigned": {
       "u_import": "",
-      "u_type": "u8"
+      "u_type": "u16"
     },
-    "varchar(10)": {
-      "u_import": "",
-      "u_type": "String"
-    },
-    "varchar(100)": {
-      "u_import": "",
-      "u_type": "String"
-    },
-    "varchar(16)": {
-      "u_import": "",
-      "u_type": "String"
-    },
-    "varchar(20)": {
-      "u_import": "",
-      "u_type": "String"
-    },
-    "varchar(25)": {
-      "u_import": "",
-      "u_type": "String"
-    },
-    "varchar(255)": {
-      "u_import": "",
-      "u_type": "String"
-    },
-    "varchar(40)": {
-      "u_import": "",
-      "u_type": "String"
-    },
-    "varchar(45)": {
-      "u_import": "",
-      "u_type": "String"
-    },
-    "varchar(50)": {
+    "varchar": {
       "u_import": "",
       "u_type": "String"
     },
     "year(4)": {
-      "u_import": "",
-      "u_type": "i16"
+      "u_import": "chrono::{DateTime, Utc}",
+      "u_type": "DateTime<Utc>"
     }
   },
   "db_to_code_names_mapping": {}
