@@ -69,6 +69,27 @@ flowchart TB
 
 Design principle: **engine and contract are separated on purpose.** The engine may change freely; as long as the ADR contract holds, your templates keep working — and template content ships independently, because a template pack is content, not code.
 
+## Example Output
+Want to see what carpathia produces before writing a single template? The carpathia-templates/examples directory contains generated output from real schemas:
+pagila — rendered from the PostgreSQL  Pagila sample schema
+sakila — rendered from the Sakila sample schema on MariaDB
+Each directory shows what the same templates produce for the four output categories:
+
+  
+    
+| Output | What it shows |
+|-----------|---------------|
+| markdown | [Pagila Schema documentation](./carpathia-templates/examples/pagila/markdown/index.md) or [Sakila Schema documentation](./carpathia-templates/examples/sakila/markdown/index.md) generated as Markdown   |
+| mermaid | [Pagila ER diagrams](./carpathia-templates/examples/pagila/mermaid/erd.mmd) or [Sakila ER diagrams](./carpathia-templates/examples/sakila/mermaid/erd.mmd) generated as Mermaid sources |
+| svg | [Pagila Schema diagrams](./carpathia-templates/examples/pagila/svg/erd.svg) or [Sakila Schema diagrams](./carpathia-templates/examples/sakila/svg/erd.svg) generated as SVG |
+| rust_lib | A sqlx-based [Pagila Rust data-access library](./carpathia-templates/examples/pagila/rust_lib/) or [Sakila Rust data-access library](./carpathia-templates/examples/sakila/rust_lib/) (FromRow structs, FK navigation, update methods, view filters) |
+
+
+Note: The rust_lib output is illustrative — it shows where code generation could take you, but is not guaranteed to compile as-is. The documentation and diagram outputs (markdown, mermaid, svg) are complete, ready-to-use examples of schema-driven generation.
+
+Browse the examples to get a feel for the generated style, then unpack a pack with --init-template and make it your own.
+
+
 ## Where to start
 
 | You want to…                          | Start with                                                                          |
