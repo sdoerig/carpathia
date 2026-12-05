@@ -145,17 +145,41 @@ extract_to_disk(&config)?; // one-time bootstrap
 
 ## 📂 Template Conventions
 
+The `TemplateEngine` picks up every `*.tera` file in your template directory — recursively — and dispatches by name prefix. The directory structure below your template directory is mirrored into the output directory: a template at `templates/a/b/views.rs.tera` renders its output into `output/a/b/`, one file per view. This lets you organize large template sets into arbitrary subdirectories (e.g. one folder per module or crate) without extra configuration.
+Because discovery is recursive, multiple template packs can coexist side by side and are all processed in a single run — e.g. a rust_`lib/` folder next to `markdown/` and `svg/` folders in the same template directory.
+
+
 The `TemplateEngine` picks up every `*.tera` file in your template directory and dispatches by name prefix:
 
 
 | Template file    | Context                    | Output                   |
 | ---------------- | -------------------------- | ------------------------ |
-| `tables.*.tera`  | one `table` per rendering  | one file per table       |
-| `views.*.tera`   | one `table` per rendering  | one file per view        |
-| `summary.*.tera` | `tables` and `views` lists | one file (e.g. `mod.rs`) |
+| `tables.*.tera`  | one entry of the ADR's `tables` per rendering | one file per `table` (in the mirrored path) |
+| `views.*.tera`   | one entry of the ADR's `views` per rendering | one file per `view` (in the mirrored path) |
+| `summary.*.tera` | the whole `AbstractDbRepr` (ADR) | one file (e.g. `index.html`, a dashboard/report) |
 
+### Naming templates and output files
 
-All ADR fields are available in templates: `{{ table.u_table_name }}`, `{{ attr.u_type }}`, `{{ attr.u_column_name }}`, `{{ table.comment }}`, primary and foreign key properties, imports, and more. See the [`carpathia-adr`](https://github.com/sdoerig/carpathia/tree/main/carpathia-adr) README for the full data model.
+Template file names follow this convention:
+
+- {type}.{name}.{suffix}.tera → (e.g. views.index.html.tera)
+- {type}.{suffix}.tera → (e.g. views.html.tera — name is empty)
+
+- **`{type}`** is the dispatch prefix: `tables`, `views`, or `summary`. Prefixes are matched case-insensitively; files with any other prefix are not processed. The context passed to the template depends on the type: `summary` receives the whole ADR, `views` and `tables` are rendered once per database object with that object's representation.
+- **`{name}`** is everything between the type prefix and the final suffix. Multiple dot-separated tokens are joined with underscores: `views.index.chicken.html.tera` → `…_index_chicken.html`. The name may be empty (`views.html.tera`), in which case only the database object name is used.
+- **`{suffix}`** becomes the output file extension (`rs`, `html`, `md`, `svg`, …).
+
+The output file is written **next to the template, in its mirrored directory**, and is named `{db-object-name}{name}.{suffix}` i.e. the database object name (table or view) followed by the optional extra name from the template file. For example, `table.repo.rs.tera` renders each table into `<table_name>repo.rs` — useful for suffixes like `repo`, `_repo` or `mod` in generated module layouts.
+
+### Path handling and safety
+
+- **Relative subpaths** such as `subdir/views.index.html.tera` are replicated under the output directory.
+- **Absolute template paths** are treated as relative to the output directory: `/etc/passwd/views.index.html.tera` is replicated to `<output>/etc/passwd/…`, never written to its original absolute location.
+- **Path traversal (`..`) is rejected.** Paths containing `..` (relative or absolute) fail with a `PathEscapesOutputDir` error instead of escaping the output directory.
+- Missing directories in the mirrored structure are created automatically.
+- Template file names with fewer than three dot-separated parts (e.g. `views.tera`) are invalid and skipped with an error.
+
+All ADR fields are available in templates: `{{ table.u_table_name }}`, `{{ attr.u_type }}`, `{{ attr.u_column_name }}`, `{{ table.comment }}`, primary and foreign key properties, imports, and more. See the `carpathia-adr` README for the full data model.
 
 ## 🗂 Module Overview
 
