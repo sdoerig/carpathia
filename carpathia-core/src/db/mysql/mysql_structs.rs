@@ -79,6 +79,7 @@ impl From<MySqlInfo> for AbstractAttribute {
             .parse()
             .unwrap_or(MySqlIsNullable::Unknown(info.is_nullable.clone()));
         let mut constraints: BTreeMap<ConstraintType, AbstractConstraint> = BTreeMap::new();
+
         if info.constraint_type.as_deref() == Some("PRIMARY KEY") {
             constraints.insert(
                 ConstraintType::PrimaryKey,
@@ -92,7 +93,9 @@ impl From<MySqlInfo> for AbstractAttribute {
                     u_referenced_column: None,
                 },
             );
-        } else if info.constraint_type.as_deref() == Some("FOREIGN KEY") {
+        }
+
+        if info.constraint_type.as_deref() == Some("FOREIGN KEY") {
             constraints.insert(
                 ConstraintType::ForeignKey,
                 AbstractConstraint {
@@ -105,7 +108,8 @@ impl From<MySqlInfo> for AbstractAttribute {
                     u_referenced_column: None,
                 },
             );
-        } else if info.constraint_type.as_deref() == Some("UNIQUE") {
+        }
+        if info.constraint_type.as_deref() == Some("UNIQUE") {
             constraints.insert(
                 ConstraintType::Unique,
                 AbstractConstraint {
@@ -118,7 +122,8 @@ impl From<MySqlInfo> for AbstractAttribute {
                     u_referenced_column: None,
                 },
             );
-        } else if info.constraint_type.as_deref() == Some("CHECK") {
+        }
+        if info.constraint_type.as_deref() == Some("CHECK") {
             constraints.insert(
                 ConstraintType::Check,
                 AbstractConstraint {
@@ -131,7 +136,8 @@ impl From<MySqlInfo> for AbstractAttribute {
                     u_referenced_column: None,
                 },
             );
-        } else if info.is_nullable == "is_not_nullable" {
+        }
+        if info.is_nullable == "is_not_nullable" {
             constraints.insert(
                 ConstraintType::NotNull,
                 AbstractConstraint {
@@ -149,7 +155,11 @@ impl From<MySqlInfo> for AbstractAttribute {
         AbstractAttribute {
             column_name: info.column_name,
             u_column_name: String::new(),
-            data_type: info.column_type,
+            data_type: if info.data_type.to_lowercase() == "varchar" {
+                info.data_type
+            } else {
+                info.column_type
+            },
             u_type: String::new(),
             is_nullable: is_nullable.into(),
             column_default: info.column_default,
@@ -225,7 +235,7 @@ mod tests {
         assert_eq!(abstract_attribute.is_nullable, MySqlIsNullable::No.into());
         assert!(abstract_attribute.is_primary_key);
         assert_eq!(abstract_attribute.character_maximum_length, Some(255));
-        assert_eq!(abstract_attribute.constraints.len(), 1);
+        assert_eq!(abstract_attribute.constraints.len(), 2);
         assert!(
             abstract_attribute
                 .constraints
