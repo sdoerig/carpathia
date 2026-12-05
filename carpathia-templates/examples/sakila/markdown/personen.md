@@ -7,8 +7,8 @@ BaseTable
 | Column | Typ | NULL | Default | Constraints |
 |--------|-----|------|---------|-------------|
 | biografie | text | — | NULL |  |
-| id | int(11) | NOT NULL |  | PRIMARY |
-| name | varchar(100) | NOT NULL |  |  |
+| id | int(11) | NOT NULL |  | PRIMARY, PRIMARY |
+| name | varchar | NOT NULL |  |  |
 
 
 ## Referenced tables

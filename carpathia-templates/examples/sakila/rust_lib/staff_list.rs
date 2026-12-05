@@ -16,7 +16,7 @@ pub struct Staff_list {
     
     pub country: String,
     
-    pub name: varchar(91),
+    pub name: String,
     
     pub phone: String,
     
@@ -58,7 +58,7 @@ pub struct Staff_listFilter {
     
     pub country: Option<String>,
     
-    pub name: Option<varchar(91)>,
+    pub name: Option<String>,
     
     pub phone: Option<String>,
     
@@ -116,7 +116,7 @@ impl Staff_listFilter {
         self
     }
     
-    pub fn name(mut self, value: varchar(91)) -> Self {
+    pub fn name(mut self, value: String) -> Self {
         self.name = Some(value);
         self
     }

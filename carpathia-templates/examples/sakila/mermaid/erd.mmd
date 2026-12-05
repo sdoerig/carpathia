@@ -6,37 +6,37 @@ erDiagram
     %% BaseTable: actor
     actor {
         int_10_unsigned actor_id PK "NOT NULL"
-        varchar_45 first_name "NOT NULL"
-        varchar_45 last_name "NOT NULL"
+        varchar first_name "NOT NULL"
+        varchar last_name "NOT NULL"
         timestamp last_update "NOT NULL"
     }
     %% BaseTable: address
     address {
-        varchar_50 address "NOT NULL"
-        varchar_50 address2
+        varchar address "NOT NULL"
+        varchar address2
         int_10_unsigned address_id PK "NOT NULL"
         int_10_unsigned city_id FK "NOT NULL"
-        varchar_20 district "NOT NULL"
+        varchar district "NOT NULL"
         timestamp last_update "NOT NULL"
-        varchar_20 phone "NOT NULL"
-        varchar_10 postal_code
+        varchar phone "NOT NULL"
+        varchar postal_code
     }
     %% BaseTable: category
     category {
         int_10_unsigned category_id PK "NOT NULL"
         timestamp last_update "NOT NULL"
-        varchar_25 name "NOT NULL"
+        varchar name "NOT NULL"
     }
     %% BaseTable: city
     city {
-        varchar_50 city "NOT NULL"
+        varchar city "NOT NULL"
         int_10_unsigned city_id PK "NOT NULL"
         int_10_unsigned country_id FK "NOT NULL"
         timestamp last_update "NOT NULL"
     }
     %% BaseTable: country
     country {
-        varchar_50 country "NOT NULL"
+        varchar country "NOT NULL"
         int_10_unsigned country_id PK "NOT NULL"
         timestamp last_update "NOT NULL"
     }
@@ -46,9 +46,9 @@ erDiagram
         int_10_unsigned address_id FK "NOT NULL"
         datetime create_date "NOT NULL"
         int_10_unsigned customer_id PK "NOT NULL"
-        varchar_50 email
-        varchar_45 first_name "NOT NULL"
-        varchar_45 last_name "NOT NULL"
+        varchar email
+        varchar first_name "NOT NULL"
+        varchar last_name "NOT NULL"
         timestamp last_update
         int_10_unsigned store_id FK "NOT NULL"
     }
@@ -60,31 +60,31 @@ erDiagram
         timestamp last_update "NOT NULL"
         smallint_5_unsigned length
         int_10_unsigned original_language_id FK
-        enum_'G'_'PG'_'PG-13'_'R'_'NC-17' rating
+        enum_G_PG_PG-13_R_NC-17 rating
         year_4 release_year
         tinyint_3_unsigned rental_duration "NOT NULL"
         decimal_4_2 rental_rate "NOT NULL"
         decimal_5_2 replacement_cost "NOT NULL"
-        set_'Trailers'_'Commentaries'_'Deleted_Scenes'_'Behind_the_Scenes' special_features
-        varchar_255 title "NOT NULL"
+        set_Trailers_Commentaries_Deleted_Scenes_Behind_the_Scenes special_features
+        varchar title "NOT NULL"
     }
     %% BaseTable: film_actor
     film_actor {
-        int_10_unsigned actor_id PK "NOT NULL"
-        int_10_unsigned film_id PK "NOT NULL"
+        int_10_unsigned actor_id FK "NOT NULL"
+        int_10_unsigned film_id FK "NOT NULL"
         timestamp last_update "NOT NULL"
     }
     %% BaseTable: film_category
     film_category {
-        int_10_unsigned category_id PK "NOT NULL"
-        int_10_unsigned film_id PK "NOT NULL"
+        int_10_unsigned category_id FK "NOT NULL"
+        int_10_unsigned film_id FK "NOT NULL"
         timestamp last_update "NOT NULL"
     }
     %% BaseTable: film_text
     film_text {
         text description
         int_11 film_id PK "NOT NULL"
-        varchar_255 title "NOT NULL"
+        varchar title "NOT NULL"
     }
     %% BaseTable: inventory
     inventory {
@@ -113,12 +113,12 @@ erDiagram
     personen {
         text biografie
         int_11 id PK "NOT NULL"
-        varchar_100 name "NOT NULL"
+        varchar name "NOT NULL"
     }
     %% BaseTable: rental
     rental {
-        int_10_unsigned customer_id "NOT NULL"
-        int_10_unsigned inventory_id "NOT NULL"
+        int_10_unsigned customer_id FK "NOT NULL"
+        int_10_unsigned inventory_id FK "NOT NULL"
         timestamp last_update "NOT NULL"
         datetime rental_date "NOT NULL"
         int_11 rental_id PK "NOT NULL"
@@ -129,21 +129,21 @@ erDiagram
     staff {
         tinyint_1 active "NOT NULL"
         int_10_unsigned address_id FK "NOT NULL"
-        varchar_50 email
-        varchar_45 first_name "NOT NULL"
-        varchar_45 last_name "NOT NULL"
+        varchar email
+        varchar first_name "NOT NULL"
+        varchar last_name "NOT NULL"
         timestamp last_update "NOT NULL"
-        varchar_40 password
+        varchar password
         mediumblob picture
         int_10_unsigned staff_id PK "NOT NULL"
         int_10_unsigned store_id FK "NOT NULL"
-        varchar_16 username "NOT NULL"
+        varchar username "NOT NULL"
     }
     %% BaseTable: store
     store {
         int_10_unsigned address_id FK "NOT NULL"
         timestamp last_update "NOT NULL"
-        int_10_unsigned manager_staff_id "NOT NULL"
+        int_10_unsigned manager_staff_id FK "NOT NULL"
         int_10_unsigned store_id PK "NOT NULL"
     }
 
@@ -154,64 +154,64 @@ erDiagram
     actor_info {
         int_10_unsigned actor_id "NOT NULL"
         mediumtext film_info
-        varchar_45 first_name "NOT NULL"
-        varchar_45 last_name "NOT NULL"
+        varchar first_name "NOT NULL"
+        varchar last_name "NOT NULL"
     }
     %% View: customer_list
     customer_list {
         int_10_unsigned ID "NOT NULL"
         int_10_unsigned SID "NOT NULL"
-        varchar_50 address "NOT NULL"
-        varchar_50 city "NOT NULL"
-        varchar_50 country "NOT NULL"
-        varchar_91 name
-        varchar_6 notes "NOT NULL"
-        varchar_20 phone "NOT NULL"
-        varchar_10 zip_code
+        varchar address "NOT NULL"
+        varchar city "NOT NULL"
+        varchar country "NOT NULL"
+        varchar name
+        varchar notes "NOT NULL"
+        varchar phone "NOT NULL"
+        varchar zip_code
     }
     %% View: film_list
     film_list {
         int_10_unsigned FID
         mediumtext actors
-        varchar_25 category "NOT NULL"
+        varchar category "NOT NULL"
         text description
         smallint_5_unsigned length
         decimal_4_2 price
-        enum_'G'_'PG'_'PG-13'_'R'_'NC-17' rating
-        varchar_255 title
+        enum_G_PG_PG-13_R_NC-17 rating
+        varchar title
     }
     %% View: nicer_but_slower_film_list
     nicer_but_slower_film_list {
         int_10_unsigned FID
         mediumtext actors
-        varchar_25 category "NOT NULL"
+        varchar category "NOT NULL"
         text description
         smallint_5_unsigned length
         decimal_4_2 price
-        enum_'G'_'PG'_'PG-13'_'R'_'NC-17' rating
-        varchar_255 title
+        enum_G_PG_PG-13_R_NC-17 rating
+        varchar title
     }
     %% View: sales_by_film_category
     sales_by_film_category {
-        varchar_25 category "NOT NULL"
+        varchar category "NOT NULL"
         decimal_27_2 total_sales
     }
     %% View: sales_by_store
     sales_by_store {
-        varchar_91 manager
-        varchar_101 store
+        varchar manager
+        varchar store
         decimal_27_2 total_sales
     }
     %% View: staff_list
     staff_list {
         int_10_unsigned ID "NOT NULL"
         int_10_unsigned SID "NOT NULL"
-        varchar_50 address "NOT NULL"
-        varchar_50 city "NOT NULL"
-        varchar_50 country "NOT NULL"
-        varchar_91 name
-        varchar_20 phone "NOT NULL"
-        varchar_10 zip_code
+        varchar address "NOT NULL"
+        varchar city "NOT NULL"
+        varchar country "NOT NULL"
+        varchar name
+        varchar phone "NOT NULL"
+        varchar zip_code
     }
 
     %% -------------------------------------------------------------
@@ -223,12 +223,19 @@ erDiagram
     store ||--o{ customer : store_id
     language ||--o{ film : language_id
     language ||--o{ film : original_language_id
+    actor ||--o{ film_actor : actor_id
+    film ||--o{ film_actor : film_id
+    category ||--o{ film_category : category_id
+    film ||--o{ film_category : film_id
     film ||--o{ inventory : film_id
     store ||--o{ inventory : store_id
     customer ||--o{ payment : customer_id
     rental ||--o{ payment : rental_id
     staff ||--o{ payment : staff_id
+    customer ||--o{ rental : customer_id
+    inventory ||--o{ rental : inventory_id
     staff ||--o{ rental : staff_id
     address ||--o{ staff : address_id
     store ||--o{ staff : store_id
     address ||--o{ store : address_id
+    staff ||--o{ store : manager_staff_id

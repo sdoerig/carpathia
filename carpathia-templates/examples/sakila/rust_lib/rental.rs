@@ -1,6 +1,6 @@
 
 use sqlx::{FromRow, PgPool, Postgres, QueryBuilder};
-use use chrono::{DateTime, Utc};;
+use chrono::{DateTime, Utc};
 
 #[derive(Debug, Clone, FromRow)]
 pub struct Rental {
@@ -16,6 +16,32 @@ pub struct Rental {
 impl Rental {
 
     
+    pub async fn customer(&self, pool: &PgPool)
+        -> sqlx::Result<Customer>
+    {
+        let mut qb = QueryBuilder::<Postgres>::new("SELECT * FROM customer WHERE ");
+        
+        
+        
+        qb.push("customer_id = ");
+        qb.push_bind(self.customer_id);
+
+        let query = qb.build_query_as::<Customer>();
+        query.fetch_one(pool).await
+    }
+    pub async fn inventory(&self, pool: &PgPool)
+        -> sqlx::Result<Inventory>
+    {
+        let mut qb = QueryBuilder::<Postgres>::new("SELECT * FROM inventory WHERE ");
+        
+        
+        
+        qb.push("inventory_id = ");
+        qb.push_bind(self.inventory_id);
+
+        let query = qb.build_query_as::<Inventory>();
+        query.fetch_one(pool).await
+    }
     pub async fn staff(&self, pool: &PgPool)
         -> sqlx::Result<Staff>
     {

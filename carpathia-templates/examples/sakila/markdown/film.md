@@ -7,8 +7,8 @@ BaseTable
 | Column | Typ | NULL | Default | Constraints |
 |--------|-----|------|---------|-------------|
 | description | text | — | NULL |  |
-| film_id | int(10) unsigned | NOT NULL |  | PRIMARY |
-| language_id | int(10) unsigned | NOT NULL |  | fk_film_language |
+| film_id | int(10) unsigned | NOT NULL |  | PRIMARY, PRIMARY |
+| language_id | int(10) unsigned | NOT NULL |  | fk_film_language, fk_film_language |
 | last_update | timestamp | NOT NULL | current_timestamp() |  |
 | length | smallint(5) unsigned | — | NULL |  |
 | original_language_id | int(10) unsigned | — | NULL | fk_film_language_original |
@@ -18,7 +18,7 @@ BaseTable
 | rental_rate | decimal(4,2) | NOT NULL | 4.99 |  |
 | replacement_cost | decimal(5,2) | NOT NULL | 19.99 |  |
 | special_features | set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes') | — | NULL |  |
-| title | varchar(255) | NOT NULL |  |  |
+| title | varchar | NOT NULL |  |  |
 
 
 ## Referenced tables

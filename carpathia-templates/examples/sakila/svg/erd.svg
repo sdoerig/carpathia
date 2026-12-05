@@ -12,8 +12,8 @@
     <rect x="20" y="20.0" width="210" height="18" rx="3" fill="#345"/>
     <text x="26" y="32.0" fill="#fff" font-weight="bold" font-size="9">actor</text>
     <text x="26" y="50.0">PK actor_id: int(10)_unsigned</text>
-    <text x="26" y="66.0">first_name: varchar(45)</text>
-    <text x="26" y="82.0">last_name: varchar(45)</text>
+    <text x="26" y="66.0">first_name: varchar</text>
+    <text x="26" y="82.0">last_name: varchar</text>
     <text x="26" y="98.0">last_update: timestamp</text>
 
 
@@ -21,14 +21,14 @@
     <rect x="270" y="20.0" width="210" height="154" rx="3" fill="#eef4fa" stroke="#345"/>
     <rect x="270" y="20.0" width="210" height="18" rx="3" fill="#345"/>
     <text x="276" y="32.0" fill="#fff" font-weight="bold" font-size="9">address</text>
-    <text x="276" y="50.0">address: varchar(50)</text>
-    <text x="276" y="66.0">address2: varchar(50)</text>
+    <text x="276" y="50.0">address: varchar</text>
+    <text x="276" y="66.0">address2: varchar</text>
     <text x="276" y="82.0">PK address_id: int(10)_unsigned</text>
     <text x="276" y="98.0">FK city_id: int(10)_unsigned</text>
-    <text x="276" y="114.0">district: varchar(20)</text>
+    <text x="276" y="114.0">district: varchar</text>
     <text x="276" y="130.0">last_update: timestamp</text>
-    <text x="276" y="146.0">phone: varchar(20)</text>
-    <text x="276" y="162.0">postal_code: varchar(10)</text>
+    <text x="276" y="146.0">phone: varchar</text>
+    <text x="276" y="162.0">postal_code: varchar</text>
 
 
     <!-- BaseTable: category -->
@@ -37,14 +37,14 @@
     <text x="526" y="32.0" fill="#fff" font-weight="bold" font-size="9">category</text>
     <text x="526" y="50.0">PK category_id: int(10)_unsigned</text>
     <text x="526" y="66.0">last_update: timestamp</text>
-    <text x="526" y="82.0">name: varchar(25)</text>
+    <text x="526" y="82.0">name: varchar</text>
 
 
     <!-- BaseTable: city -->
     <rect x="770" y="20.0" width="210" height="90" rx="3" fill="#eef4fa" stroke="#345"/>
     <rect x="770" y="20.0" width="210" height="18" rx="3" fill="#345"/>
     <text x="776" y="32.0" fill="#fff" font-weight="bold" font-size="9">city</text>
-    <text x="776" y="50.0">city: varchar(50)</text>
+    <text x="776" y="50.0">city: varchar</text>
     <text x="776" y="66.0">PK city_id: int(10)_unsigned</text>
     <text x="776" y="82.0">FK country_id: int(10)_unsigned</text>
     <text x="776" y="98.0">last_update: timestamp</text>
@@ -54,7 +54,7 @@
     <rect x="20" y="370.0" width="210" height="74" rx="3" fill="#eef4fa" stroke="#345"/>
     <rect x="20" y="370.0" width="210" height="18" rx="3" fill="#345"/>
     <text x="26" y="382.0" fill="#fff" font-weight="bold" font-size="9">country</text>
-    <text x="26" y="400.0">country: varchar(50)</text>
+    <text x="26" y="400.0">country: varchar</text>
     <text x="26" y="416.0">PK country_id: int(10)_unsigned</text>
     <text x="26" y="432.0">last_update: timestamp</text>
 
@@ -67,9 +67,9 @@
     <text x="276" y="416.0">FK address_id: int(10)_unsigned</text>
     <text x="276" y="432.0">create_date: datetime</text>
     <text x="276" y="448.0">PK customer_id: int(10)_unsigned</text>
-    <text x="276" y="464.0">email: varchar(50)</text>
-    <text x="276" y="480.0">first_name: varchar(45)</text>
-    <text x="276" y="496.0">last_name: varchar(45)</text>
+    <text x="276" y="464.0">email: varchar</text>
+    <text x="276" y="480.0">first_name: varchar</text>
+    <text x="276" y="496.0">last_name: varchar</text>
     <text x="276" y="512.0">last_update: timestamp</text>
     <text x="276" y="528.0">FK store_id: int(10)_unsigned</text>
 
@@ -90,15 +90,15 @@
     <text x="526" y="544.0">rental_rate: decimal(4,2)</text>
     <text x="526" y="560.0">replacement_cost: decimal(5,2)</text>
     <text x="526" y="576.0">special_features: set('Trailers','Commentaries','Deleted_Scenes','Behind_the_Scenes')</text>
-    <text x="526" y="592.0">title: varchar(255)</text>
+    <text x="526" y="592.0">title: varchar</text>
 
 
     <!-- BaseTable: film_actor -->
     <rect x="770" y="370.0" width="210" height="74" rx="3" fill="#eef4fa" stroke="#345"/>
     <rect x="770" y="370.0" width="210" height="18" rx="3" fill="#345"/>
     <text x="776" y="382.0" fill="#fff" font-weight="bold" font-size="9">film_actor</text>
-    <text x="776" y="400.0">PK actor_id: int(10)_unsigned</text>
-    <text x="776" y="416.0">PK film_id: int(10)_unsigned</text>
+    <text x="776" y="400.0">FK actor_id: int(10)_unsigned</text>
+    <text x="776" y="416.0">FK film_id: int(10)_unsigned</text>
     <text x="776" y="432.0">last_update: timestamp</text>
 
 
@@ -106,8 +106,8 @@
     <rect x="20" y="720.0" width="210" height="74" rx="3" fill="#eef4fa" stroke="#345"/>
     <rect x="20" y="720.0" width="210" height="18" rx="3" fill="#345"/>
     <text x="26" y="732.0" fill="#fff" font-weight="bold" font-size="9">film_category</text>
-    <text x="26" y="750.0">PK category_id: int(10)_unsigned</text>
-    <text x="26" y="766.0">PK film_id: int(10)_unsigned</text>
+    <text x="26" y="750.0">FK category_id: int(10)_unsigned</text>
+    <text x="26" y="766.0">FK film_id: int(10)_unsigned</text>
     <text x="26" y="782.0">last_update: timestamp</text>
 
 
@@ -117,7 +117,7 @@
     <text x="276" y="732.0" fill="#fff" font-weight="bold" font-size="9">film_text</text>
     <text x="276" y="750.0">description: text</text>
     <text x="276" y="766.0">PK film_id: int(11)</text>
-    <text x="276" y="782.0">title: varchar(255)</text>
+    <text x="276" y="782.0">title: varchar</text>
 
 
     <!-- BaseTable: inventory -->
@@ -158,15 +158,15 @@
     <text x="276" y="1082.0" fill="#fff" font-weight="bold" font-size="9">personen</text>
     <text x="276" y="1100.0">biografie: text</text>
     <text x="276" y="1116.0">PK id: int(11)</text>
-    <text x="276" y="1132.0">name: varchar(100)</text>
+    <text x="276" y="1132.0">name: varchar</text>
 
 
     <!-- BaseTable: rental -->
     <rect x="520" y="1070.0" width="210" height="138" rx="3" fill="#eef4fa" stroke="#345"/>
     <rect x="520" y="1070.0" width="210" height="18" rx="3" fill="#345"/>
     <text x="526" y="1082.0" fill="#fff" font-weight="bold" font-size="9">rental</text>
-    <text x="526" y="1100.0">customer_id: int(10)_unsigned</text>
-    <text x="526" y="1116.0">inventory_id: int(10)_unsigned</text>
+    <text x="526" y="1100.0">FK customer_id: int(10)_unsigned</text>
+    <text x="526" y="1116.0">FK inventory_id: int(10)_unsigned</text>
     <text x="526" y="1132.0">last_update: timestamp</text>
     <text x="526" y="1148.0">rental_date: datetime</text>
     <text x="526" y="1164.0">PK rental_id: int(11)</text>
@@ -180,15 +180,15 @@
     <text x="776" y="1082.0" fill="#fff" font-weight="bold" font-size="9">staff</text>
     <text x="776" y="1100.0">active: tinyint(1)</text>
     <text x="776" y="1116.0">FK address_id: int(10)_unsigned</text>
-    <text x="776" y="1132.0">email: varchar(50)</text>
-    <text x="776" y="1148.0">first_name: varchar(45)</text>
-    <text x="776" y="1164.0">last_name: varchar(45)</text>
+    <text x="776" y="1132.0">email: varchar</text>
+    <text x="776" y="1148.0">first_name: varchar</text>
+    <text x="776" y="1164.0">last_name: varchar</text>
     <text x="776" y="1180.0">last_update: timestamp</text>
-    <text x="776" y="1196.0">password: varchar(40)</text>
+    <text x="776" y="1196.0">password: varchar</text>
     <text x="776" y="1212.0">picture: mediumblob</text>
     <text x="776" y="1228.0">PK staff_id: int(10)_unsigned</text>
     <text x="776" y="1244.0">FK store_id: int(10)_unsigned</text>
-    <text x="776" y="1260.0">username: varchar(16)</text>
+    <text x="776" y="1260.0">username: varchar</text>
 
 
     <!-- BaseTable: store -->
@@ -197,7 +197,7 @@
     <text x="26" y="1432.0" fill="#fff" font-weight="bold" font-size="9">store</text>
     <text x="26" y="1450.0">FK address_id: int(10)_unsigned</text>
     <text x="26" y="1466.0">last_update: timestamp</text>
-    <text x="26" y="1482.0">manager_staff_id: int(10)_unsigned</text>
+    <text x="26" y="1482.0">FK manager_staff_id: int(10)_unsigned</text>
     <text x="26" y="1498.0">PK store_id: int(10)_unsigned</text>
 
 
@@ -209,8 +209,8 @@
     <text x="276" y="1432.0" fill="#fff" font-weight="bold" font-size="9">actor_info</text>
     <text x="276" y="1450.0">actor_id: int(10)_unsigned</text>
     <text x="276" y="1466.0">film_info: mediumtext</text>
-    <text x="276" y="1482.0">first_name: varchar(45)</text>
-    <text x="276" y="1498.0">last_name: varchar(45)</text>
+    <text x="276" y="1482.0">first_name: varchar</text>
+    <text x="276" y="1498.0">last_name: varchar</text>
 
 
     <!-- View: customer_list -->
@@ -219,13 +219,13 @@
     <text x="526" y="1432.0" fill="#fff" font-weight="bold" font-size="9">customer_list</text>
     <text x="526" y="1450.0">ID: int(10)_unsigned</text>
     <text x="526" y="1466.0">SID: int(10)_unsigned</text>
-    <text x="526" y="1482.0">address: varchar(50)</text>
-    <text x="526" y="1498.0">city: varchar(50)</text>
-    <text x="526" y="1514.0">country: varchar(50)</text>
-    <text x="526" y="1530.0">name: varchar(91)</text>
-    <text x="526" y="1546.0">notes: varchar(6)</text>
-    <text x="526" y="1562.0">phone: varchar(20)</text>
-    <text x="526" y="1578.0">zip_code: varchar(10)</text>
+    <text x="526" y="1482.0">address: varchar</text>
+    <text x="526" y="1498.0">city: varchar</text>
+    <text x="526" y="1514.0">country: varchar</text>
+    <text x="526" y="1530.0">name: varchar</text>
+    <text x="526" y="1546.0">notes: varchar</text>
+    <text x="526" y="1562.0">phone: varchar</text>
+    <text x="526" y="1578.0">zip_code: varchar</text>
 
 
     <!-- View: film_list -->
@@ -234,12 +234,12 @@
     <text x="776" y="1432.0" fill="#fff" font-weight="bold" font-size="9">film_list</text>
     <text x="776" y="1450.0">FID: int(10)_unsigned</text>
     <text x="776" y="1466.0">actors: mediumtext</text>
-    <text x="776" y="1482.0">category: varchar(25)</text>
+    <text x="776" y="1482.0">category: varchar</text>
     <text x="776" y="1498.0">description: text</text>
     <text x="776" y="1514.0">length: smallint(5)_unsigned</text>
     <text x="776" y="1530.0">price: decimal(4,2)</text>
     <text x="776" y="1546.0">rating: enum('G','PG','PG-13','R','NC-17')</text>
-    <text x="776" y="1562.0">title: varchar(255)</text>
+    <text x="776" y="1562.0">title: varchar</text>
 
 
     <!-- View: nicer_but_slower_film_list -->
@@ -248,19 +248,19 @@
     <text x="26" y="1782.0" fill="#fff" font-weight="bold" font-size="9">nicer_but_slower_film_list</text>
     <text x="26" y="1800.0">FID: int(10)_unsigned</text>
     <text x="26" y="1816.0">actors: mediumtext</text>
-    <text x="26" y="1832.0">category: varchar(25)</text>
+    <text x="26" y="1832.0">category: varchar</text>
     <text x="26" y="1848.0">description: text</text>
     <text x="26" y="1864.0">length: smallint(5)_unsigned</text>
     <text x="26" y="1880.0">price: decimal(4,2)</text>
     <text x="26" y="1896.0">rating: enum('G','PG','PG-13','R','NC-17')</text>
-    <text x="26" y="1912.0">title: varchar(255)</text>
+    <text x="26" y="1912.0">title: varchar</text>
 
 
     <!-- View: sales_by_film_category -->
     <rect x="270" y="1770.0" width="210" height="58" rx="3" fill="#fbf3e4" stroke="#a67c00" stroke-dasharray="4 2"/>
     <rect x="270" y="1770.0" width="210" height="18" rx="3" fill="#a67c00"/>
     <text x="276" y="1782.0" fill="#fff" font-weight="bold" font-size="9">sales_by_film_category</text>
-    <text x="276" y="1800.0">category: varchar(25)</text>
+    <text x="276" y="1800.0">category: varchar</text>
     <text x="276" y="1816.0">total_sales: decimal(27,2)</text>
 
 
@@ -268,8 +268,8 @@
     <rect x="520" y="1770.0" width="210" height="74" rx="3" fill="#fbf3e4" stroke="#a67c00" stroke-dasharray="4 2"/>
     <rect x="520" y="1770.0" width="210" height="18" rx="3" fill="#a67c00"/>
     <text x="526" y="1782.0" fill="#fff" font-weight="bold" font-size="9">sales_by_store</text>
-    <text x="526" y="1800.0">manager: varchar(91)</text>
-    <text x="526" y="1816.0">store: varchar(101)</text>
+    <text x="526" y="1800.0">manager: varchar</text>
+    <text x="526" y="1816.0">store: varchar</text>
     <text x="526" y="1832.0">total_sales: decimal(27,2)</text>
 
 
@@ -279,12 +279,12 @@
     <text x="776" y="1782.0" fill="#fff" font-weight="bold" font-size="9">staff_list</text>
     <text x="776" y="1800.0">ID: int(10)_unsigned</text>
     <text x="776" y="1816.0">SID: int(10)_unsigned</text>
-    <text x="776" y="1832.0">address: varchar(50)</text>
-    <text x="776" y="1848.0">city: varchar(50)</text>
-    <text x="776" y="1864.0">country: varchar(50)</text>
-    <text x="776" y="1880.0">name: varchar(91)</text>
-    <text x="776" y="1896.0">phone: varchar(20)</text>
-    <text x="776" y="1912.0">zip_code: varchar(10)</text>
+    <text x="776" y="1832.0">address: varchar</text>
+    <text x="776" y="1848.0">city: varchar</text>
+    <text x="776" y="1864.0">country: varchar</text>
+    <text x="776" y="1880.0">name: varchar</text>
+    <text x="776" y="1896.0">phone: varchar</text>
+    <text x="776" y="1912.0">zip_code: varchar</text>
 
 
 
@@ -315,7 +315,15 @@
 
 
 
+    <line x1="125.0" y1="33.0" x2="875.0" y2="383.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
 
+    <line x1="625.0" y1="383.0" x2="875.0" y2="383.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+
+
+    <line x1="625.0" y1="33.0" x2="125.0" y2="733.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="625.0" y1="383.0" x2="125.0" y2="733.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
 
 
 
@@ -339,6 +347,10 @@
 
 
 
+    <line x1="375.0" y1="383.0" x2="625.0" y2="1083.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="625.0" y1="733.0" x2="625.0" y2="1083.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
     <line x1="875.0" y1="1083.0" x2="625.0" y2="1083.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
 
 
@@ -350,6 +362,8 @@
 
 
     <line x1="375.0" y1="33.0" x2="125.0" y2="1433.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
+
+    <line x1="875.0" y1="1083.0" x2="125.0" y2="1433.0" stroke="#555" stroke-width="1" marker-end="url(#fk)"/>
 
 
 </svg>

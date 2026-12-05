@@ -1,6 +1,6 @@
 
 use sqlx::{FromRow, PgPool, Postgres, QueryBuilder};
-use use chrono::{DateTime, Utc};;
+use chrono::{DateTime, Utc};
 
 #[derive(Debug, Clone, FromRow)]
 pub struct Store {
@@ -24,6 +24,19 @@ impl Store {
         qb.push_bind(self.address_id);
 
         let query = qb.build_query_as::<Address>();
+        query.fetch_one(pool).await
+    }
+    pub async fn staff(&self, pool: &PgPool)
+        -> sqlx::Result<Staff>
+    {
+        let mut qb = QueryBuilder::<Postgres>::new("SELECT * FROM staff WHERE ");
+        
+        
+        
+        qb.push("staff_id = ");
+        qb.push_bind(self.manager_staff_id);
+
+        let query = qb.build_query_as::<Staff>();
         query.fetch_one(pool).await
     }
 

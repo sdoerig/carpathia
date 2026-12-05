@@ -1,11 +1,10 @@
 
 use sqlx::{FromRow, PgPool, Postgres, QueryBuilder};
-use use chrono::{DateTime, Utc};;
-use use rust_decimal::Decimal;;
+use chrono::{DateTime, Utc};
 
 #[derive(Debug, Clone, FromRow)]
 pub struct Payment {
-    pub amount: Decimal,
+    pub amount: f64,
     pub customer_id: u32,
     pub last_update: DateTime<Utc>,
     pub payment_date: DateTime<Utc>,
@@ -109,7 +108,7 @@ impl Payment {
 
 
 pub struct PaymentInsertBuilder {
-    pub amount: Option<Decimal>,
+    pub amount: Option<f64>,
     pub customer_id: Option<u32>,
     pub last_update: Option<DateTime<Utc>>,
     pub payment_date: Option<DateTime<Utc>>,
@@ -128,7 +127,7 @@ impl PaymentInsertBuilder {
             staff_id: None,
         }
     }
-    pub fn amount(mut self, value: Decimal) -> Self {
+    pub fn amount(mut self, value: f64) -> Self {
         self.amount = Some(value);
         self
     }
@@ -231,7 +230,7 @@ impl PaymentInsertBuilder {
 
 
 pub struct PaymentFilter {
-    pub amount: Option<Decimal>,
+    pub amount: Option<f64>,
     pub customer_id: Option<u32>,
     pub last_update: Option<DateTime<Utc>>,
     pub payment_date: Option<DateTime<Utc>>,
@@ -253,7 +252,7 @@ impl PaymentFilter {
             staff_id: None
         }
     }
-    pub fn amount(mut self, value: Decimal) -> Self {
+    pub fn amount(mut self, value: f64) -> Self {
         self.amount = Some(value);
         self
     }

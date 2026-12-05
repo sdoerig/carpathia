@@ -7,14 +7,14 @@ BaseTable
 | Column | Typ | NULL | Default | Constraints |
 |--------|-----|------|---------|-------------|
 | active | tinyint(1) | NOT NULL | 1 |  |
-| address_id | int(10) unsigned | NOT NULL |  | fk_customer_address |
+| address_id | int(10) unsigned | NOT NULL |  | fk_customer_address, fk_customer_address |
 | create_date | datetime | NOT NULL |  |  |
-| customer_id | int(10) unsigned | NOT NULL |  | PRIMARY |
-| email | varchar(50) | — | NULL |  |
-| first_name | varchar(45) | NOT NULL |  |  |
-| last_name | varchar(45) | NOT NULL |  |  |
+| customer_id | int(10) unsigned | NOT NULL |  | PRIMARY, PRIMARY |
+| email | varchar | — | NULL |  |
+| first_name | varchar | NOT NULL |  |  |
+| last_name | varchar | NOT NULL |  |  |
 | last_update | timestamp | — | current_timestamp() |  |
-| store_id | int(10) unsigned | NOT NULL |  | fk_customer_store |
+| store_id | int(10) unsigned | NOT NULL |  | fk_customer_store, fk_customer_store |
 
 
 ## Referenced tables

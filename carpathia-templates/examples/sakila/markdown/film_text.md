@@ -7,8 +7,8 @@ BaseTable
 | Column | Typ | NULL | Default | Constraints |
 |--------|-----|------|---------|-------------|
 | description | text | — | NULL |  |
-| film_id | int(11) | NOT NULL |  | PRIMARY |
-| title | varchar(255) | NOT NULL |  |  |
+| film_id | int(11) | NOT NULL |  | PRIMARY, PRIMARY |
+| title | varchar | NOT NULL |  |  |
 
 
 ## Referenced tables

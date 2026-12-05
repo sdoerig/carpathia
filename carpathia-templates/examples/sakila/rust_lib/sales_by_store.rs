@@ -6,9 +6,9 @@ use sqlx::{FromRow, PgPool, Postgres, QueryBuilder};
 #[derive(Debug, Clone, FromRow)]
 pub struct Sales_by_store {
     
-    pub manager: varchar(91),
+    pub manager: String,
     
-    pub store: varchar(101),
+    pub store: String,
     
     pub total_sales: decimal(27,2)
     
@@ -28,9 +28,9 @@ impl Sales_by_store {
 
 pub struct Sales_by_storeFilter {
     
-    pub manager: Option<varchar(91)>,
+    pub manager: Option<String>,
     
-    pub store: Option<varchar(101)>,
+    pub store: Option<String>,
     
     pub total_sales: Option<decimal(27,2)>
     
@@ -51,12 +51,12 @@ impl Sales_by_storeFilter {
     }
 
     
-    pub fn manager(mut self, value: varchar(91)) -> Self {
+    pub fn manager(mut self, value: String) -> Self {
         self.manager = Some(value);
         self
     }
     
-    pub fn store(mut self, value: varchar(101)) -> Self {
+    pub fn store(mut self, value: String) -> Self {
         self.store = Some(value);
         self
     }

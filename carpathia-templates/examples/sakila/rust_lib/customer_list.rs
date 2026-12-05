@@ -16,9 +16,9 @@ pub struct Customer_list {
     
     pub country: String,
     
-    pub name: varchar(91),
+    pub name: String,
     
-    pub notes: varchar(6),
+    pub notes: String,
     
     pub phone: String,
     
@@ -62,9 +62,9 @@ pub struct Customer_listFilter {
     
     pub country: Option<String>,
     
-    pub name: Option<varchar(91)>,
+    pub name: Option<String>,
     
-    pub notes: Option<varchar(6)>,
+    pub notes: Option<String>,
     
     pub phone: Option<String>,
     
@@ -124,12 +124,12 @@ impl Customer_listFilter {
         self
     }
     
-    pub fn name(mut self, value: varchar(91)) -> Self {
+    pub fn name(mut self, value: String) -> Self {
         self.name = Some(value);
         self
     }
     
-    pub fn notes(mut self, value: varchar(6)) -> Self {
+    pub fn notes(mut self, value: String) -> Self {
         self.notes = Some(value);
         self
     }

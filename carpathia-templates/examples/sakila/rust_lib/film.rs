@@ -1,8 +1,7 @@
 
 use sqlx::{FromRow, PgPool, Postgres, QueryBuilder};
-use use chrono::{DateTime, Utc};;
-use use rust_decimal::Decimal;;
-use use serde::{Deserialize, Serialize}; use strum::EnumString;;
+use //you can import the enum type here;
+use chrono::{DateTime, Utc};
 
 #[derive(Debug, Clone, FromRow)]
 pub struct Film {
@@ -12,12 +11,12 @@ pub struct Film {
     pub last_update: DateTime<Utc>,
     pub length: u16,
     pub original_language_id: u32,
-    pub rating: Rating (eigener Enum, derive Serialize, Deserialize, EnumString, sqlx::Type; varianten: G, Pg -> "PG", Pg13 -> "PG-13", R, Nc17 -> "NC-17"),
-    pub release_year: i16,
-    pub rental_duration: u8,
-    pub rental_rate: Decimal,
-    pub replacement_cost: Decimal,
-    pub special_features: Vec<SpecialFeature> (eigener Enum der Feature-Werte; MariaDB-SET liefert kommagetrennten String, der aufgeteilt wird),
+    pub rating: <EnumType>,
+    pub release_year: DateTime<Utc>,
+    pub rental_duration: u16,
+    pub rental_rate: f64,
+    pub replacement_cost: f64,
+    pub special_features: <EnumType>,
     pub title: String
 }
 
@@ -120,12 +119,12 @@ pub struct FilmInsertBuilder {
     pub last_update: Option<DateTime<Utc>>,
     pub length: Option<u16>,
     pub original_language_id: Option<u32>,
-    pub rating: Option<Rating (eigener Enum, derive Serialize, Deserialize, EnumString, sqlx::Type; varianten: G, Pg -> "PG", Pg13 -> "PG-13", R, Nc17 -> "NC-17")>,
-    pub release_year: Option<i16>,
-    pub rental_duration: Option<u8>,
-    pub rental_rate: Option<Decimal>,
-    pub replacement_cost: Option<Decimal>,
-    pub special_features: Option<Vec<SpecialFeature> (eigener Enum der Feature-Werte; MariaDB-SET liefert kommagetrennten String, der aufgeteilt wird)>,
+    pub rating: Option<<EnumType>>,
+    pub release_year: Option<DateTime<Utc>>,
+    pub rental_duration: Option<u16>,
+    pub rental_rate: Option<f64>,
+    pub replacement_cost: Option<f64>,
+    pub special_features: Option<<EnumType>>,
     pub title: Option<String>,
 }
 
@@ -166,27 +165,27 @@ impl FilmInsertBuilder {
         self.original_language_id = Some(value);
         self
     }
-    pub fn rating(mut self, value: Rating (eigener Enum, derive Serialize, Deserialize, EnumString, sqlx::Type; varianten: G, Pg -> "PG", Pg13 -> "PG-13", R, Nc17 -> "NC-17")) -> Self {
+    pub fn rating(mut self, value: <EnumType>) -> Self {
         self.rating = Some(value);
         self
     }
-    pub fn release_year(mut self, value: i16) -> Self {
+    pub fn release_year(mut self, value: DateTime<Utc>) -> Self {
         self.release_year = Some(value);
         self
     }
-    pub fn rental_duration(mut self, value: u8) -> Self {
+    pub fn rental_duration(mut self, value: u16) -> Self {
         self.rental_duration = Some(value);
         self
     }
-    pub fn rental_rate(mut self, value: Decimal) -> Self {
+    pub fn rental_rate(mut self, value: f64) -> Self {
         self.rental_rate = Some(value);
         self
     }
-    pub fn replacement_cost(mut self, value: Decimal) -> Self {
+    pub fn replacement_cost(mut self, value: f64) -> Self {
         self.replacement_cost = Some(value);
         self
     }
-    pub fn special_features(mut self, value: Vec<SpecialFeature> (eigener Enum der Feature-Werte; MariaDB-SET liefert kommagetrennten String, der aufgeteilt wird)) -> Self {
+    pub fn special_features(mut self, value: <EnumType>) -> Self {
         self.special_features = Some(value);
         self
     }
@@ -339,12 +338,12 @@ pub struct FilmFilter {
     pub last_update: Option<DateTime<Utc>>,
     pub length: Option<u16>,
     pub original_language_id: Option<u32>,
-    pub rating: Option<Rating (eigener Enum, derive Serialize, Deserialize, EnumString, sqlx::Type; varianten: G, Pg -> "PG", Pg13 -> "PG-13", R, Nc17 -> "NC-17")>,
-    pub release_year: Option<i16>,
-    pub rental_duration: Option<u8>,
-    pub rental_rate: Option<Decimal>,
-    pub replacement_cost: Option<Decimal>,
-    pub special_features: Option<Vec<SpecialFeature> (eigener Enum der Feature-Werte; MariaDB-SET liefert kommagetrennten String, der aufgeteilt wird)>,
+    pub rating: Option<<EnumType>>,
+    pub release_year: Option<DateTime<Utc>>,
+    pub rental_duration: Option<u16>,
+    pub rental_rate: Option<f64>,
+    pub replacement_cost: Option<f64>,
+    pub special_features: Option<<EnumType>>,
     pub title: Option<String>
 }
 
@@ -391,27 +390,27 @@ impl FilmFilter {
         self.original_language_id = Some(value);
         self
     }
-    pub fn rating(mut self, value: Rating (eigener Enum, derive Serialize, Deserialize, EnumString, sqlx::Type; varianten: G, Pg -> "PG", Pg13 -> "PG-13", R, Nc17 -> "NC-17")) -> Self {
+    pub fn rating(mut self, value: <EnumType>) -> Self {
         self.rating = Some(value);
         self
     }
-    pub fn release_year(mut self, value: i16) -> Self {
+    pub fn release_year(mut self, value: DateTime<Utc>) -> Self {
         self.release_year = Some(value);
         self
     }
-    pub fn rental_duration(mut self, value: u8) -> Self {
+    pub fn rental_duration(mut self, value: u16) -> Self {
         self.rental_duration = Some(value);
         self
     }
-    pub fn rental_rate(mut self, value: Decimal) -> Self {
+    pub fn rental_rate(mut self, value: f64) -> Self {
         self.rental_rate = Some(value);
         self
     }
-    pub fn replacement_cost(mut self, value: Decimal) -> Self {
+    pub fn replacement_cost(mut self, value: f64) -> Self {
         self.replacement_cost = Some(value);
         self
     }
-    pub fn special_features(mut self, value: Vec<SpecialFeature> (eigener Enum der Feature-Werte; MariaDB-SET liefert kommagetrennten String, der aufgeteilt wird)) -> Self {
+    pub fn special_features(mut self, value: <EnumType>) -> Self {
         self.special_features = Some(value);
         self
     }

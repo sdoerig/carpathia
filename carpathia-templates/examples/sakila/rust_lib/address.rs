@@ -1,6 +1,6 @@
 
 use sqlx::{FromRow, PgPool, Postgres, QueryBuilder};
-use use chrono::{DateTime, Utc};;
+use chrono::{DateTime, Utc};
 
 #[derive(Debug, Clone, FromRow)]
 pub struct Address {

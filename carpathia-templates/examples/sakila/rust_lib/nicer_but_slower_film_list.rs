@@ -2,9 +2,7 @@
 
 use sqlx::{FromRow, PgPool, Postgres, QueryBuilder};
 
-use use rust_decimal::Decimal;;
-
-use use serde::{Deserialize, Serialize}; use strum::EnumString;;
+use //you can import the enum type here;
 
 
 #[derive(Debug, Clone, FromRow)]
@@ -20,9 +18,9 @@ pub struct Nicer_but_slower_film_list {
     
     pub length: u16,
     
-    pub price: Decimal,
+    pub price: f64,
     
-    pub rating: Rating (eigener Enum, derive Serialize, Deserialize, EnumString, sqlx::Type; varianten: G, Pg -> "PG", Pg13 -> "PG-13", R, Nc17 -> "NC-17"),
+    pub rating: <EnumType>,
     
     pub title: String
     
@@ -62,9 +60,9 @@ pub struct Nicer_but_slower_film_listFilter {
     
     pub length: Option<u16>,
     
-    pub price: Option<Decimal>,
+    pub price: Option<f64>,
     
-    pub rating: Option<Rating (eigener Enum, derive Serialize, Deserialize, EnumString, sqlx::Type; varianten: G, Pg -> "PG", Pg13 -> "PG-13", R, Nc17 -> "NC-17")>,
+    pub rating: Option<<EnumType>>,
     
     pub title: Option<String>
     
@@ -120,12 +118,12 @@ impl Nicer_but_slower_film_listFilter {
         self
     }
     
-    pub fn price(mut self, value: Decimal) -> Self {
+    pub fn price(mut self, value: f64) -> Self {
         self.price = Some(value);
         self
     }
     
-    pub fn rating(mut self, value: Rating (eigener Enum, derive Serialize, Deserialize, EnumString, sqlx::Type; varianten: G, Pg -> "PG", Pg13 -> "PG-13", R, Nc17 -> "NC-17")) -> Self {
+    pub fn rating(mut self, value: <EnumType>) -> Self {
         self.rating = Some(value);
         self
     }

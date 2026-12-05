@@ -6,9 +6,9 @@ BaseTable
 
 | Column | Typ | NULL | Default | Constraints |
 |--------|-----|------|---------|-------------|
-| category_id | int(10) unsigned | NOT NULL |  | PRIMARY |
+| category_id | int(10) unsigned | NOT NULL |  | PRIMARY, PRIMARY |
 | last_update | timestamp | NOT NULL | current_timestamp() |  |
-| name | varchar(25) | NOT NULL |  |  |
+| name | varchar | NOT NULL |  |  |
 
 
 ## Referenced tables
