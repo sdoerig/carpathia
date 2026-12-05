@@ -66,7 +66,7 @@ enum Commands {
         /// Database name you would like to generate code for (e.g., `my_database`)
         #[arg(long, required = true)]
         db_name: String,
-        /// Database type - currently only `Postgres` is supported; MySQL and SQLite are planned.
+        /// Database type - `Postgres` and `MySQL` are supported; SQLite is planned.
         #[arg(long, value_enum, default_value_t = DbTypeClap::Postgres)]
         db_type: DbTypeClap,
         /// Forces the generator to overwrite existing files even if the database schema has not changed.

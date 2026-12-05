@@ -3,12 +3,10 @@ use crate::db::mysql::mysql_enums::MySqlObjectType;
 use crate::db::mysql::mysql_structs::MySqlInfo;
 use crate::return_values::carpathia_errors::CarpathiaError;
 use crate::{configuration::carpathia_conf::CarpathiaConfig, db::traits::DatabaseQuerier};
-#[allow(unused_imports)]
 use carpathia_adr::adr::abstract_db_repr::{
     ABSTRACT_DB_REPR_VERSION, AbstractAttribute, AbstractDbRepr, AbstractTableRepr, ObjectType,
 };
-#[allow(unused_imports)]
-use log::{debug, error, info};
+use log::{debug, info};
 pub(crate) struct MySqlQuerier;
 
 const LIMIT: i32 = 1000;
@@ -100,7 +98,7 @@ limit ?
 offset ?
     ;
 ";
-#[allow(dead_code)]
+
 impl DatabaseQuerier for MySqlQuerier {
     async fn get_schema(config: &CarpathiaConfig) -> Result<AbstractDbRepr, CarpathiaError> {
         #[allow(unused_variables)]
@@ -205,7 +203,19 @@ fn add_to_object_map(
 ) {
     table_info_map
         .entry(row.secure_namespace.clone())
-        .or_insert(abstract_table)
-        .attributes
-        .insert(row.column_name.clone(), abstract_attribute);
+        .or_insert(abstract_table);
+    if let Some(attribute) = table_info_map
+        .get_mut(&row.secure_namespace)
+        .and_then(|table| table.attributes.get_mut(&row.column_name))
+    {
+        // If the attribute already exists, we might want to merge constraints or handle duplicates
+        // For now, we will just log a warning and skip adding the duplicate attribute
+        attribute.constraints.extend(abstract_attribute.constraints);
+    } else {
+        table_info_map
+            .get_mut(&row.secure_namespace)
+            .unwrap()
+            .attributes
+            .insert(row.column_name.clone(), abstract_attribute);
+    }
 }

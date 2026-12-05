@@ -39,6 +39,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -46,8 +50,8 @@
         "first_name": {
           "column_name": "first_name",
           "u_column_name": "first_name",
-          "data_type": "varchar(45)",
-          "u_type": "varchar(45)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -65,8 +69,8 @@
         "last_name": {
           "column_name": "last_name",
           "u_column_name": "last_name",
-          "data_type": "varchar(45)",
-          "u_type": "varchar(45)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -142,8 +146,8 @@
         "address": {
           "column_name": "address",
           "u_column_name": "address",
-          "data_type": "varchar(50)",
-          "u_type": "varchar(50)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -161,8 +165,8 @@
         "address2": {
           "column_name": "address2",
           "u_column_name": "address2",
-          "data_type": "varchar(50)",
-          "u_type": "varchar(50)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -185,6 +189,10 @@
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -211,6 +219,10 @@
               "u_referenced_table": "city",
               "referenced_column": "city_id",
               "u_referenced_column": "city_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_address_city",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -218,8 +230,8 @@
         "district": {
           "column_name": "district",
           "u_column_name": "district",
-          "data_type": "varchar(20)",
-          "u_type": "varchar(20)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -256,8 +268,8 @@
         "phone": {
           "column_name": "phone",
           "u_column_name": "phone",
-          "data_type": "varchar(20)",
-          "u_type": "varchar(20)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -275,8 +287,8 @@
         "postal_code": {
           "column_name": "postal_code",
           "u_column_name": "postal_code",
-          "data_type": "varchar(10)",
-          "u_type": "varchar(10)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -324,6 +336,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -350,8 +366,8 @@
         "name": {
           "column_name": "name",
           "u_column_name": "name",
-          "data_type": "varchar(25)",
-          "u_type": "varchar(25)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -408,8 +424,8 @@
         "city": {
           "column_name": "city",
           "u_column_name": "city",
-          "data_type": "varchar(50)",
-          "u_type": "varchar(50)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -439,6 +455,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -463,6 +483,10 @@
               "u_referenced_table": "country",
               "referenced_column": "country_id",
               "u_referenced_column": "country_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_city_country",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -512,8 +536,8 @@
         "country": {
           "column_name": "country",
           "u_column_name": "country",
-          "data_type": "varchar(50)",
-          "u_type": "varchar(50)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -541,6 +565,10 @@
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -654,6 +682,10 @@
               "u_referenced_table": "address",
               "referenced_column": "address_id",
               "u_referenced_column": "address_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_customer_address",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -692,6 +724,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -699,8 +735,8 @@
         "email": {
           "column_name": "email",
           "u_column_name": "email",
-          "data_type": "varchar(50)",
-          "u_type": "varchar(50)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -713,8 +749,8 @@
         "first_name": {
           "column_name": "first_name",
           "u_column_name": "first_name",
-          "data_type": "varchar(45)",
-          "u_type": "varchar(45)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -732,8 +768,8 @@
         "last_name": {
           "column_name": "last_name",
           "u_column_name": "last_name",
-          "data_type": "varchar(45)",
-          "u_type": "varchar(45)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -782,6 +818,10 @@
               "u_referenced_table": "store",
               "referenced_column": "store_id",
               "u_referenced_column": "store_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_customer_store",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -864,6 +904,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -888,6 +932,10 @@
               "u_referenced_table": "language",
               "referenced_column": "language_id",
               "u_referenced_column": "language_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_film_language",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -1051,8 +1099,8 @@
         "title": {
           "column_name": "title",
           "u_column_name": "title",
-          "data_type": "varchar(255)",
-          "u_type": "varchar(255)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -1092,6 +1140,32 @@
               }
             ]
           }
+        },
+        {
+          "ForeignKey": {
+            "columns": [
+              {
+                "constraint_name": "fk_film_actor_actor",
+                "key_type": "SingleColumn",
+                "column": "actor_id",
+                "u_column": "actor_id",
+                "referenced_table": "actor",
+                "u_referenced_table": "actor",
+                "referenced_column": "actor_id",
+                "u_referenced_column": "actor_id"
+              },
+              {
+                "constraint_name": "fk_film_actor_film",
+                "key_type": "SingleColumn",
+                "column": "film_id",
+                "u_column": "film_id",
+                "referenced_table": "film",
+                "u_referenced_table": "film",
+                "referenced_column": "film_id",
+                "u_referenced_column": "film_id"
+              }
+            ]
+          }
         }
       ],
       "comment": null,
@@ -1103,12 +1177,25 @@
           "u_type": "int(10) unsigned",
           "is_nullable": "No",
           "column_default": null,
-          "is_primary_key": true,
+          "is_primary_key": false,
           "character_maximum_length": null,
           "numeric_precision": 10,
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "ForeignKey": {
+              "constraint_name": "fk_film_actor_actor",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "actor",
+              "u_referenced_table": "actor",
+              "referenced_column": "actor_id",
+              "u_referenced_column": "actor_id"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -1122,12 +1209,25 @@
           "u_type": "int(10) unsigned",
           "is_nullable": "No",
           "column_default": null,
-          "is_primary_key": true,
+          "is_primary_key": false,
           "character_maximum_length": null,
           "numeric_precision": 10,
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "ForeignKey": {
+              "constraint_name": "fk_film_actor_film",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "film",
+              "u_referenced_table": "film",
+              "referenced_column": "film_id",
+              "u_referenced_column": "film_id"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -1178,6 +1278,32 @@
               }
             ]
           }
+        },
+        {
+          "ForeignKey": {
+            "columns": [
+              {
+                "constraint_name": "fk_film_category_category",
+                "key_type": "SingleColumn",
+                "column": "category_id",
+                "u_column": "category_id",
+                "referenced_table": "category",
+                "u_referenced_table": "category",
+                "referenced_column": "category_id",
+                "u_referenced_column": "category_id"
+              },
+              {
+                "constraint_name": "fk_film_category_film",
+                "key_type": "SingleColumn",
+                "column": "film_id",
+                "u_column": "film_id",
+                "referenced_table": "film",
+                "u_referenced_table": "film",
+                "referenced_column": "film_id",
+                "u_referenced_column": "film_id"
+              }
+            ]
+          }
         }
       ],
       "comment": null,
@@ -1189,12 +1315,25 @@
           "u_type": "int(10) unsigned",
           "is_nullable": "No",
           "column_default": null,
-          "is_primary_key": true,
+          "is_primary_key": false,
           "character_maximum_length": null,
           "numeric_precision": 10,
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "ForeignKey": {
+              "constraint_name": "fk_film_category_category",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "category",
+              "u_referenced_table": "category",
+              "referenced_column": "category_id",
+              "u_referenced_column": "category_id"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -1208,12 +1347,25 @@
           "u_type": "int(10) unsigned",
           "is_nullable": "No",
           "column_default": null,
-          "is_primary_key": true,
+          "is_primary_key": false,
           "character_maximum_length": null,
           "numeric_precision": 10,
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "ForeignKey": {
+              "constraint_name": "fk_film_category_film",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "film",
+              "u_referenced_table": "film",
+              "referenced_column": "film_id",
+              "u_referenced_column": "film_id"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -1291,6 +1443,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -1298,8 +1454,8 @@
         "title": {
           "column_name": "title",
           "u_column_name": "title",
-          "data_type": "varchar(255)",
-          "u_type": "varchar(255)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -1383,6 +1539,10 @@
               "u_referenced_table": "film",
               "referenced_column": "film_id",
               "u_referenced_column": "film_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_inventory_film",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -1400,6 +1560,10 @@
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -1445,6 +1609,10 @@
               "u_referenced_table": "store",
               "referenced_column": "store_id",
               "u_referenced_column": "store_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_inventory_store",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -1485,6 +1653,10 @@
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -1627,6 +1799,10 @@
               "u_referenced_table": "customer",
               "referenced_column": "customer_id",
               "u_referenced_column": "customer_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_payment_customer",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -1679,6 +1855,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -1727,6 +1907,10 @@
               "u_referenced_table": "staff",
               "referenced_column": "staff_id",
               "u_referenced_column": "staff_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_payment_staff",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -1783,6 +1967,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -1790,8 +1978,8 @@
         "name": {
           "column_name": "name",
           "u_column_name": "name",
-          "data_type": "varchar(100)",
-          "u_type": "varchar(100)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -1830,6 +2018,26 @@
           "ForeignKey": {
             "columns": [
               {
+                "constraint_name": "fk_rental_customer",
+                "key_type": "SingleColumn",
+                "column": "customer_id",
+                "u_column": "customer_id",
+                "referenced_table": "customer",
+                "u_referenced_table": "customer",
+                "referenced_column": "customer_id",
+                "u_referenced_column": "customer_id"
+              },
+              {
+                "constraint_name": "fk_rental_inventory",
+                "key_type": "SingleColumn",
+                "column": "inventory_id",
+                "u_column": "inventory_id",
+                "referenced_table": "inventory",
+                "u_referenced_table": "inventory",
+                "referenced_column": "inventory_id",
+                "u_referenced_column": "inventory_id"
+              },
+              {
                 "constraint_name": "fk_rental_staff",
                 "key_type": "SingleColumn",
                 "column": "staff_id",
@@ -1857,7 +2065,20 @@
           "numeric_precision": 10,
           "numeric_scale": 0,
           "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_rental_customer",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "customer",
+              "u_referenced_table": "customer",
+              "referenced_column": "customer_id",
+              "u_referenced_column": "customer_id"
+            },
             "Unique": {
+              "constraint_name": "rental_date",
+              "constraint_value": "UNIQUE"
+            },
+            "NotNull": {
               "constraint_name": "rental_date",
               "constraint_value": "UNIQUE"
             }
@@ -1876,7 +2097,20 @@
           "numeric_precision": 10,
           "numeric_scale": 0,
           "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_rental_inventory",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "inventory",
+              "u_referenced_table": "inventory",
+              "referenced_column": "inventory_id",
+              "u_referenced_column": "inventory_id"
+            },
             "Unique": {
+              "constraint_name": "rental_date",
+              "constraint_value": "UNIQUE"
+            },
+            "NotNull": {
               "constraint_name": "rental_date",
               "constraint_value": "UNIQUE"
             }
@@ -1917,6 +2151,10 @@
             "Unique": {
               "constraint_name": "rental_date",
               "constraint_value": "UNIQUE"
+            },
+            "NotNull": {
+              "constraint_name": "rental_date",
+              "constraint_value": "UNIQUE"
             }
           },
           "comment": null
@@ -1934,6 +2172,10 @@
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -1974,6 +2216,10 @@
               "u_referenced_table": "staff",
               "referenced_column": "staff_id",
               "u_referenced_column": "staff_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_rental_staff",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -2066,6 +2312,10 @@
               "u_referenced_table": "address",
               "referenced_column": "address_id",
               "u_referenced_column": "address_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_staff_address",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -2073,8 +2323,8 @@
         "email": {
           "column_name": "email",
           "u_column_name": "email",
-          "data_type": "varchar(50)",
-          "u_type": "varchar(50)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -2087,8 +2337,8 @@
         "first_name": {
           "column_name": "first_name",
           "u_column_name": "first_name",
-          "data_type": "varchar(45)",
-          "u_type": "varchar(45)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -2106,8 +2356,8 @@
         "last_name": {
           "column_name": "last_name",
           "u_column_name": "last_name",
-          "data_type": "varchar(45)",
-          "u_type": "varchar(45)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -2144,8 +2394,8 @@
         "password": {
           "column_name": "password",
           "u_column_name": "password",
-          "data_type": "varchar(40)",
-          "u_type": "varchar(40)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -2184,6 +2434,10 @@
             "PrimaryKey": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
             }
           },
           "comment": null
@@ -2208,6 +2462,10 @@
               "u_referenced_table": "store",
               "referenced_column": "store_id",
               "u_referenced_column": "store_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_staff_store",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -2215,8 +2473,8 @@
         "username": {
           "column_name": "username",
           "u_column_name": "username",
-          "data_type": "varchar(16)",
-          "u_type": "varchar(16)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -2263,6 +2521,16 @@
                 "u_referenced_table": "address",
                 "referenced_column": "address_id",
                 "u_referenced_column": "address_id"
+              },
+              {
+                "constraint_name": "fk_store_staff",
+                "key_type": "SingleColumn",
+                "column": "manager_staff_id",
+                "u_column": "manager_staff_id",
+                "referenced_table": "staff",
+                "u_referenced_table": "staff",
+                "referenced_column": "staff_id",
+                "u_referenced_column": "staff_id"
               }
             ]
           }
@@ -2290,6 +2558,10 @@
               "u_referenced_table": "address",
               "referenced_column": "address_id",
               "u_referenced_column": "address_id"
+            },
+            "NotNull": {
+              "constraint_name": "fk_store_address",
+              "constraint_value": "FOREIGN KEY"
             }
           },
           "comment": null
@@ -2325,7 +2597,20 @@
           "numeric_precision": 10,
           "numeric_scale": 0,
           "constraints": {
+            "ForeignKey": {
+              "constraint_name": "fk_store_staff",
+              "constraint_value": "FOREIGN KEY",
+              "referenced_schema_name": "sakila",
+              "referenced_table": "staff",
+              "u_referenced_table": "staff",
+              "referenced_column": "staff_id",
+              "u_referenced_column": "staff_id"
+            },
             "Unique": {
+              "constraint_name": "idx_unique_manager",
+              "constraint_value": "UNIQUE"
+            },
+            "NotNull": {
               "constraint_name": "idx_unique_manager",
               "constraint_value": "UNIQUE"
             }
@@ -2345,6 +2630,10 @@
           "numeric_scale": 0,
           "constraints": {
             "PrimaryKey": {
+              "constraint_name": "PRIMARY",
+              "constraint_value": "PRIMARY KEY"
+            },
+            "NotNull": {
               "constraint_name": "PRIMARY",
               "constraint_value": "PRIMARY KEY"
             }
@@ -2399,8 +2688,8 @@
         "first_name": {
           "column_name": "first_name",
           "u_column_name": "first_name",
-          "data_type": "varchar(45)",
-          "u_type": "varchar(45)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -2418,8 +2707,8 @@
         "last_name": {
           "column_name": "last_name",
           "u_column_name": "last_name",
-          "data_type": "varchar(45)",
-          "u_type": "varchar(45)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -2485,8 +2774,8 @@
         "address": {
           "column_name": "address",
           "u_column_name": "address",
-          "data_type": "varchar(50)",
-          "u_type": "varchar(50)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -2504,8 +2793,8 @@
         "city": {
           "column_name": "city",
           "u_column_name": "city",
-          "data_type": "varchar(50)",
-          "u_type": "varchar(50)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -2523,8 +2812,8 @@
         "country": {
           "column_name": "country",
           "u_column_name": "country",
-          "data_type": "varchar(50)",
-          "u_type": "varchar(50)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -2542,8 +2831,8 @@
         "name": {
           "column_name": "name",
           "u_column_name": "name",
-          "data_type": "varchar(91)",
-          "u_type": "varchar(91)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -2556,8 +2845,8 @@
         "notes": {
           "column_name": "notes",
           "u_column_name": "notes",
-          "data_type": "varchar(6)",
-          "u_type": "varchar(6)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": "''",
           "is_primary_key": false,
@@ -2575,8 +2864,8 @@
         "phone": {
           "column_name": "phone",
           "u_column_name": "phone",
-          "data_type": "varchar(20)",
-          "u_type": "varchar(20)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -2594,8 +2883,8 @@
         "zip code": {
           "column_name": "zip code",
           "u_column_name": "zip code",
-          "data_type": "varchar(10)",
-          "u_type": "varchar(10)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -2646,8 +2935,8 @@
         "category": {
           "column_name": "category",
           "u_column_name": "category",
-          "data_type": "varchar(25)",
-          "u_type": "varchar(25)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -2721,8 +3010,8 @@
         "title": {
           "column_name": "title",
           "u_column_name": "title",
-          "data_type": "varchar(255)",
-          "u_type": "varchar(255)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "Yes",
           "column_default": null,
           "is_primary_key": false,
@@ -2773,8 +3062,8 @@
         "category": {
           "column_name": "category",
           "u_column_name": "category",
-          "data_type": "varchar(25)",
-          "u_type": "varchar(25)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -2848,8 +3137,8 @@
         "title": {
           "column_name": "title",
           "u_column_name": "title",
-          "data_type": "varchar(255)",
-          "u_type": "varchar(255)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "Yes",
           "column_default": null,
           "is_primary_key": false,
@@ -2872,8 +3161,8 @@
         "category": {
           "column_name": "category",
           "u_column_name": "category",
-          "data_type": "varchar(25)",
-          "u_type": "varchar(25)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -2915,8 +3204,8 @@
         "manager": {
           "column_name": "manager",
           "u_column_name": "manager",
-          "data_type": "varchar(91)",
-          "u_type": "varchar(91)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -2929,8 +3218,8 @@
         "store": {
           "column_name": "store",
           "u_column_name": "store",
-          "data_type": "varchar(101)",
-          "u_type": "varchar(101)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -3005,8 +3294,8 @@
         "address": {
           "column_name": "address",
           "u_column_name": "address",
-          "data_type": "varchar(50)",
-          "u_type": "varchar(50)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -3024,8 +3313,8 @@
         "city": {
           "column_name": "city",
           "u_column_name": "city",
-          "data_type": "varchar(50)",
-          "u_type": "varchar(50)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -3043,8 +3332,8 @@
         "country": {
           "column_name": "country",
           "u_column_name": "country",
-          "data_type": "varchar(50)",
-          "u_type": "varchar(50)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -3062,8 +3351,8 @@
         "name": {
           "column_name": "name",
           "u_column_name": "name",
-          "data_type": "varchar(91)",
-          "u_type": "varchar(91)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,
@@ -3076,8 +3365,8 @@
         "phone": {
           "column_name": "phone",
           "u_column_name": "phone",
-          "data_type": "varchar(20)",
-          "u_type": "varchar(20)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "No",
           "column_default": null,
           "is_primary_key": false,
@@ -3095,8 +3384,8 @@
         "zip code": {
           "column_name": "zip code",
           "u_column_name": "zip code",
-          "data_type": "varchar(10)",
-          "u_type": "varchar(10)",
+          "data_type": "varchar",
+          "u_type": "varchar",
           "is_nullable": "Yes",
           "column_default": "NULL",
           "is_primary_key": false,

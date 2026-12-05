@@ -1,0 +1,241 @@
+erDiagram 
+    %% Database: sakila.def
+    %% -------------------------------------------------------------
+    %% Tabellen (BaseTable, PartitionedTable)
+    %% -------------------------------------------------------------
+    %% BaseTable: actor
+    actor {
+        int_10_unsigned actor_id PK "NOT NULL"
+        varchar first_name "NOT NULL"
+        varchar last_name "NOT NULL"
+        timestamp last_update "NOT NULL"
+    }
+    %% BaseTable: address
+    address {
+        varchar address "NOT NULL"
+        varchar address2
+        int_10_unsigned address_id PK "NOT NULL"
+        int_10_unsigned city_id FK "NOT NULL"
+        varchar district "NOT NULL"
+        timestamp last_update "NOT NULL"
+        varchar phone "NOT NULL"
+        varchar postal_code
+    }
+    %% BaseTable: category
+    category {
+        int_10_unsigned category_id PK "NOT NULL"
+        timestamp last_update "NOT NULL"
+        varchar name "NOT NULL"
+    }
+    %% BaseTable: city
+    city {
+        varchar city "NOT NULL"
+        int_10_unsigned city_id PK "NOT NULL"
+        int_10_unsigned country_id FK "NOT NULL"
+        timestamp last_update "NOT NULL"
+    }
+    %% BaseTable: country
+    country {
+        varchar country "NOT NULL"
+        int_10_unsigned country_id PK "NOT NULL"
+        timestamp last_update "NOT NULL"
+    }
+    %% BaseTable: customer
+    customer {
+        tinyint_1 active "NOT NULL"
+        int_10_unsigned address_id FK "NOT NULL"
+        datetime create_date "NOT NULL"
+        int_10_unsigned customer_id PK "NOT NULL"
+        varchar email
+        varchar first_name "NOT NULL"
+        varchar last_name "NOT NULL"
+        timestamp last_update
+        int_10_unsigned store_id FK "NOT NULL"
+    }
+    %% BaseTable: film
+    film {
+        text description
+        int_10_unsigned film_id PK "NOT NULL"
+        int_10_unsigned language_id FK "NOT NULL"
+        timestamp last_update "NOT NULL"
+        smallint_5_unsigned length
+        int_10_unsigned original_language_id FK
+        enum_G_PG_PG-13_R_NC-17 rating
+        year_4 release_year
+        tinyint_3_unsigned rental_duration "NOT NULL"
+        decimal_4_2 rental_rate "NOT NULL"
+        decimal_5_2 replacement_cost "NOT NULL"
+        set_Trailers_Commentaries_Deleted_Scenes_Behind_the_Scenes special_features
+        varchar title "NOT NULL"
+    }
+    %% BaseTable: film_actor
+    film_actor {
+        int_10_unsigned actor_id FK "NOT NULL"
+        int_10_unsigned film_id FK "NOT NULL"
+        timestamp last_update "NOT NULL"
+    }
+    %% BaseTable: film_category
+    film_category {
+        int_10_unsigned category_id FK "NOT NULL"
+        int_10_unsigned film_id FK "NOT NULL"
+        timestamp last_update "NOT NULL"
+    }
+    %% BaseTable: film_text
+    film_text {
+        text description
+        int_11 film_id PK "NOT NULL"
+        varchar title "NOT NULL"
+    }
+    %% BaseTable: inventory
+    inventory {
+        int_10_unsigned film_id FK "NOT NULL"
+        int_10_unsigned inventory_id PK "NOT NULL"
+        timestamp last_update "NOT NULL"
+        int_10_unsigned store_id FK "NOT NULL"
+    }
+    %% BaseTable: language
+    language {
+        int_10_unsigned language_id PK "NOT NULL"
+        timestamp last_update "NOT NULL"
+        char_20 name "NOT NULL"
+    }
+    %% BaseTable: payment
+    payment {
+        decimal_5_2 amount "NOT NULL"
+        int_10_unsigned customer_id FK "NOT NULL"
+        timestamp last_update
+        datetime payment_date "NOT NULL"
+        int_10_unsigned payment_id PK "NOT NULL"
+        int_11 rental_id FK
+        int_10_unsigned staff_id FK "NOT NULL"
+    }
+    %% BaseTable: personen
+    personen {
+        text biografie
+        int_11 id PK "NOT NULL"
+        varchar name "NOT NULL"
+    }
+    %% BaseTable: rental
+    rental {
+        int_10_unsigned customer_id FK "NOT NULL"
+        int_10_unsigned inventory_id FK "NOT NULL"
+        timestamp last_update "NOT NULL"
+        datetime rental_date "NOT NULL"
+        int_11 rental_id PK "NOT NULL"
+        datetime return_date
+        int_10_unsigned staff_id FK "NOT NULL"
+    }
+    %% BaseTable: staff
+    staff {
+        tinyint_1 active "NOT NULL"
+        int_10_unsigned address_id FK "NOT NULL"
+        varchar email
+        varchar first_name "NOT NULL"
+        varchar last_name "NOT NULL"
+        timestamp last_update "NOT NULL"
+        varchar password
+        mediumblob picture
+        int_10_unsigned staff_id PK "NOT NULL"
+        int_10_unsigned store_id FK "NOT NULL"
+        varchar username "NOT NULL"
+    }
+    %% BaseTable: store
+    store {
+        int_10_unsigned address_id FK "NOT NULL"
+        timestamp last_update "NOT NULL"
+        int_10_unsigned manager_staff_id FK "NOT NULL"
+        int_10_unsigned store_id PK "NOT NULL"
+    }
+
+    %% -------------------------------------------------------------
+    %% Views (View, MaterializedView)
+    %% -------------------------------------------------------------
+    %% View: actor_info
+    actor_info {
+        int_10_unsigned actor_id "NOT NULL"
+        mediumtext film_info
+        varchar first_name "NOT NULL"
+        varchar last_name "NOT NULL"
+    }
+    %% View: customer_list
+    customer_list {
+        int_10_unsigned ID "NOT NULL"
+        int_10_unsigned SID "NOT NULL"
+        varchar address "NOT NULL"
+        varchar city "NOT NULL"
+        varchar country "NOT NULL"
+        varchar name
+        varchar notes "NOT NULL"
+        varchar phone "NOT NULL"
+        varchar zip_code
+    }
+    %% View: film_list
+    film_list {
+        int_10_unsigned FID
+        mediumtext actors
+        varchar category "NOT NULL"
+        text description
+        smallint_5_unsigned length
+        decimal_4_2 price
+        enum_G_PG_PG-13_R_NC-17 rating
+        varchar title
+    }
+    %% View: nicer_but_slower_film_list
+    nicer_but_slower_film_list {
+        int_10_unsigned FID
+        mediumtext actors
+        varchar category "NOT NULL"
+        text description
+        smallint_5_unsigned length
+        decimal_4_2 price
+        enum_G_PG_PG-13_R_NC-17 rating
+        varchar title
+    }
+    %% View: sales_by_film_category
+    sales_by_film_category {
+        varchar category "NOT NULL"
+        decimal_27_2 total_sales
+    }
+    %% View: sales_by_store
+    sales_by_store {
+        varchar manager
+        varchar store
+        decimal_27_2 total_sales
+    }
+    %% View: staff_list
+    staff_list {
+        int_10_unsigned ID "NOT NULL"
+        int_10_unsigned SID "NOT NULL"
+        varchar address "NOT NULL"
+        varchar city "NOT NULL"
+        varchar country "NOT NULL"
+        varchar name
+        varchar phone "NOT NULL"
+        varchar zip_code
+    }
+
+    %% -------------------------------------------------------------
+    %% Relations (ForeignKey)
+    %% -------------------------------------------------------------
+    city ||--o{ address : city_id
+    country ||--o{ city : country_id
+    address ||--o{ customer : address_id
+    store ||--o{ customer : store_id
+    language ||--o{ film : language_id
+    language ||--o{ film : original_language_id
+    actor ||--o{ film_actor : actor_id
+    film ||--o{ film_actor : film_id
+    category ||--o{ film_category : category_id
+    film ||--o{ film_category : film_id
+    film ||--o{ inventory : film_id
+    store ||--o{ inventory : store_id
+    customer ||--o{ payment : customer_id
+    rental ||--o{ payment : rental_id
+    staff ||--o{ payment : staff_id
+    customer ||--o{ rental : customer_id
+    inventory ||--o{ rental : inventory_id
+    staff ||--o{ rental : staff_id
+    address ||--o{ staff : address_id
+    store ||--o{ staff : store_id
+    address ||--o{ store : address_id
+    staff ||--o{ store : manager_staff_id

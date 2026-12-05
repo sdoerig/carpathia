@@ -47,7 +47,7 @@ carpathia/
 Defines the Abstract Database Representation: the typed Rust structures that describe your schema (`AbstractDbRepr`, tables, views, attributes, constraints, primary and foreign keys) plus the logic that enriches it with your type and name mappings. The ADR is deliberately kept out of the engine: it is the stable *interface between carpathia and template writers*. It carries its own version, independent of carpathia's software version — major ADR changes may break templates, minor changes are purely additive. → *Read this if you write templates.*
 
 **[`carpathia-core`](./carpathia-core) — the engine.**  
-Connects to your database (PostgreSQL 13–18 and MariaDB 10.5+, via sqlx and tokio), introspects the schema, builds the ADR, and renders templates with Tera. Includes the Blake3-based cache that makes runs delta-aware, and cleans up orphaned output files. Everything the CLI does, the library does — usable programmatically in build scripts and CI pipelines. → *Read this if you embed generation in your own tooling.*
+Connects to your database (PostgreSQL 13–18 and MariaDB 10–13, via sqlx and tokio), introspects the schema, builds the ADR, and renders templates with Tera. Includes the Blake3-based cache that makes runs delta-aware, and cleans up orphaned output files. Everything the CLI does, the library does — usable programmatically in build scripts and CI pipelines. → *Read this if you embed generation in your own tooling.*
 
 **[`carpathia-templates`](./carpathia-templates) — the content.**  
 Bundled template packs, embedded as `tar.gz` archives and unpacked on demand. Currently one pack: `rust_lib`, which generates a sqlx-based Rust data-access library (FromRow structs, foreign-key navigation, update methods, view filters). Packs are a *starting point*: after unpacking, the templates are yours to edit or replace. → *Read this if you want to customize a pack.*
@@ -62,12 +62,33 @@ flowchart TB
     USER["You"] -->|"write templates (or unpack a pack)"| TPL["carpathia-templates<br/>bundled template packs"]
     CLI["carpathia-cli<br/>command line"] --> CORE["carpathia-core<br/>introspection · cache · rendering"]
     CORE -->|"builds & enriches"| ADR["carpathia-adr<br/>Abstract Database Representation<br/>the template contract"]
-    CORE --> DB[("PostgreSQL 13–18 · MariaDB 10-13")]
+    CORE --> DB[("PostgreSQL 13–18 · MariaDB 10–13")]
     ADR -->|"rendered with"| YOUR["your Tera templates"]
     YOUR --> OUT["generated code<br/>in any language"]
 ```
 
 Design principle: **engine and contract are separated on purpose.** The engine may change freely; as long as the ADR contract holds, your templates keep working — and template content ships independently, because a template pack is content, not code.
+
+## Example Output
+Want to see what carpathia produces before writing a single template? The carpathia-templates/examples directory contains generated output from real schemas:
+pagila — rendered from the PostgreSQL  Pagila sample schema
+sakila — rendered from the Sakila sample schema on MariaDB
+Each directory shows what the same templates produce for the four output categories:
+
+  
+    
+| Output | What it shows |
+|-----------|---------------|
+| markdown | [Pagila Schema documentation](./carpathia-templates/examples/pagila/markdown/index.md) or [Sakila Schema documentation](./carpathia-templates/examples/sakila/markdown/index.md) generated as Markdown   |
+| mermaid | [Pagila ER diagrams](./carpathia-templates/examples/pagila/mermaid/erd.mmd) or [Sakila ER diagrams](./carpathia-templates/examples/sakila/mermaid/erd.mmd) generated as Mermaid sources |
+| svg | [Pagila Schema diagrams](./carpathia-templates/examples/pagila/svg/erd.svg) or [Sakila Schema diagrams](./carpathia-templates/examples/sakila/svg/erd.svg) generated as SVG |
+| rust_lib | A sqlx-based [Pagila Rust data-access library](./carpathia-templates/examples/pagila/rust_lib/) or [Sakila Rust data-access library](./carpathia-templates/examples/sakila/rust_lib/) (FromRow structs, FK navigation, update methods, view filters) |
+
+
+Note: The rust_lib output is illustrative — it shows where code generation could take you, but is not guaranteed to compile as-is. The documentation and diagram outputs (markdown, mermaid, svg) are complete, ready-to-use examples of schema-driven generation.
+
+Browse the examples to get a feel for the generated style, then unpack a pack with --init-template and make it your own.
+
 
 ## Where to start
 
@@ -83,7 +104,7 @@ Design principle: **engine and contract are separated on purpose.** The engine m
 carpathia is functional but in beta — use it, test it, and help shape its future! 🚀
 
 - ✅ PostgreSQL support, tested against versions 13–18
-- ✅ MariaDB support, tested against versions 10.5 and later (primary, foreign and composite keys)
+- ✅ MariaDB support, tested against versions 10–13 (primary, foreign and composite keys)
 - ✅ Streamlined primary and foreign key handling (composite keys)
 - 📋 Planned: MySQL and SQLite support
 - 📋 Planned: additional template packs and languages
@@ -93,13 +114,13 @@ carpathia is functional but in beta — use it, test it, and help shape its futu
 Integration tests run against the [Pagila](https://github.com/devrimgunduz/pagila-src) sample schema for PostgreSQL and an equivalent MariaDB fixture, copies of which ship in [`fixtures/`](./fixtures) (with thanks to Devrim Gündüz). They need reachable database instances — see `.env.test`:
 
 ```bash
-cargo test --features postgres  -- --test-threads=1
-cargo test --features mariadb   -- --test-threads=1
+cargo test --features postgres -- --test-threads=1
+cargo test --features mysql -- --test-threads=1
 ```
 
 ## License
 
-Licensed under [Apache-2.0](./LICENSE-APACHE) and/or [MIT](./LICENSE-MIT). All releases are published under Apache-2.0 and/or MIT; the project was relicensed early in its alpha phase to provide a robust and widely compatible legal foundation.
+Licensed under [Apache-2.0](./LICENSE-APACHE) or [MIT](./LICENSE-MIT). All releases are published under Apache-2.0 and/or MIT; the project was relicensed early in its alpha phase to provide a robust and widely compatible legal foundation.
 
 ## Contributing
 

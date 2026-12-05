@@ -17,6 +17,8 @@ use crate::adr::abstract_db_repr::{
 use serde::Serialize;
 #[derive(Serialize, Clone, Debug, PartialEq, Eq)]
 pub struct AdrTemplateData<'a> {
+    pub schema: &'a str,
+    pub database_name: &'a str,
     pub version: &'a str,
     pub tables: Vec<TableTemplateData<'a>>,
     pub views: Vec<TableTemplateData<'a>>,
@@ -39,6 +41,8 @@ pub struct TableTemplateData<'a> {
 impl<'a> From<&'a AbstractDbRepr> for AdrTemplateData<'a> {
     fn from(adr: &'a AbstractDbRepr) -> Self {
         Self {
+            schema: &adr.schema,
+            database_name: &adr.database_name,
             version: &adr.version,
             tables: adr
                 .tables

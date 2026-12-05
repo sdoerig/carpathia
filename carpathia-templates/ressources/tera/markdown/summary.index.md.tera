@@ -1,17 +1,17 @@
-# Schema-Übersicht
+# Database {{ schema }}::{{ database_name }}
 
 > {{ tables | length }} Tables and {{ views | length }} Views 
 
 ## Tables
 
-| Name | Typ | Spalten | Primärschlüssel | Fremdschlüssel |
+| Name | Type | Columns | PrimaryKey | ForeignKey |
 |------|-----|---------|-----------------|-----------------|
 {% for table in tables %}| [{{ table.table_name }}]({{ table.table_name }}.md) | {{ table.object_type }} | {{ table.attributes | length }} | {% for prop in table.table_properties %}{% if prop.PrimaryKey %}{% for c in prop.PrimaryKey.columns %}{% if not loop.first %}, {% endif %}{{ c.column }}{% endfor %}{% endif %}{% endfor %} | {% for prop in table.table_properties %}{% if prop.ForeignKey %}{% for c in prop.ForeignKey.columns %}{% if not loop.first %}, {% endif %}{{ c.column }} → {{ c.referenced_table }}{% endfor %}{% endif %}{% endfor %} |
 {% endfor %}
 
 ## Views
 
-| Name | Typ | Spalten |
+| Name | Type | Columns |
 |------|-----|---------|
 {% for view in views %}| [{{ view.table_name }}]({{ view.table_name }}.md) | {{ view.object_type }} | {{ view.attributes | length }} |
 {% endfor %}

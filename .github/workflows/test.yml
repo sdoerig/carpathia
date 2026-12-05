@@ -7,7 +7,8 @@ on:
   pull_request:
     branches:
       - '**'
-
+permissions:
+  contents: read
 env:
   CARGO_TERM_COLOR: always
   # Codecov Token Repository Secret: https://github.com/<org>/<repo>/settings/secrets)

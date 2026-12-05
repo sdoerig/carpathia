@@ -1,0 +1,312 @@
+erDiagram 
+    %% Database: public.pagila
+    %% -------------------------------------------------------------
+    %% Tabellen (BaseTable, PartitionedTable)
+    %% -------------------------------------------------------------
+    %% BaseTable: actor
+    actor {
+        integer actor_id PK "NOT NULL"
+        text first_name "NOT NULL"
+        text last_name "NOT NULL"
+        timestamp_with_time_zone last_update "NOT NULL"
+    }
+    %% BaseTable: address
+    address {
+        text address "NOT NULL"
+        text address2
+        integer address_id PK "NOT NULL"
+        integer city_id FK "NOT NULL"
+        text district "NOT NULL"
+        timestamp_with_time_zone last_update "NOT NULL"
+        text phone "NOT NULL"
+        text postal_code
+    }
+    %% BaseTable: category
+    category {
+        integer category_id PK "NOT NULL"
+        timestamp_with_time_zone last_update "NOT NULL"
+        text name "NOT NULL"
+    }
+    %% BaseTable: city
+    city {
+        text city "NOT NULL"
+        integer city_id PK "NOT NULL"
+        integer country_id FK "NOT NULL"
+        timestamp_with_time_zone last_update "NOT NULL"
+    }
+    %% BaseTable: country
+    country {
+        text country "NOT NULL"
+        integer country_id PK "NOT NULL"
+        timestamp_with_time_zone last_update "NOT NULL"
+    }
+    %% BaseTable: customer
+    customer {
+        integer active
+        boolean activebool "NOT NULL"
+        integer address_id FK "NOT NULL"
+        date create_date "NOT NULL"
+        integer customer_id PK "NOT NULL"
+        text email
+        text first_name "NOT NULL"
+        text last_name "NOT NULL"
+        timestamp_with_time_zone last_update
+        integer store_id FK "NOT NULL"
+    }
+    %% BaseTable: film
+    film {
+        text description
+        integer film_id PK "NOT NULL"
+        tsvector fulltext "NOT NULL"
+        integer language_id FK "NOT NULL"
+        timestamp_with_time_zone last_update "NOT NULL"
+        smallint length
+        integer original_language_id FK
+        mpaa_rating rating
+        year release_year
+        smallint rental_duration "NOT NULL"
+        numeric_4_2 rental_rate "NOT NULL"
+        numeric_5_2 replacement_cost "NOT NULL"
+        text[][1] special_features
+        text title "NOT NULL"
+    }
+    %% BaseTable: film_actor
+    film_actor {
+        integer actor_id PK, FK "NOT NULL"
+        integer film_id PK, FK "NOT NULL"
+        timestamp_with_time_zone last_update "NOT NULL"
+    }
+    %% BaseTable: film_category
+    film_category {
+        integer category_id PK, FK "NOT NULL"
+        integer film_id PK, FK "NOT NULL"
+        timestamp_with_time_zone last_update "NOT NULL"
+    }
+    %% BaseTable: inventory
+    inventory {
+        integer film_id FK "NOT NULL"
+        integer inventory_id PK "NOT NULL"
+        timestamp_with_time_zone last_update "NOT NULL"
+        integer store_id FK "NOT NULL"
+    }
+    %% BaseTable: language
+    language {
+        integer language_id PK "NOT NULL"
+        timestamp_with_time_zone last_update "NOT NULL"
+        character_20 name "NOT NULL"
+    }
+    %% PartitionedTable: payment
+    payment {
+        numeric_5_2 amount "NOT NULL"
+        integer customer_id "NOT NULL"
+        timestamp_with_time_zone payment_date PK "NOT NULL"
+        integer payment_id PK "NOT NULL"
+        integer rental_id "NOT NULL"
+        integer staff_id "NOT NULL"
+    }
+    %% BaseTable: payment_p2022_01
+    payment_p2022_01 {
+        numeric_5_2 amount "NOT NULL"
+        integer customer_id FK "NOT NULL"
+        timestamp_with_time_zone payment_date PK "NOT NULL"
+        integer payment_id PK "NOT NULL"
+        integer rental_id FK "NOT NULL"
+        integer staff_id FK "NOT NULL"
+    }
+    %% BaseTable: payment_p2022_02
+    payment_p2022_02 {
+        numeric_5_2 amount "NOT NULL"
+        integer customer_id FK "NOT NULL"
+        timestamp_with_time_zone payment_date PK "NOT NULL"
+        integer payment_id PK "NOT NULL"
+        integer rental_id FK "NOT NULL"
+        integer staff_id FK "NOT NULL"
+    }
+    %% BaseTable: payment_p2022_03
+    payment_p2022_03 {
+        numeric_5_2 amount "NOT NULL"
+        integer customer_id FK "NOT NULL"
+        timestamp_with_time_zone payment_date PK "NOT NULL"
+        integer payment_id PK "NOT NULL"
+        integer rental_id FK "NOT NULL"
+        integer staff_id FK "NOT NULL"
+    }
+    %% BaseTable: payment_p2022_04
+    payment_p2022_04 {
+        numeric_5_2 amount "NOT NULL"
+        integer customer_id FK "NOT NULL"
+        timestamp_with_time_zone payment_date PK "NOT NULL"
+        integer payment_id PK "NOT NULL"
+        integer rental_id FK "NOT NULL"
+        integer staff_id FK "NOT NULL"
+    }
+    %% BaseTable: payment_p2022_05
+    payment_p2022_05 {
+        numeric_5_2 amount "NOT NULL"
+        integer customer_id FK "NOT NULL"
+        timestamp_with_time_zone payment_date PK "NOT NULL"
+        integer payment_id PK "NOT NULL"
+        integer rental_id FK "NOT NULL"
+        integer staff_id FK "NOT NULL"
+    }
+    %% BaseTable: payment_p2022_06
+    payment_p2022_06 {
+        numeric_5_2 amount "NOT NULL"
+        integer customer_id FK "NOT NULL"
+        timestamp_with_time_zone payment_date PK "NOT NULL"
+        integer payment_id PK "NOT NULL"
+        integer rental_id FK "NOT NULL"
+        integer staff_id FK "NOT NULL"
+    }
+    %% BaseTable: payment_p2022_07
+    payment_p2022_07 {
+        numeric_5_2 amount "NOT NULL"
+        integer customer_id "NOT NULL"
+        timestamp_with_time_zone payment_date PK "NOT NULL"
+        integer payment_id PK "NOT NULL"
+        integer rental_id "NOT NULL"
+        integer staff_id "NOT NULL"
+    }
+    %% BaseTable: rental
+    rental {
+        integer customer_id FK "NOT NULL"
+        integer inventory_id FK "NOT NULL"
+        timestamp_with_time_zone last_update "NOT NULL"
+        timestamp_with_time_zone rental_date "NOT NULL"
+        integer rental_id PK "NOT NULL"
+        timestamp_with_time_zone return_date
+        integer staff_id FK "NOT NULL"
+    }
+    %% BaseTable: staff
+    staff {
+        boolean active "NOT NULL"
+        integer address_id FK "NOT NULL"
+        text email
+        text first_name "NOT NULL"
+        text last_name "NOT NULL"
+        timestamp_with_time_zone last_update "NOT NULL"
+        text password
+        bytea picture
+        integer staff_id PK "NOT NULL"
+        integer store_id FK "NOT NULL"
+        text username "NOT NULL"
+    }
+    %% BaseTable: store
+    store {
+        integer address_id FK "NOT NULL"
+        timestamp_with_time_zone last_update "NOT NULL"
+        integer manager_staff_id "NOT NULL"
+        integer store_id PK "NOT NULL"
+    }
+
+    %% -------------------------------------------------------------
+    %% Views (View, MaterializedView)
+    %% -------------------------------------------------------------
+    %% View: actor_info
+    actor_info {
+        integer actor_id
+        text film_info
+        text first_name
+        text last_name
+    }
+    %% View: customer_list
+    customer_list {
+        text address
+        text city
+        text country
+        integer id
+        text name
+        text notes
+        text phone
+        integer sid
+        text zip_code
+    }
+    %% View: film_list
+    film_list {
+        text actors
+        text category
+        text description
+        integer fid
+        smallint length
+        numeric_4_2 price
+        mpaa_rating rating
+        text title
+    }
+    %% View: nicer_but_slower_film_list
+    nicer_but_slower_film_list {
+        text actors
+        text category
+        text description
+        integer fid
+        smallint length
+        numeric_4_2 price
+        mpaa_rating rating
+        text title
+    }
+    %% MaterializedView: rental_by_category
+    rental_by_category {
+        text category
+        numeric total_sales
+    }
+    %% View: sales_by_film_category
+    sales_by_film_category {
+        text category
+        numeric total_sales
+    }
+    %% View: sales_by_store
+    sales_by_store {
+        text manager
+        text store
+        numeric total_sales
+    }
+    %% View: staff_list
+    staff_list {
+        text address
+        text city
+        text country
+        integer id
+        text name
+        text phone
+        integer sid
+        text zip_code
+    }
+
+    %% -------------------------------------------------------------
+    %% Relations (ForeignKey)
+    %% -------------------------------------------------------------
+    city ||--o{ address : city_id
+    country ||--o{ city : country_id
+    address ||--o{ customer : address_id
+    store ||--o{ customer : store_id
+    language ||--o{ film : language_id
+    language ||--o{ film : original_language_id
+    actor ||--o{ film_actor : actor_id
+    film ||--o{ film_actor : film_id
+    category ||--o{ film_category : category_id
+    film ||--o{ film_category : film_id
+    film ||--o{ inventory : film_id
+    store ||--o{ inventory : store_id
+    customer ||--o{ payment_p2022_01 : customer_id
+    rental ||--o{ payment_p2022_01 : rental_id
+    staff ||--o{ payment_p2022_01 : staff_id
+    customer ||--o{ payment_p2022_02 : customer_id
+    rental ||--o{ payment_p2022_02 : rental_id
+    staff ||--o{ payment_p2022_02 : staff_id
+    customer ||--o{ payment_p2022_03 : customer_id
+    rental ||--o{ payment_p2022_03 : rental_id
+    staff ||--o{ payment_p2022_03 : staff_id
+    customer ||--o{ payment_p2022_04 : customer_id
+    rental ||--o{ payment_p2022_04 : rental_id
+    staff ||--o{ payment_p2022_04 : staff_id
+    customer ||--o{ payment_p2022_05 : customer_id
+    rental ||--o{ payment_p2022_05 : rental_id
+    staff ||--o{ payment_p2022_05 : staff_id
+    customer ||--o{ payment_p2022_06 : customer_id
+    rental ||--o{ payment_p2022_06 : rental_id
+    staff ||--o{ payment_p2022_06 : staff_id
+    customer ||--o{ rental : customer_id
+    inventory ||--o{ rental : inventory_id
+    staff ||--o{ rental : staff_id
+    address ||--o{ staff : address_id
+    store ||--o{ staff : store_id
+    address ||--o{ store : address_id
