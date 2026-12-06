@@ -113,6 +113,17 @@ Fill in the `u_type` (your target type) and `u_import` (the import it needs) pai
 
 `db_to_code_names_mapping` renames database identifiers to language-safe names — every table, column, and constraint gets a `u_`-prefixed counterpart your templates can use. The type names in the mapping are the ones your database reports — run `--print-db-types` once per database type, because PostgreSQL and MariaDB report different type names.
 
+Regenerating the skeleton with `--print-db-types` (or `get_db_types`) does **not** discard your work. If a type-mapping file already exists, its entries are **merged** into the freshly extracted mapping:
+
+- Every database type found in the current schema is listed in the output.
+- Types you have already mapped keep your `u_type` / `u_import` values unchanged.
+- New types that are not in your mapping yet are left blank for that database type.
+
+This means you can safely re-run `--print-db-types` after a schema change and provide your previous mapping file.
+
+Your existing mappings survive the round-trip, and the result contains only the types the schema actually uses — types you mapped once but that have disappeared from the schema are dropped from the merged file. If no tables are found in the database, the call fails with an error instead of producing an empty mapping.
+
+
 ### 4. Inspect the Template Contract (Optional)
 
 Not sure what data your templates receive? Print it:
