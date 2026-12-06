@@ -6,10 +6,10 @@ BaseTable
 
 | Column | Typ | NULL | Default | Constraints |
 |--------|-----|------|---------|-------------|
-| film_id | int(10) unsigned | NOT NULL |  | fk_inventory_film, fk_inventory_film |
-| inventory_id | int(10) unsigned | NOT NULL |  | PRIMARY, PRIMARY |
-| last_update | timestamp | NOT NULL | current_timestamp() |  |
-| store_id | int(10) unsigned | NOT NULL |  | fk_inventory_store, fk_inventory_store |
+| film_id | int(10) unsigned | NOT NULL |  | ForeignKey fk_inventory_film, NotNull fk_inventory_film |
+| inventory_id | int(10) unsigned | NOT NULL |  | NotNull PRIMARY, PrimaryKey PRIMARY |
+| last_update | timestamp | NOT NULL | current_timestamp() | NotNull  |
+| store_id | int(10) unsigned | NOT NULL |  | ForeignKey fk_inventory_store, NotNull fk_inventory_store |
 
 
 ## Referenced tables

@@ -6,13 +6,13 @@ BaseTable
 
 | Column | Typ | NULL | Default | Constraints |
 |--------|-----|------|---------|-------------|
-| address | varchar | NOT NULL |  |  |
+| address | varchar | NOT NULL |  | NotNull  |
 | address2 | varchar | — | NULL |  |
-| address_id | int(10) unsigned | NOT NULL |  | PRIMARY, PRIMARY |
-| city_id | int(10) unsigned | NOT NULL |  | fk_address_city, fk_address_city |
-| district | varchar | NOT NULL |  |  |
-| last_update | timestamp | NOT NULL | current_timestamp() |  |
-| phone | varchar | NOT NULL |  |  |
+| address_id | int(10) unsigned | NOT NULL |  | NotNull PRIMARY, PrimaryKey PRIMARY |
+| city_id | int(10) unsigned | NOT NULL |  | NotNull fk_address_city, ForeignKey fk_address_city |
+| district | varchar | NOT NULL |  | NotNull  |
+| last_update | timestamp | NOT NULL | current_timestamp() | NotNull  |
+| phone | varchar | NOT NULL |  | NotNull  |
 | postal_code | varchar | — | NULL |  |
 
 

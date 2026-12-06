@@ -6,7 +6,7 @@
 
 | Column | Typ | NULL | Default | Constraints |
 |--------|-----|------|---------|-------------|
-{% for attr in table.attributes %}| {{ attr.column_name }} | {{ attr.data_type }} | {% if attr.is_nullable == "No" %}NOT NULL{% else %}—{% endif %} | {{ attr.column_default | default(value="—") }} | {% for key, con in attr.constraints %}{% if not loop.first %}, {% endif %}{{ con.constraint_name }}{% endfor %} |
+{% for attr in table.attributes %}| {{ attr.column_name }} | {{ attr.data_type }} | {% if attr.is_nullable == "No" %}NOT NULL{% else %}—{% endif %} | {{ attr.column_default | default(value="—") }} | {% for key, con in attr.constraints %}{% if not loop.first %}, {% endif %}{{ key }} {{ con.constraint_name }}{% endfor %} |
 {% endfor %}
 
 ## Referenced tables
