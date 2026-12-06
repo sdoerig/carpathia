@@ -1,6 +1,6 @@
 [package]
 name = "carpathia"
-version = "0.4.0"
+version = "0.4.1"
 edition = "2024"
 license = "Apache-2.0 OR MIT"
 authors = ["Stefan Dörig", "sdoerig@bluewin.ch"]
@@ -9,7 +9,7 @@ repository = "https://github.com/sdoerig/carpathia"
 categories = ["command-line-utilities", "database"]
 
 [dependencies]
-carpathia-core = { path = "../carpathia-core", version = "0.4.1" }
+carpathia-core = { path = "../carpathia-core", version = "0.4" }
 tokio = {version = "1", features = ["rt-multi-thread", "macros"]}
 serde_json = "1.0"
 clap = { version = "4.4", features = ["derive"] }
