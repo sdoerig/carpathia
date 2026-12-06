@@ -1,3 +1,6 @@
+![Test Status](https://github.com/sdoerig/carpathia/actions/workflows/test.yml/badge.svg)
+[![codecov](https://codecov.io/github/sdoerig/carpathia/graph/badge.svg?token=1OY5DTEXYB)](https://codecov.io/github/sdoerig/carpathia)
+
 # carpathia-core — The Engine Behind Code Generation
 
 > A reusable Rust library for parsing PostgreSQL and MariaDB schemas and generating code via Tera templates. No CLI required.

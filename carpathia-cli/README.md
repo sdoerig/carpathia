@@ -1,3 +1,6 @@
+![Test Status](https://github.com/sdoerig/carpathia/actions/workflows/test.yml/badge.svg)
+[![codecov](https://codecov.io/github/sdoerig/carpathia/graph/badge.svg?token=1OY5DTEXYB)](https://codecov.io/github/sdoerig/carpathia)
+
 # carpathia-cli — Generate Code from PostgreSQL and MariaDB Schemas
 
 > **Write templates. Generate code. Never write boilerplate again.**

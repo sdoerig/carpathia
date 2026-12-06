@@ -1,3 +1,6 @@
+![Test Status](https://github.com/sdoerig/carpathia/actions/workflows/test.yml/badge.svg)
+[![codecov](https://codecov.io/github/sdoerig/carpathia/graph/badge.svg?token=1OY5DTEXYB)](https://codecov.io/github/sdoerig/carpathia)
+
 # carpathia-templates — Template Packs for carpathia
 
 > Bundled [Tera](https://github.com/Keats/tera) template packs, embedded into the carpathia binaries. Unpack them, edit them, make them yours.
