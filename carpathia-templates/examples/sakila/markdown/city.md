@@ -6,10 +6,10 @@ BaseTable
 
 | Column | Typ | NULL | Default | Constraints |
 |--------|-----|------|---------|-------------|
-| city | varchar | NOT NULL |  |  |
-| city_id | int(10) unsigned | NOT NULL |  | PRIMARY, PRIMARY |
-| country_id | int(10) unsigned | NOT NULL |  | fk_city_country, fk_city_country |
-| last_update | timestamp | NOT NULL | current_timestamp() |  |
+| city | varchar | NOT NULL |  | NotNull  |
+| city_id | int(10) unsigned | NOT NULL |  | PrimaryKey PRIMARY, NotNull PRIMARY |
+| country_id | int(10) unsigned | NOT NULL |  | ForeignKey fk_city_country, NotNull fk_city_country |
+| last_update | timestamp | NOT NULL | current_timestamp() | NotNull  |
 
 
 ## Referenced tables

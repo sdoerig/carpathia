@@ -6,9 +6,9 @@ BaseTable
 
 | Column | Typ | NULL | Default | Constraints |
 |--------|-----|------|---------|-------------|
-| category_id | integer | NOT NULL |  | category_id_not_null, film_category_category_id_fkey, film_category_pkey |
-| film_id | integer | NOT NULL |  | film_category_film_id_fkey, film_id_not_null, film_category_pkey |
-| last_update | timestamp with time zone | NOT NULL | now() | last_update_not_null |
+| category_id | integer | NOT NULL |  | PrimaryKey film_category_pkey, NotNull category_id_not_null, ForeignKey film_category_category_id_fkey |
+| film_id | integer | NOT NULL |  | ForeignKey film_category_film_id_fkey, NotNull film_id_not_null, PrimaryKey film_category_pkey |
+| last_update | timestamp with time zone | NOT NULL | now() | NotNull last_update_not_null |
 
 
 ## Referenced tables

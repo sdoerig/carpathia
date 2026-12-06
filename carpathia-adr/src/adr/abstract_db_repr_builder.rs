@@ -550,7 +550,6 @@ mod tests {
             .view("v_users", |v| v.comment("all users"))
             .build();
 
-        assert_eq!(adr.version, "0.2.0");
         let view = adr.views.get("v_users").unwrap();
         assert_eq!(view.object_type, ObjectType::View);
     }

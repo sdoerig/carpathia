@@ -7,15 +7,15 @@ BaseTable
 | Column | Typ | NULL | Default | Constraints |
 |--------|-----|------|---------|-------------|
 | active | integer | — |  |  |
-| activebool | boolean | NOT NULL | true | activebool_not_null |
-| address_id | integer | NOT NULL |  | address_id_not_null, customer_address_id_fkey |
-| create_date | date | NOT NULL | CURRENT_DATE | create_date_not_null |
-| customer_id | integer | NOT NULL | nextval('customer_customer_id_seq'::regclass) | customer_pkey, customer_id_not_null |
+| activebool | boolean | NOT NULL | true | NotNull activebool_not_null |
+| address_id | integer | NOT NULL |  | ForeignKey customer_address_id_fkey, NotNull address_id_not_null |
+| create_date | date | NOT NULL | CURRENT_DATE | NotNull create_date_not_null |
+| customer_id | integer | NOT NULL | nextval('customer_customer_id_seq'::regclass) | NotNull customer_id_not_null, PrimaryKey customer_pkey |
 | email | text | — |  |  |
-| first_name | text | NOT NULL |  | first_name_not_null |
-| last_name | text | NOT NULL |  | last_name_not_null |
+| first_name | text | NOT NULL |  | NotNull first_name_not_null |
+| last_name | text | NOT NULL |  | NotNull last_name_not_null |
 | last_update | timestamp with time zone | — | now() |  |
-| store_id | integer | NOT NULL |  | store_id_not_null, customer_store_id_fkey |
+| store_id | integer | NOT NULL |  | ForeignKey customer_store_id_fkey, NotNull store_id_not_null |
 
 
 ## Referenced tables

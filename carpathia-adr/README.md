@@ -1,3 +1,6 @@
+![Test Status](https://github.com/sdoerig/carpathia/actions/workflows/test.yml/badge.svg)
+[![codecov](https://codecov.io/github/sdoerig/carpathia/graph/badge.svg?token=1OY5DTEXYB)](https://codecov.io/github/sdoerig/carpathia)
+
 # carpathia-adr — Abstract Database Representation
 
 > The canonical database schema contract for the [carpathia](https://github.com/sdoerig/carpathia) code generator. Write your Tera templates against it — in any language you like.

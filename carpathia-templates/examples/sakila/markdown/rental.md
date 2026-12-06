@@ -6,13 +6,13 @@ BaseTable
 
 | Column | Typ | NULL | Default | Constraints |
 |--------|-----|------|---------|-------------|
-| customer_id | int(10) unsigned | NOT NULL |  | fk_rental_customer, rental_date, rental_date |
-| inventory_id | int(10) unsigned | NOT NULL |  | rental_date, fk_rental_inventory, rental_date |
-| last_update | timestamp | NOT NULL | current_timestamp() |  |
-| rental_date | datetime | NOT NULL |  | rental_date, rental_date |
-| rental_id | int(11) | NOT NULL |  | PRIMARY, PRIMARY |
+| customer_id | int(10) unsigned | NOT NULL |  | ForeignKey fk_rental_customer, Unique rental_date, NotNull rental_date |
+| inventory_id | int(10) unsigned | NOT NULL |  | ForeignKey fk_rental_inventory, Unique rental_date, NotNull rental_date |
+| last_update | timestamp | NOT NULL | current_timestamp() | NotNull  |
+| rental_date | datetime | NOT NULL |  | NotNull rental_date, Unique rental_date |
+| rental_id | int(11) | NOT NULL |  | PrimaryKey PRIMARY, NotNull PRIMARY |
 | return_date | datetime | — | NULL |  |
-| staff_id | int(10) unsigned | NOT NULL |  | fk_rental_staff, fk_rental_staff |
+| staff_id | int(10) unsigned | NOT NULL |  | NotNull fk_rental_staff, ForeignKey fk_rental_staff |
 
 
 ## Referenced tables
